@@ -33,7 +33,11 @@ rather than relying on someone finding and reporting them.
 stakeholders. Building administrators/facilities management have an interest in reduced
 lost-and-found overhead and in privacy/compliance of camera footage. IT/security staff care
 about data handling and system integration. Course instructors/evaluators are stakeholders
-in an academic context.
+in an academic context. This stakeholder list and the specific needs, concerns, and requirements 
+of each stakeholder group are preliminary and will be refined through discussions and interviews 
+with real stakeholders during the requirements-gathering phase.These discussions will help us better 
+understand user workflows, privacy concerns, accessibility needs, camera usage policies, and other 
+practical requirements before finalizing the product scope and design.
 
 **Technology Requirements:** The mobile frontend will be built with React Native, allowing
 a single codebase for iOS and Android (phones also double as demo cameras). The backend will
