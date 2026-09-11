@@ -8,7 +8,7 @@ title: Product Description
 | Name | Email | NSID |
 |------|-------|------|
 | Mir Shabab Hasnat | pnh498@usask.ca | pnh498 |
-| [Borhan uddin] | [hvr193@usask.ca] | [hvr193] |
+| Borhan Uddin | hvr193@usask.ca | hvr193 |
 | [Member 3] | [email@usask.ca] | [nsid] |
 | [Member 4] | [email@usask.ca] | [nsid] |
 
