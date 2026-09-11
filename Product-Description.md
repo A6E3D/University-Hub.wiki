@@ -9,7 +9,7 @@ title: Product Description
 |------|-------|------|
 | Mir Shabab Hasnat | pnh498@usask.ca | pnh498 |
 | Borhan Uddin | hvr193@usask.ca | hvr193 |
-| [Member 3] | [email@usask.ca] | [nsid] |
+| [Harris Massroor] | [bgl742@usask.ca] | [bgl742] |
 | [Member 4] | [email@usask.ca] | [nsid] |
 
 
