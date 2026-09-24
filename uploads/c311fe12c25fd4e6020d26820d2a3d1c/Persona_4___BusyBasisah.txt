@@ -1,0 +1,162 @@
+Persona 4 – BusyBasisah :-
+			
+			A Student That wants to explore more of what is going on campus.
+
+Overview :-
+	BusyBasisah is a 24‑year‑old undergraduate Computer Science student in her final year. She is also the Events Director for the AWS Student Builder Club, where she helps organize and promote events across campus. With a full course load of five classes, she often struggles to keep track of campus activities but wants to attend as many networking events as possible to improve her job prospects.
+
+Vital Statistics :-
+
+	Age: 24
+
+	Program: B.Sc. Computer Science (Final Year)
+
+	Role: Events Director, AWS Student Builder Club
+
+	Course Load: 5 courses per term
+
+Goals / Needs :-
+
+	Attend networking and professional development events
+
+	Stay informed about campus activities without manually searching
+
+	Explore the university more thoroughly
+
+Motivations :-
+
+	Strong desire to graduate with a full‑time job
+
+	Wants to build meaningful professional connections
+
+Frustrations :-
+
+	Heavy course load makes it difficult to track events
+
+	Often misses events due to lack of timely notifications
+
+Activities :-
+
+	Drawing
+
+	Going for walks
+
+	Exploring campus
+
+	Organizing club events
+
+Technical Proficiency :-
+
+	Highly comfortable with technology
+
+	Regular user of laptops, phones, and Apple Watch
+
+	Strong digital literacy due to CS background
+
+Epic :-
+	As BusyBasisah, I want to receive notifications at least one hour before an event 	starts so that I never miss important networking opportunities.
+
+User Stories :-
+
+	User Story 1 - 
+		As BusyBasisah, I want to see all campus events at a glance on an interactive 		map so that I don’t have to search for events individually and can save time.
+
+	User Story 2 -
+		As BusyBasisah, I want to advertise my club’s events on the map using 			location pins so that students can easily find and attend them.
+
+	User Story 3 -
+		As an event organizer, I want to update event details and publish changes on 		the map so that students stay informed about last‑minute updates.
+
+Acceptance Tests :-
+
+	User Story 1
+
+		The campus map is displayed on the screen
+
+		All event pins are visible on the map
+
+	User Story 2
+
+		Users can click on event pins
+
+		Clicking a pin displays event information and descriptions
+
+	User Story 3
+
+		An “Update/Edit Event” button is available
+
+		Clicking the button allows editing and republishing event details
+
+Story Points :-
+
+(1 point = 4 hours)
+
+	User Story	Task		Hours	Points
+	Story 1	Interactive Map		24 hrs	6 points
+	Story 2	Create/Remove Pins	8 hrs	2 points
+	Story 3	Update/Edit Button	4 hrs	1 point
+
+
+Prioritized Product Backlog :-
+
+	Interactive Map (User Story 1) – Priority 1
+
+	Create/Remove Pins (User Story 2) – Priority 2
+
+	Update/Edit Button (User Story 3) – Priority 3
+
+Conceptual Data Model :- 
+
+	Event Data
+
+	Event Name
+
+	Event Location
+
+	Event Time
+
+	Event Description
+
+	Event Category
+
+	Poster Image (stored in a separate image table)
+
+	Interactive Campus Map
+
+	Campus map overlay
+
+	Each building outlined as an interactive node
+
+	Clicking a building reveals all event pins associated with that building
+
+	Pin Creation Workflow
+
+	Organizer enters event details
+
+	Before publishing, selects the building where the event will occur
+
+	One‑to‑many relationship:
+
+	One building → many event pins
+
+	Map Attributes :-
+
+		Building name
+
+		Latitude/longitude
+
+		Description
+
+		Category
+
+		Markers placed by club managers
+
+		All markers visible to all users
+
+	User Interaction :-
+
+		Users click pins to view event posters, room numbers, and times
+
+		Multiple pins can appear on the same building
+
+		When the map loads, all pins across campus are visible
