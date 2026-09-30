@@ -377,7 +377,7 @@ Anonymous flag, hiding identity in views
 | US-3.6 | As Fatima, I want club election results recorded in the platform so that leadership transitions are transparent and documented over time. | |
 
 
-**INVEST check:** Each story stands alone (Independent) and targets one operational pain point rather than a bundle. Priorities and thresholds (e.g., reminder timing, budget warning levels) are open to negotiation with the team (Negotiable). Each ties directly to a responsibility Fatima is accountable for — bookings, budget, turnout, club onboarding (Valuable). Scope is concrete enough to estimate confidently (Estimable), and each fits within a single morning-to-afternoon of work (Small). Every story has a Given/When/Then test with at least one negative or edge case (Testable). US-3.5 and US-3.6 are marked Could rather than Must, since they add real scope (multi-field forms, tie handling) without being blocking for the core booking/finance/turnout problems.
+**INVEST check:** 
 
 ### 3.4 Acceptance Tests
 
