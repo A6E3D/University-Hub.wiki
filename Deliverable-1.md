@@ -819,6 +819,8 @@ erDiagram
     }
 ```
 
+![User Engagement Pipeline-2026-09-30-225311.png](uploads/0f4499b8eea6e0de24ec9b4758f2d2e9/User_Engagement_Pipeline-2026-09-30-225311.png){width=900 height=560}
+
 ## Entity summary
 
 | Entity | Purpose | Main persona |
