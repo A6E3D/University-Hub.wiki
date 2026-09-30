@@ -838,9 +838,3 @@ erDiagram
 | INCIDENT_PHOTO | Photos attached to a report | P1 |
 | INCIDENT_STATUS_UPDATE | History of status changes on a report | P1 |
 
-## Key design decisions
-
-- One INCIDENT_REPORT table serves both the student's "report an issue" stories (P1) and the staff incident view (P2).
-- `resolution_status` (Submitted, In progress, Resolved) and `moderation_status` (Pending review, Approved, Rejected) are separate fields.
-- `reporter_id` is always stored. `is_anonymous` only hides the reporter in the interface, so unique-reporter counts and the verified badge still work.
-- EVENT is shared: P1 browses it, P3 adds the free-food flag, and P4 shows it as a map pin using latitude, longitude and building.
