@@ -509,3 +509,47 @@ Anonymous flag, hiding identity in views
 | **Total** | **`[10]`** | **`[20]`** |  |
 
 ---
+
+
+## 6. Prioritized Product Backlog
+
+**GitLab board:** [link to issue board]
+
+### Prioritized
+
+| Rank | ID | User Story | Persona · Owner | Epic | Priority | Points | Notes |
+|---|---|---|---|---|---|---|---|
+| 1 | | | | | | | |
+| 2 | | | | | | | |
+| 3 | | | | | | | |
+| 4 | | | | | | | |
+| 5 | | | | | | | |
+| 6 | | | | | | | |
+| 7 | | | | | | | |
+| 8 | | | | | | | |
+| 9 | | | | | | | |
+
+### Unprioritized
+
+| # | ID | User Story | Persona · Owner | Epic | Priority | Points | Notes |
+|---|---|---|---|---|---|---|---|
+| 10 | | | | | | | |
+| 11 | | | | | | | |
+| 12 | | | | | | | |
+| 13 | | | | | | | |
+| 14 | | | | | | | |
+| 15 | | | | | | | |
+| 16 | | | | | | | |
+| 17 | | | | | | | |
+| 18 | | | | | | | |
+| 19 | | | | | | | |
+| 20 | | | | | | | |
+| 21 | | | | | | | |
+
+### Totals
+
+| | Stories | Points |
+|---|---|---|
+| Prioritized | 9 | |
+| Unprioritized | 12 | |
+| **Total** | **21** | |
