@@ -15,7 +15,7 @@ title: Deliverable 1
 |---------|--------------|------|------|----------------|
 | Persona 1 |  | Borhan Uddin | hvr193 | 11342068 |
 | Persona 2 | Incident Reporting | Mir Shabab Hasnat | pnh498 | 11369045 |
-| Persona 3 | Clubs Management | Muhammad Abeed Hassan | gva135 | 1154 |
+| Persona 3 | Clubs Management | Muhammad Abeed Hassan | gva135 | 11353934 |
 | Persona 4 | `[e.g. Campus Map / Dashboard]` | `[Full Name]` | `[abc123]` | `[11xxxxxxx]` |
 
 <!--Numbering scheme used throughout: Persona N → Epic EN → User Story US-N.x → Acceptance Test AT-N.x
