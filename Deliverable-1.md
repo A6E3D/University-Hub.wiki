@@ -15,7 +15,7 @@ title: Deliverable 1
 |---------|--------------|------|------|----------------|
 | Persona 1 |  | Borhan Uddin | hvr193 | 11342068 |
 | Persona 2 | Incident Reporting | Mir Shabab Hasnat | pnh498 | 11369045 |
-| Persona 3 | '\[e.g. Incident Report\]' | `[Full Name]` | `[abc123]` | `[11xxxxxxx]` |
+| Persona 3 | Clubs Management | Muhammad Abeed Hassan | gva135 | 1154 |
 | Persona 4 | `[e.g. Campus Map / Dashboard]` | `[Full Name]` | `[abc123]` | `[11xxxxxxx]` |
 
 <!--Numbering scheme used throughout: Persona N → Epic EN → User Story US-N.x → Acceptance Test AT-N.x
@@ -345,67 +345,89 @@ Anonymous flag, hiding identity in views
 
 ---
 
-## Persona 3 — `[DescriptiveName]`
+## Persona 3 — Fatima Al-Azaawi
 
-> **Author:** `[Full Name]` · **NSID:** `[abc123]` · **Student #:** `[11xxxxxxx]` **Feature area:** Incident Reporting · **Stakeholder source:** University Relations representative, interviewed `[date]`
+> **Author:** `Muhammad Abeed Hassan · **NSID:** gva135 · **Student #:** 11353934 **Feature area:** Clubs Coordinator and Management **Stakeholder source:** Student Union Vice-President Operations and Finance interviewed 28th September 2026
 
 ### 3.1 Persona
 
 | Attribute | Description |
 |-----------|-------------|
-| **Descriptive Name** | `[e.g. DavidUniversityRelations]` |
-| **Vital Statistics** | `[Age range, role in University Relations, years at the university, team size, family situation]` |
-| **Goals / Needs** | `[e.g. What he wants to do with reported campus issues]` |
-| **Motivations** | `[...]` |
-| **Frustrations** | `[e.g. How campus issues reach him today and what goes wrong]` |
-| **Activities** | `[...]` |
-| **Technical Usage / Proficiency** | `[...]` |
+| **Descriptive Name** | Fatima Al-Azaawi |
+| **Vital Statistics** | 23. Vice-President Operations and Finance, Student Union, in her final year of a Chemical Engineering degree while completing an internship at Nutrien researching phosphate. Sits on a 4-person executive team. An international student from Libya whose family lives in Libya, whom she visits periodically. Lives with her cat, Momo. |
+| **Goals / Needs** | Keep club space bookings conflict-free and transparent. Track each club's budget against its spending as part of preparing the annual Union budget. Reduce missed events and low turnout across campus groups through better visibility and timely reminders. Streamline how new clubs are created, staffed, and transitioned through elections. |
+| **Motivations** | Directly accountable for the Union's operational and financial health, including the annual budget and audit. Wants campus groups to run smoothly without her having to manually chase down booking conflicts, unreported spending, or clubs that quietly stop functioning. Cares about student engagement and sees incentives like free food as a practical, low-cost way to improve turnout. |
+| **Frustrations** | Space bookings are handled through a static form with no visibility into existing bookings, so conflicts surface only after the fact. Club finances are reported inconsistently, making budget prep and audit support slower than it should be. Events suffer from low turnout due to schedule conflicts, poor timing, or simply low visibility, not lack of interest. Creating a new club, onboarding its executives, and recording election results all rely on manual, ad hoc processes. |
+| **Activities** | Reviews and approves club space-booking requests. Prepares the annual Union budget and works with the Controller on the annual audit. Fields questions from club executives about operational and financial issues. Oversees the transit and transportation portfolio for the Union. Maintains and updates operational policy documents. Attends weekly executive team meetings. |
+| **Technical Usage / Proficiency** | High. Her engineering background and Nutrien internship make her comfortable with technical and data-driven tools, spreadsheets, and structured reporting. Not a developer, but evaluates platforms critically based on whether they reduce manual work. Uses a laptop for budget and policy work, and her phone for day-to-day club communication. |
 
 ### 3.2 Epic
 
-**E3:** As `[persona]`, I want to `[goal / desired feature]` so that `[value / benefit]`.
+**E3:** As Fatima Al-Azaawi, I want club space bookings, event schedules, and club finances organized in one platform so that I can manage campus group operations efficiently and catch conflicts, low turnout, and budget issues before they escalate.
 
 ### 3.3 User Stories
 
 | ID | User Story | Priority |
 |----|------------|----------|
-| US-3.1 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
-| US-3.2 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
-| US-3.3 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
+| US-3.1 | As Fatima, I want to see all existing and requested club space bookings in one calendar view so that I can catch scheduling conflicts before approving a new request. | Must |
+| US-3.2 | As Fatima, I want each club's spending to be tracked against its allocated budget so that I can prepare the annual Union budget and flag clubs approaching their limit. | Must |
+| US-3.3 | As Fatima, I want events to automatically remind registered students before they happen so that turnout improves and fewer events are missed due to forgetfulness.| Should |
+| US-3.4 | As Fatima, I want event listings to show whether free food is offered so that I can recommend the incentive to clubs whose events are at risk of low turnout.| Should |
+| US-3.5 | As Fatima, I want a streamlined process for creating a new club and adding its founding executives so that new clubs can be ratified and operational without manual paperwork.| Could |
+| US-3.6 | As Fatima, I want club election results recorded in the platform so that leadership transitions are transparent and documented over time. | Could |
 
-**INVEST check:** `[...]`
+
+**INVEST check:** Each story stands alone (Independent) and targets one operational pain point rather than a bundle. Priorities and thresholds (e.g., reminder timing, budget warning levels) are open to negotiation with the team (Negotiable). Each ties directly to a responsibility Fatima is accountable for — bookings, budget, turnout, club onboarding (Valuable). Scope is concrete enough to estimate confidently (Estimable), and each fits within a single morning-to-afternoon of work (Small). Every story has a Given/When/Then test with at least one negative or edge case (Testable). US-3.5 and US-3.6 are marked Could rather than Must, since they add real scope (multi-field forms, tie handling) without being blocking for the core booking/finance/turnout problems.
 
 ### 3.4 Acceptance Tests
 
-**AT-3.1 — `[Short title for US-3.1]`**
+**AT-3.1 — Space-booking conflict detection
 
-- **Given** `[...]`
-- **When** `[...]`
-- **Then** `[...]`
-- _Negative / edge case:_ **When** `[...]` **Then** `[...]`
+- Given two clubs already have approved bookings for the Multipurpose Room on Thursday from 4–6pm and 6–7pm
+- When a third club requests the Multipurpose Room for Thursday 5–6pm
+- Then the system flags the request as conflicting with the 4–6pm booking and shows both existing bookings before Fatima can approve it
+- Edge case: When a club requests a room and time slot with no existing bookings, Then the request proceeds without a conflict warning and is queued for approval
 
-**AT-3.2 — `[Short title for US-3.2]`**
+**AT-3.2 — Club budget tracking**
 
-- **Given** `[...]`
-- **When** `[...]`
-- **Then** `[...]`
-- _Negative / edge case:_ **When** `[...]` **Then** `[...]`
+**Given** a club has an allocated budget of $500 and has logged $420 in approved expenses
+- **When** Fatima opens the club's finance page
+- **Then** the page displays the allocated budget, amount spent, and remaining balance ($80)
+- _Negative case:_ **When** logged expenses exceed the allocated budget, **Then** the finance page displays a visible over-budget warning rather than a silent negative balance
 
-**AT-3.3 — `[Short title for US-3.3]`**
+**AT-3.3 — Automatic event reminders**
 
-- **Given** `[...]`
-- **When** `[...]`
-- **Then** `[...]`
-- _Negative / edge case:_ **When** `[...]` **Then** `[...]`
+- **Given** a student has registered for an event scheduled 48 hours from now
+- **When** the reminder window is reached
+- **Then** the student receives a reminder with the event's date, time, and location
+- _Negative case:_ **Given** the student cancels their registration before the reminder window, **When** the reminder job runs, **Then** no reminder is sent to that student
+
+**AT-3.4 — Free food indicator**
+
+- **Given** an organizer has marked an event as offering free food
+- **When** Fatima reviews upcoming events with low registration counts
+- **Then** events with the free food tag are visually distinguished from those without it
+- _Edge case:_ **Given** an organizer removes the free food tag after publishing, **When** Fatima reviews the event, **Then** the tag no longer appears and the change is timestamped
+
+**AT-3.5 — Club creation and roster setup**
+
+- **Given** a new club has been ratified by the Union
+- **When** Fatima creates its profile and adds its founding executives
+- **Then** the club appears in the directory with its executives listed and an empty roster ready for member sign-ups
+- _Negative case:_ **When** a required field (club name, category, or at least one executive) is missing, **Then** the club cannot be published and the missing fields are highlighted
 
 ### 3.5 Story Points
 
+
 | User Story | Points | Est. Hours | Rationale |
 |------------|--------|------------|-----------|
-| US-3.1 | `[x]` | `[...]` | `[...]` |
-| US-3.2 | `[x]` | `[...]` | `[...]` |
-| US-3.3 | `[x]` | `[...]` | `[...]` |
-| **Total** | **`[x]`** | **`[x]`** |  |
+| US-3.1 | 3 | ~6 | Calendar view, conflict-detection logic across rooms and time ranges, approval workflow — new, moderately complex feature |
+| US-3.2 | 2 | ~4 | Expense logging, aggregate spend-vs-budget calculation, over-budget flag |
+| US-3.3 | 2 | ~4 | Scheduled reminder job, notification delivery, cancellation handling |
+| US-3.4 | 1 | ~2 | Boolean field on events plus display/filter logic — small |
+| US-3.5 | 3 | ~6 | Multi-field club creation form, validation, directory integration, initial roster |
+| US-3.6 | 2 | ~4 | Result entry, executive list update, tie-flagging edge case |
+| **Total** | **13** | **~26** | |
 
 ---
 
