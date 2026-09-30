@@ -377,7 +377,7 @@ Anonymous flag, hiding identity in views
 | US-3.6 | As Fatima, I want club election results recorded in the platform so that leadership transitions are transparent and documented over time. | |
 
 
-**INVEST check:** 
+**INVEST check:** *To be updated*
 
 ### 3.4 Acceptance Tests
 
