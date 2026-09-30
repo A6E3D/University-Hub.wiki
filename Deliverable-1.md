@@ -281,15 +281,4 @@ title: Deliverable 1
 
 ---
 
-## Summary of Requirements
-
-| Item | Required | Ours |
-|---|---|---|
-| Personas | ≥ 4 (ideally 5) | `[4]` |
-| Epics | ≥ 4 | `[4]` |
-| User stories | ≥ 2 per epic | `[12]` |
-| Acceptance tests | ≥ 10 | `[12]` |
-| Total story points | — | `[x]` |
-
----
 
