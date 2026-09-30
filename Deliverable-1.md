@@ -519,8 +519,8 @@ Anonymous flag, hiding identity in views
 
 | Rank | ID | User Story | Persona · Owner | Epic | Priority | Points | Notes |
 |---|---|---|---|---|---|---|---|
-| 1 | | | | | | | |
-| 2 | | | | | | | |
+| 1 | US-2.1A | Structured incident report (date, location, category, severity, description) | P2 · Mir Shabab Hasnat | E2A | Must | 1 | Data source for the heat map and all other incident features |
+| 2 | US-2.2A | Incident heat map filtered by category, severity and date range | P2 · Mir Shabab Hasnat | E2A | Must | 2 | Depends on US-2.1A and the campus map |
 | 3 | | | | | | | |
 | 4 | | | | | | | |
 | 5 | | | | | | | |
@@ -533,10 +533,10 @@ Anonymous flag, hiding identity in views
 
 | # | ID | User Story | Persona · Owner | Epic | Priority | Points | Notes |
 |---|---|---|---|---|---|---|---|
-| 10 | | | | | | | |
-| 11 | | | | | | | |
-| 12 | | | | | | | |
-| 13 | | | | | | | |
+| 10 | US-2.3A | Show unique reporters vs. total reports | P2 · Mir Shabab Hasnat | E2A | Must | 1 | Summary panel on the heat map |
+| 11 | US-2.4B | Prompt reporters to contact Protective Services for dangerous incidents | P2 · Mir Shabab Hasnat | E2B | Could | 1 | |
+| 12 | US-2.5B | Hold first-time reporters' reports for moderator review | P2 · Mir Shabab Hasnat | E2B | Could | 2 | |
+| 13 | US-2.6B | Show whether a reporter is a verified community member | P2 · Mir Shabab Hasnat | E2B | Should | 1 | |
 | 14 | | | | | | | |
 | 15 | | | | | | | |
 | 16 | | | | | | | |
