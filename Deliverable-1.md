@@ -381,7 +381,7 @@ Anonymous flag, hiding identity in views
 
 ### 3.4 Acceptance Tests
 
-**AT-3.1 — Space-booking conflict detection
+**AT-3.1 — Space-booking conflict detection**
 
 - Given two clubs already have approved bookings for the Multipurpose Room on Thursday from 4–6pm and 6–7pm
 - When a third club requests the Multipurpose Room for Thursday 5–6pm
