@@ -133,23 +133,46 @@ title: Deliverable 1
 
 ### 2.4 Acceptance Tests
 
-**AT-2.1 — `[Short title for US-2.1]`**
-- **Given** `[...]`
-- **When** `[...]`
-- **Then** `[...]`
-- *Negative / edge case:* **When** `[...]` **Then** `[...]`
+**AT-2.1A — Structured incident report**
+- **Given** a signed-in user is on the "Report an Incident" form
+- **When** they enter a date and time, pick a location on the map, choose a category (e.g. Maintenance, Hazard to Health, Safety), choose a severity (Low / Medium / High), add a description and submit
+- **Then** the report is saved with all five fields, and the reporter sees a confirmation with a reference number
+- **And** the report appears in the incident list with its category and severity visible
+- *Negative case:* **When** the user submits without a location, category or severity, **Then** the form is not submitted, each missing field is highlighted with a message, and the values already entered are kept
 
-**AT-2.2 — `[Short title for US-2.2]`**
-- **Given** `[...]`
-- **When** `[...]`
-- **Then** `[...]`
-- *Negative / edge case:* **When** `[...]` **Then** `[...]`
+**AT-2.2A — Filterable incident heat map**
+- **Given** the database holds 30 approved incidents across 3 buildings with mixed categories, severities and dates
+- **When** Mike opens the heat map and filters to "Hazard to Health," "High" severity, last 7 days
+- **Then** only incidents matching all three filters affect the heat map, and the number of matching incidents is shown
+- **And** clearing the filters restores the full view
+- *Edge case:* **When** no incidents match the filters, **Then** the map shows "No incidents match these filters" instead of a blank or broken map
 
-**AT-2.3 — `[Short title for US-2.3]`**
-- **Given** `[...]`
-- **When** `[...]`
-- **Then** `[...]`
-- *Negative / edge case:* **When** `[...]` **Then** `[...]`
+**AT-2.3A — Unique reporters vs. total reports**
+- **Given** 30 reports exist for the same building in one weekend: 25 from one account and 5 from five other accounts
+- **When** Mike selects that building on the map
+- **Then** the summary shows "30 reports from 6 unique reporters"
+- *Privacy case:* **Then** the reporters' identities are **not** shown in this summary; only the counts are visible
+
+**AT-2.4B — Protective Services redirect**
+- **Given** a user is filling out the incident form
+- **When** they select a category or severity flagged as dangerous (e.g. "Safety – imminent threat," "Injury," or severity "High – danger to people")
+- **Then** before they can continue, a prominent prompt tells them to contact Protective Services immediately and shows the phone number as tappable, selectable text
+- **And** the user must acknowledge the prompt before continuing with the report
+- *Edge case:* **When** the user selects a non-dangerous category (e.g. "Maintenance – light out"), **Then** no prompt appears and the form continues normally
+
+**AT-2.5B — Moderation hold for first-time reporters**
+- **Given** a user has never had a report approved
+- **When** they submit an incident report
+- **Then** it is saved with status "Pending review" and does **not** appear on the public map or list
+- **And** it appears in the moderator queue, where a moderator can approve or reject it
+- **And** once approved, it appears on the map within 10 seconds
+- *Negative case:* **Given** a user whose earlier reports were approved, **When** they submit a new report, **Then** it appears publicly without a hold
+
+**AT-2.6B — Verified reporter indicator**
+- **Given** one report was submitted from an account verified with a university email address and another from an unverified account
+- **When** Mike views both reports
+- **Then** the first shows a "Verified community member" badge and the second shows "Unverified"
+- *Edge case:* **Then** the badge includes a text label, not only an icon, so it can be read by screen readers
 
 ### 2.5 Story Points
 
