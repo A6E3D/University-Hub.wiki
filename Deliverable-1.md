@@ -450,15 +450,15 @@ Anonymous flag, hiding identity in views
 ### 4.2 Epic
 
 **E4:** As `[BusyBasisah]`, I want to `[able to get notifications when an event is about to happen and the person should be notified at least a hour before the event.
-]` so that `[I don't miss any Events Happning around campus]`.
+]` so that `[Students don't miss any Events Happning around campus]`.
 
 ### 4.3 User Stories
 
 | ID | User Story | Priority |
 |----|------------|----------|
-| US-4.1 | As `[BusyBasisah]`, I want to `[I want to see all the Events happening on campus in one glance]` so that `[benefit of that would be she wouldn't have to search every event on campus.]`. | `[It would save me time if all the events would be on map that I can view in one glance.]` |
-| US-4.2 | As `[BusyBasisah]`, I want to `be able to advertise her events on the map with a location Pin]` so that `[the benefit of that would be that campus clubs will be able to advertise their clubs easily]`. | `[students can access the locations easily on the map]` |
-| US-4.3 | As `[BusyBasisah]`, I want to `[ As a event organizer I want's to be able to update event details and be able to publish them on the map]` so that `[The benefit of that would be It would be easy to make last minute changes]`. | `[the students involved would be well informed.]` |
+| US-4.1 | As `[BusyBasisah]`, I want to `[see all the Events happening on campus in one glance]` so that `[the benefit of that would be I wouldn't have to search every event on campus.]`. | `[It would save me time if all the events would be on map that I can view in one glance. MUST]` |
+| US-4.2 | As `[BusyBasisah]`, I want to `be able to advertise her events on the map with a location Pin]` so that `[the benefit of that would be that campus clubs will be able to advertise their clubs easily]`. | `[students can access the locations easily on the map SHOULD]` |
+| US-4.3 | As `[BusyBasisah]`, I want to `[ As a event organizer I want's to be able to update event details and be able to publish them on the map]` so that `[The benefit of that would be It would be easy to make last minute changes]`. | `[the students involved would be well informed. COULD]` |
 
 **INVEST check:** `[...]`
 
@@ -469,7 +469,7 @@ Anonymous flag, hiding identity in views
 - **Given** `[Displayed on the Screen]`
 - **When** `[On the Map Page]`
 - **Then** `[All events Happning on Campus Pop up as Pins]`
-- _Negative / edge case:_ **When** `[Map Might Glitch]` **Then** `[Refresh Button]`
+- _Negative / edge case:_ **When** `[NO Events]` **Then** `[Prompt Saying No Events Available]`
 
 **AT-4.2 — `[Interactable Pins]`**
 
@@ -489,9 +489,9 @@ Anonymous flag, hiding identity in views
 
 | User Story | Points | Est. Hours | Rationale |
 |------------|--------|------------|-----------|
-| US-4.1 | `[5]` | `[5]` | `[Interactive Map will take some time to create. That was the main part of the project so We will have to find a usable map.]` |
-| US-4.2 | `[3]` | `[3]` | `[Create/Remove Pins Create's event Pins and Lets you Delete/Remove Pins.]` |
-| US-4.3 | `[2]` | `[2]` | `[Update/Edit Button For Events Made]` |
+| US-4.1 | `[5]` | `[5]` | `[Interactive map, event pin rendering, building outlines, event aggregation.]` |
+| US-4.2 | `[3]` | `[3]` | `[Pin creation UI, location selection, validation.]` |
+| US-4.3 | `[2]` | `[2]` | `[Edit form, update logic, republish flow]` |
 | **Total** | **`[10]`** | **`[20]`** |  |
 
 ---
