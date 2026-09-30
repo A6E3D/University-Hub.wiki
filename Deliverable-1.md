@@ -127,7 +127,7 @@ title: Deliverable 1
 | US-2.3A | As Chris, I want to see how many unique reporters are behind the reports in an area, alongside the total report count, so that I can tell whether an issue is widespread or driven by one person. | Must |
 | US-2.4B | As Chris, I want reports involving danger, injury or an imminent threat to prompt the reporter to contact Protective Services immediately so that urgent situations reach people who can respond instead of waiting in an app.| Could |
 | US-2.5B | As Chris, I want reports from first-time reporters to be held for moderator review before they appear publicly so that one bad actor can't flood the platform with false or harmful claims. | Could |
-| US-2.6B | As MikeMediaMonitor, I want each report to show whether it came from a verified university community member so that I can judge how much weight to give it. | Should |
+| US-2.6B | As Chris, I want each report to show whether it came from a verified university community member so that I can judge how much weight to give it. | Should |
 
 **INVEST check:** `[...]`
 
@@ -142,14 +142,14 @@ title: Deliverable 1
 
 **AT-2.2A — Filterable incident heat map**
 - **Given** the database holds 30 approved incidents across 3 buildings with mixed categories, severities and dates
-- **When** Mike opens the heat map and filters to "Hazard to Health," "High" severity, last 7 days
+- **When** Chris opens the heat map and filters to "Hazard to Health," "High" severity, last 7 days
 - **Then** only incidents matching all three filters affect the heat map, and the number of matching incidents is shown
 - **And** clearing the filters restores the full view
 - *Edge case:* **When** no incidents match the filters, **Then** the map shows "No incidents match these filters" instead of a blank or broken map
 
 **AT-2.3A — Unique reporters vs. total reports**
 - **Given** 30 reports exist for the same building in one weekend: 25 from one account and 5 from five other accounts
-- **When** Mike selects that building on the map
+- **When** Chris selects that building on the map
 - **Then** the summary shows "30 reports from 6 unique reporters"
 - *Privacy case:* **Then** the reporters' identities are **not** shown in this summary; only the counts are visible
 
@@ -170,7 +170,7 @@ title: Deliverable 1
 
 **AT-2.6B — Verified reporter indicator**
 - **Given** one report was submitted from an account verified with a university email address and another from an unverified account
-- **When** Mike views both reports
+- **When** Chris views both reports
 - **Then** the first shows a "Verified community member" badge and the second shows "Unverified"
 - *Edge case:* **Then** the badge includes a text label, not only an icon, so it can be read by screen readers
 
