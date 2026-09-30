@@ -3,10 +3,7 @@ title: Deliverable 1
 ---
 # Deliverable 1 — Software Requirements
 
-**Project:** University Hub
-**Course:** CMPT 370
-**Team:** `[Team name / number]`
-**Submitted:** `[Date]`
+**Project:** University Hub **Course:** CMPT 370 **Team:** `[Team name / number]` **Submitted:** `[Date]`
 
 [[_TOC_]]
 
@@ -15,97 +12,251 @@ title: Deliverable 1
 ## Team Members
 
 | Persona | Feature Area | Name | NSID | Student Number |
-|---|---|---|---|---|
-| Persona 1 | `[e.g. Campus Clubs]` | `[Full Name]` | `[abc123]` | `[11xxxxxxx]` |
+|---------|--------------|------|------|----------------|
+| Persona 1 |  | Borhan Uddin | hvr193 | 11342068 |
 | Persona 2 | Incident Reporting | Mir Shabab Hasnat | pnh498 | 11369045 |
-| Persona 3 | '[e.g. Incident Report]' | `[Full Name]` | `[abc123]` | `[11xxxxxxx]` |
+| Persona 3 | '\[e.g. Incident Report\]' | `[Full Name]` | `[abc123]` | `[11xxxxxxx]` |
 | Persona 4 | `[e.g. Campus Map / Dashboard]` | `[Full Name]` | `[abc123]` | `[11xxxxxxx]` |
 
-<!-- Numbering scheme used throughout: Persona N → Epic EN → User Story US-N.x → Acceptance Test AT-N.x
-     e.g. Persona 3 → E3 → US-3.1, US-3.2 → AT-3.1, AT-3.2 -->
+<!--Numbering scheme used throughout: Persona N → Epic EN → User Story US-N.x → Acceptance Test AT-N.x
+     e.g. Persona 3 → E3 → US-3.1, US-3.2 → AT-3.1, AT-3.2-->
 
 ---
 
-## Persona 1 — `[DescriptiveName]`
+## Persona 1 — Hal Jordan
 
-> **Author:** `[Full Name]` · **NSID:** `[abc123]` · **Student #:** `[11xxxxxxx]`
-> **Feature area:** `[e.g. Campus Clubs]` · **Stakeholder source:** `[e.g. USSU representative, interviewed Oct X]`
+> **Author:** **Borhan uddin** · **NSID:** hvr193 · **Student #:** 11342068 **Feature area:** Campus events`· **Stakeholder source:**`Ccontinuing Student(4th year), interview 24th September
 
 ### 1.1 Persona
 
 | Attribute | Description |
-|---|---|
-| **Descriptive Name** | `[e.g. MarcusClubPresident]` |
-| **Vital Statistics** | `[Age, job/program and year, family/living situation, other relevant context]` |
-| **Goals / Needs** | `[What they are trying to achieve]` |
-| **Motivations** | `[Why they care — what drives them]` |
-| **Frustrations** | `[What gets in their way today — use real examples from the interview]` |
-| **Activities** | `[What they do day to day that relates to the product]` |
-| **Technical Usage / Proficiency** | `[Devices, apps they use daily, comfort level — e.g. High / Medium / Low with explanation]` |
+|-----------|-------------|
+| Step 1: |  |
+| Name: FourthYearHalJordan |  |
+| Vital stats: 4th year Computer Science student, in 3-4 clubs. |  |
+| Goals/needs: One dedicated place for campus events; reminders; know what an event offers before going; updates on issues he reports. |  |
+| Motivations: Free events, networking opportunities, staying active in his clubs. |  |
+| Frustrations: Missed events because he forgot and got no reminder; no dedicated events page; events scattered across Instagram, Discord and word of mouth; no updates on reported issues. |  |
+| Activities: Use Instagram and Discord; rarely uses PAWS; attends club events; reports facility problems. |  |
+| Tech Proficiency: High. |  |
+| Privacy Concerns: Wants control over his personal info and sign-ups; wants an anonymous reporting option. |  |
 
-### 1.2 Epic
+Epic1: As a 4<sup>th</sup> year student Hal, I am very familiar with the university grounds. But I still have trouble finding and managing events. So, I want to find all campus events in one place. I want to have a reminder of the ones I signed up in. This was I will not miss the events that are important to me.
 
-**E1:** As `[persona]`, I want to `[goal / desired feature]` so that `[value / benefit]`.
+Epic2: In the four year I have been in university, I had to face a lot of issues that ranged from small to big, there it was reliable way to convey the message to the right authority. So, I want to report campus issues and follow their progress to know that the problem was handled.
 
-<!-- Optional second epic:
-**E1b:** As [persona], I want to [goal] so that [benefit]. -->
+**Step 3: User Stories**
 
-### 1.3 User Stories
+**Epic 1**
 
-| ID | User Story | Priority |
-|---|---|---|
-| US-1.1 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
-| US-1.2 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
-| US-1.3 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
+**User Story 1.1:** As a fourth-year student, I cannot attend every event, so I have certain criteria for the events I will attend, such as event name, time/date, location, attendance, food provided, and if I need to bring anything for the event. So, I want to be able to browse these about the event.
 
-**INVEST check:** `[One or two sentences confirming the stories are Independent, Negotiable, Valuable, Estimable, Small, Testable — note any story you split to satisfy this.]`
+**User Story 1.2**: I am a current student, and budget is an important thing for me. So, I want to be able to filter events for free or paid so I can attend events that are more in my budget.
 
-### 1.4 Acceptance Tests
+**User Story 1.3**: When I sign up for an event, I only want me and the event organizers to see that I signed up for the event.
 
-**AT-1.1 — `[Short title for US-1.1]`**
-- **Given** `[starting state / precondition]`
-- **And** `[additional precondition, if any]`
-- **When** `[action the user takes]`
-- **Then** `[observable, measurable outcome]`
-- **And** `[additional outcome, if any]`
-- *Negative / edge case:* **When** `[invalid input or unusual condition]` **Then** `[expected handling]`
+**User Story 1.4:** I want to get notifications or can set a reminder for the events I signed up for so that I do not forget to attend.
 
-**AT-1.2 — `[Short title for US-1.2]`**
-- **Given** `[...]`
-- **When** `[...]`
-- **Then** `[...]`
-- *Negative / edge case:* **When** `[...]` **Then** `[...]`
+ 
 
-**AT-1.3 — `[Short title for US-1.3]`**
-- **Given** `[...]`
-- **When** `[...]`
-- **Then** `[...]`
-- *Negative / edge case:* **When** `[...]` **Then** `[...]`
+**Epic 2**
+
+**User Story 2.1:** I want to report an issue with details such as image, location, and description. So, it’s easier to determine where and what the issue is.
+
+**User Story 2.2:** I want to see the status of my reports so that I know whether they are being worked on.
+
+**User Story 2.3:** I want the ability to report issues with accuracy and see how the submitted report is progressing.
+
+**User Story 2.4:** Anonymity is an important thing for me in issue reporting; I want to be able to report issues anonymously. But I also do not want any false reports because of this anonymity.
+
+**Step 4: Acceptance tests**
+
+**AT 1.1: Browse upcoming events**
+
+·       Given 4 upcoming events exist, when I open the events page, then event should show poster, name, date/time and attendee count.
+
+*  When I open particular event dashboard for details, then food provided and what to bring are shown; if one is empty, that field should remain hidden.
+*  An event with no poster should provide a default/placeholder image.
+*  A current event that is ongoing should be labelled “Happening now.”
+
+**AT 1.2: Event finder**
+
+* Given there is 5 even 3 free and 2 paid, when I select “Free”, then exactly the 3 free events appear.
+* When I select “paid” then exactly the 2 paid events show up.
+* If I do not use the filter all 5 events show.
+* In case no event matches the filter search, “NO EVENT FOUND” is shown.
+
+**AT 1.3: Sign up and get a reminder**
+
+* · When I sign up for an event, its attendee count goes up by 1 and it appears in my Event list.
+* · If I try to sign up for the same event I am signed up for, it should prompt a message “Already Signed up”
+* Given I signed up for an event with start time 6:00pm, I should be able to set up a custom reminder for that event.
+
+**AT 2.1: Report a campus issue**
+
+* When an issue is submitted, all the required fields should be filled up, if one of the required fields are missing, then the report is rejected and the missing field is highlighted.
+* When submitting an image for the report, only accepted formats are JPG and PNG, other file types are rejected.
+* When a valid report is submitted, then a report ID is created in respect to the user and the status changes to "Submitted."
+*  
+
+**AT 2.2: Track status and get notified**
+
+* · When a report is submitted, there should be one of three statuses shown: Submitted, In Progress, and Resolved.
+* · When admin or staff changes the report status, it shows up on the user end with a notification or a reminder saying the report status changed.
+* · Each user can only see their reports on their dashboard and get status changes notifications about those reports.
+
+ 
+
+**AT 2.3: Report anonymously**
+
+* · Reports submission should have an "Anonymous" an option; when “Anonymous” is selected and submitted, then user details are hidden.
+* · The anonymous reports should still end up on my dashboard.
 
 ### 1.5 Story Points
 
-<!-- 1 point ≈ one evening / morning / afternoon ≈ 2–3 hours. Use 1, 2, 3, 5, 8. -->
+<!--1 point ≈ one evening / morning / afternoon ≈ 2–3 hours. Use 1, 2, 3, 5, 8.-->
 
-| User Story | Points | Est. Hours | Rationale |
-|---|---|---|---|
-| US-1.1 | `[x]` | `[x × 2.5]` | `[Why this size]` |
-| US-1.2 | `[x]` | `[...]` | `[...]` |
-| US-1.3 | `[x]` | `[...]` | `[...]` |
-| **Total** | **`[x]`** | **`[x]`** | |
+<table>
+<tr>
+<th>User Story</th>
+<th>Points</th>
+<th>Est. Hours</th>
+<th>Rationale</th>
+</tr>
+<tr>
+<td>US-1.1</td>
+<td>
+
+`3`
+</td>
+<td>
+
+`6-9`
+</td>
+<td>Events list and detail views, ordering, placeholder, "Happening now" logic</td>
+</tr>
+<tr>
+<td>US-1.2</td>
+<td>
+
+`2`
+</td>
+<td>
+
+`4-6`
+</td>
+<td>
+
+<table>
+<tr>
+<td>Filter UI and query, empty state</td>
+</tr>
+</table>
+
+</td>
+</tr>
+<tr>
+<td>US-1.3</td>
+<td>5</td>
+<td>
+
+`10-15`
+</td>
+<td>
+
+<table>
+<tr>
+<td>Sign-up records, duplicate check, My Events list, scheduled reminder</td>
+</tr>
+</table>
+
+</td>
+</tr>
+<tr>
+<td>US-2.3</td>
+<td>3</td>
+<td>
+
+`6-9`
+</td>
+<td>
+
+<table>
+<tr>
+<td>From, validation, photo upload, confirmation</td>
+</tr>
+</table>
+
+</td>
+</tr>
+<tr>
+<td>US-2.3</td>
+<td>5</td>
+<td>
+
+`10-15`
+</td>
+<td>
+
+<table>
+<tr>
+<td>Status history, my-reports view, notification on change</td>
+</tr>
+</table>
+
+</td>
+</tr>
+<tr>
+<td>US-2.3</td>
+<td>2</td>
+<td>
+
+`4-6`
+</td>
+<td>
+
+<table>
+<tr>
+<td>
+
+ 
+
+Anonymous flag, hiding identity in views
+</td>
+</tr>
+</table>
+
+</td>
+</tr>
+<tr>
+<td>
+
+**Total**
+</td>
+<td>
+
+**`20`**
+</td>
+<td>
+
+**`[x]`**
+</td>
+<td></td>
+</tr>
+</table>
 
 ---
 
 ## Persona 2 — `Chris Morin`
 
-> **Author:** Mir Shabab Hasnat · **NSID:** pnh498 · **Student #:** 11369045
-> **Feature area:** Incident Reporting · **Stakeholder source:** Admin User, University Relations and Communications, Interviews Sep 29th.
+> **Author:** Mir Shabab Hasnat · **NSID:** pnh498 · **Student #:** 11369045 **Feature area:** Incident Reporting · **Stakeholder source:** Admin User, University Relations and Communications, Interviews Sep 29th.
 
 ### 2.1 Persona
 
 | Attribute | Description |
-|---|---|
+|-----------|-------------|
 | **Descriptive Name** | Chris Morin |
-| **Vital Statistics** | 38. Team Lead, External Communications, University Relations, University of Saskatchewan. Recently moved into the lead role after 10 years in communications positions at the university. Lives in Saskatoon with his partner and young child. |
+| **Vital Statistics** | 38\. Team Lead, External Communications, University Relations, University of Saskatchewan. Recently moved into the lead role after 10 years in communications positions at the university. Lives in Saskatoon with his partner and young child. |
 | **Goals / Needs** | Stay aware of what the campus community is saying and experiencing before it becomes a public story. Escalate issues quickly to the right people (Protective Services or campus leaders). Get information that is structured, credible and verifiable, not scattered and anonymous. |
 | **Motivations** | Protecting the university's reputation and making sure its public response is accurate. He is accountable for every external channel, so a story that catches the university off guard lands on his team. He also genuinely wants campus problems to reach people who can fix them. |
 | **Frustrations** | No single tool captures every mention of the university across social media, news and Reddit, so he checks many platforms and still misses things. Monitoring tools return mostly irrelevant noise. Posts on open platforms like Reddit are unverified, so he can't tell whether 30 reports are 30 people or one person. Unverified claims can reach journalists before the university can confirm anything. |
@@ -121,11 +272,11 @@ title: Deliverable 1
 ### 2.3 User Stories
 
 | ID | User Story | Priority |
-|---|---|---|
+|----|------------|----------|
 | US-2.1A | As Chris, I want every incident report to include a date and time, a location, a category, a severity level and a description so that I can understand an issue at a glance without chasing details. | Must |
 | US-2.2A | As Chris, I want to view incidents on a campus heat map filtered by category, severity and date range so that I can see where issues concentrate and ignore what isn't relevant to me. | Must |
 | US-2.3A | As Chris, I want to see how many unique reporters are behind the reports in an area, alongside the total report count, so that I can tell whether an issue is widespread or driven by one person. | Must |
-| US-2.4B | As Chris, I want reports involving danger, injury or an imminent threat to prompt the reporter to contact Protective Services immediately so that urgent situations reach people who can respond instead of waiting in an app.| Could |
+| US-2.4B | As Chris, I want reports involving danger, injury or an imminent threat to prompt the reporter to contact Protective Services immediately so that urgent situations reach people who can respond instead of waiting in an app. | Could |
 | US-2.5B | As Chris, I want reports from first-time reporters to be held for moderator review before they appear publicly so that one bad actor can't flood the platform with false or harmful claims. | Could |
 | US-2.6B | As Chris, I want each report to show whether it came from a verified university community member so that I can judge how much weight to give it. | Should |
 
@@ -134,69 +285,74 @@ title: Deliverable 1
 ### 2.4 Acceptance Tests
 
 **AT-2.1A — Structured incident report**
+
 - **Given** a signed-in user is on the "Report an Incident" form
 - **When** they enter a date and time, pick a location on the map, choose a category (e.g. Maintenance, Hazard to Health, Safety), choose a severity (Low / Medium / High), add a description and submit
 - **Then** the report is saved with all five fields, and the reporter sees a confirmation with a reference number
 - **And** the report appears in the incident list with its category and severity visible
-- *Negative case:* **When** the user submits without a location, category or severity, **Then** the form is not submitted, each missing field is highlighted with a message, and the values already entered are kept
+- _Negative case:_ **When** the user submits without a location, category or severity, **Then** the form is not submitted, each missing field is highlighted with a message, and the values already entered are kept
 
 **AT-2.2A — Filterable incident heat map**
+
 - **Given** the database holds 30 approved incidents across 3 buildings with mixed categories, severities and dates
 - **When** Chris opens the heat map and filters to "Hazard to Health," "High" severity, last 7 days
 - **Then** only incidents matching all three filters affect the heat map, and the number of matching incidents is shown
 - **And** clearing the filters restores the full view
-- *Edge case:* **When** no incidents match the filters, **Then** the map shows "No incidents match these filters" instead of a blank or broken map
+- _Edge case:_ **When** no incidents match the filters, **Then** the map shows "No incidents match these filters" instead of a blank or broken map
 
 **AT-2.3A — Unique reporters vs. total reports**
+
 - **Given** 30 reports exist for the same building in one weekend: 25 from one account and 5 from five other accounts
 - **When** Chris selects that building on the map
 - **Then** the summary shows "30 reports from 6 unique reporters"
-- *Privacy case:* **Then** the reporters' identities are **not** shown in this summary; only the counts are visible
+- _Privacy case:_ **Then** the reporters' identities are **not** shown in this summary; only the counts are visible
 
 **AT-2.4B — Protective Services redirect**
+
 - **Given** a user is filling out the incident form
 - **When** they select a category or severity flagged as dangerous (e.g. "Safety – imminent threat," "Injury," or severity "High – danger to people")
 - **Then** before they can continue, a prominent prompt tells them to contact Protective Services immediately and shows the phone number as tappable, selectable text
 - **And** the user must acknowledge the prompt before continuing with the report
-- *Edge case:* **When** the user selects a non-dangerous category (e.g. "Maintenance – light out"), **Then** no prompt appears and the form continues normally
+- _Edge case:_ **When** the user selects a non-dangerous category (e.g. "Maintenance – light out"), **Then** no prompt appears and the form continues normally
 
 **AT-2.5B — Moderation hold for first-time reporters**
+
 - **Given** a user has never had a report approved
 - **When** they submit an incident report
 - **Then** it is saved with status "Pending review" and does **not** appear on the public map or list
 - **And** it appears in the moderator queue, where a moderator can approve or reject it
 - **And** once approved, it appears on the map within 10 seconds
-- *Negative case:* **Given** a user whose earlier reports were approved, **When** they submit a new report, **Then** it appears publicly without a hold
+- _Negative case:_ **Given** a user whose earlier reports were approved, **When** they submit a new report, **Then** it appears publicly without a hold
 
 **AT-2.6B — Verified reporter indicator**
+
 - **Given** one report was submitted from an account verified with a university email address and another from an unverified account
 - **When** Chris views both reports
 - **Then** the first shows a "Verified community member" badge and the second shows "Unverified"
-- *Edge case:* **Then** the badge includes a text label, not only an icon, so it can be read by screen readers
+- _Edge case:_ **Then** the badge includes a text label, not only an icon, so it can be read by screen readers
 
 ### 2.5 Story Points
 
-| User Story | Points | Est. Hours | Rationale                                                                                             |
-|------------|--------|------------|-------------------------------------------------------------------------------------------------------|
-| US-2.1     | 1      | ~1         | Form, validation, map location picker, category and severity lists, save endpoint                     |
-| US-2.2     | 2      | ~4         | Heat map layer, three combined filters, aggregation endpoint, empty state. New territory for the team |
-| US-2.3     | 1      | ~2         | One aggregate query (count vs. count distinct) plus a summary panel                                   |
-| US-2.4     | 1      | ~1         | Category/severity rule and an acknowledgement prompt. Small, but must be tested carefully             |
-| US-2.5     | 2      | ~4.        | Moderation status field, trust rule, moderator queue view, approve/reject actions                     |
-| US-2.6     | 1      | ~1.        | Verification flag from university email domain plus a badge on reports                                |
-| Total      | 8      | ~13        |                                                                                                       |
+| User Story | Points | Est. Hours | Rationale |
+|------------|--------|------------|-----------|
+| US-2.1 | 1 | \~1 | Form, validation, map location picker, category and severity lists, save endpoint |
+| US-2.2 | 2 | \~4 | Heat map layer, three combined filters, aggregation endpoint, empty state. New territory for the team |
+| US-2.3 | 1 | \~2 | One aggregate query (count vs. count distinct) plus a summary panel |
+| US-2.4 | 1 | \~1 | Category/severity rule and an acknowledgement prompt. Small, but must be tested carefully |
+| US-2.5 | 2 | \~4. | Moderation status field, trust rule, moderator queue view, approve/reject actions |
+| US-2.6 | 1 | \~1. | Verification flag from university email domain plus a badge on reports |
+| Total | 8 | \~13 |  |
 
 ---
 
 ## Persona 3 — `[DescriptiveName]`
 
-> **Author:** `[Full Name]` · **NSID:** `[abc123]` · **Student #:** `[11xxxxxxx]`
-> **Feature area:** Incident Reporting · **Stakeholder source:** University Relations representative, interviewed `[date]`
+> **Author:** `[Full Name]` · **NSID:** `[abc123]` · **Student #:** `[11xxxxxxx]` **Feature area:** Incident Reporting · **Stakeholder source:** University Relations representative, interviewed `[date]`
 
 ### 3.1 Persona
 
 | Attribute | Description |
-|---|---|
+|-----------|-------------|
 | **Descriptive Name** | `[e.g. DavidUniversityRelations]` |
 | **Vital Statistics** | `[Age range, role in University Relations, years at the university, team size, family situation]` |
 | **Goals / Needs** | `[e.g. What he wants to do with reported campus issues]` |
@@ -212,7 +368,7 @@ title: Deliverable 1
 ### 3.3 User Stories
 
 | ID | User Story | Priority |
-|---|---|---|
+|----|------------|----------|
 | US-3.1 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
 | US-3.2 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
 | US-3.3 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
@@ -222,43 +378,45 @@ title: Deliverable 1
 ### 3.4 Acceptance Tests
 
 **AT-3.1 — `[Short title for US-3.1]`**
+
 - **Given** `[...]`
 - **When** `[...]`
 - **Then** `[...]`
-- *Negative / edge case:* **When** `[...]` **Then** `[...]`
+- _Negative / edge case:_ **When** `[...]` **Then** `[...]`
 
 **AT-3.2 — `[Short title for US-3.2]`**
+
 - **Given** `[...]`
 - **When** `[...]`
 - **Then** `[...]`
-- *Negative / edge case:* **When** `[...]` **Then** `[...]`
+- _Negative / edge case:_ **When** `[...]` **Then** `[...]`
 
 **AT-3.3 — `[Short title for US-3.3]`**
+
 - **Given** `[...]`
 - **When** `[...]`
 - **Then** `[...]`
-- *Negative / edge case:* **When** `[...]` **Then** `[...]`
+- _Negative / edge case:_ **When** `[...]` **Then** `[...]`
 
 ### 3.5 Story Points
 
 | User Story | Points | Est. Hours | Rationale |
-|---|---|---|---|
+|------------|--------|------------|-----------|
 | US-3.1 | `[x]` | `[...]` | `[...]` |
 | US-3.2 | `[x]` | `[...]` | `[...]` |
 | US-3.3 | `[x]` | `[...]` | `[...]` |
-| **Total** | **`[x]`** | **`[x]`** | |
+| **Total** | **`[x]`** | **`[x]`** |  |
 
 ---
 
 ## Persona 4 — `[DescriptiveName]`
 
-> **Author:** `[Full Name]` · **NSID:** `[abc123]` · **Student #:** `[11xxxxxxx]`
-> **Feature area:** `[e.g. Campus Map / Dashboard]` · **Stakeholder source:** `[...]`
+> **Author:** `[Full Name]` · **NSID:** `[abc123]` · **Student #:** `[11xxxxxxx]` **Feature area:** `[e.g. Campus Map / Dashboard]` · **Stakeholder source:** `[...]`
 
 ### 4.1 Persona
 
 | Attribute | Description |
-|---|---|
+|-----------|-------------|
 | **Descriptive Name** | `[...]` |
 | **Vital Statistics** | `[...]` |
 | **Goals / Needs** | `[...]` |
@@ -274,7 +432,7 @@ title: Deliverable 1
 ### 4.3 User Stories
 
 | ID | User Story | Priority |
-|---|---|---|
+|----|------------|----------|
 | US-4.1 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
 | US-4.2 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
 | US-4.3 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
@@ -284,32 +442,33 @@ title: Deliverable 1
 ### 4.4 Acceptance Tests
 
 **AT-4.1 — `[Short title for US-4.1]`**
+
 - **Given** `[...]`
 - **When** `[...]`
 - **Then** `[...]`
-- *Negative / edge case:* **When** `[...]` **Then** `[...]`
+- _Negative / edge case:_ **When** `[...]` **Then** `[...]`
 
 **AT-4.2 — `[Short title for US-4.2]`**
+
 - **Given** `[...]`
 - **When** `[...]`
 - **Then** `[...]`
-- *Negative / edge case:* **When** `[...]` **Then** `[...]`
+- _Negative / edge case:_ **When** `[...]` **Then** `[...]`
 
 **AT-4.3 — `[Short title for US-4.3]`**
+
 - **Given** `[...]`
 - **When** `[...]`
 - **Then** `[...]`
-- *Negative / edge case:* **When** `[...]` **Then** `[...]`
+- _Negative / edge case:_ **When** `[...]` **Then** `[...]`
 
 ### 4.5 Story Points
 
 | User Story | Points | Est. Hours | Rationale |
-|---|---|---|---|
+|------------|--------|------------|-----------|
 | US-4.1 | `[x]` | `[...]` | `[...]` |
 | US-4.2 | `[x]` | `[...]` | `[...]` |
 | US-4.3 | `[x]` | `[...]` | `[...]` |
-| **Total** | **`[x]`** | **`[x]`** | |
+| **Total** | **`[x]`** | **`[x]`** |  |
 
 ---
-
-
