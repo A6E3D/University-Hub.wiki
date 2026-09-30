@@ -375,7 +375,7 @@ Anonymous flag, hiding identity in views
 | US-3.4 | As Fatima, I want event listings to show whether free food is offered so that I can recommend the incentive to clubs whose events are at risk of low turnout.| |
 | US-3.5 | As Fatima, I want a streamlined process for creating a new club and adding its founding executives so that new clubs can be ratified and operational without manual paperwork.| |
 | US-3.6 | As Fatima, I want club election results recorded in the platform so that leadership transitions are transparent and documented over time. | |
-
+| US-3.7 | As Fatima, I want each club to have a portfolio page showing its executives, current membership, and history of past events so that I can assess a club's activity level and standing at a glance. | Must |
 
 **INVEST check:** *To be updated*
 
@@ -416,17 +416,31 @@ Anonymous flag, hiding identity in views
 - **Then** the club appears in the directory with its executives listed and an empty roster ready for member sign-ups
 - _Negative case:_ **When** a required field (club name, category, or at least one executive) is missing, **Then** the club cannot be published and the missing fields are highlighted
 
+**AT-3.6 — Election results tracking**
+
+- **Given** a club holds an executive election
+- **When** the results are entered into the system
+- **Then** the club's executive list updates to reflect the newly elected members, and a dated election record is stored
+- _Edge case:_ **Given** the entered results include a tie, **When** Fatima reviews the record, **Then** the system flags the tie for manual resolution instead of assigning a winner automatically
+
+**AT-3.7 — Club portfolio overview**
+
+- **Given** a club has 3 executives, 42 members, and 5 past events logged in the system
+- **When** Fatima opens the club's portfolio page
+- **Then** the page displays the current executive list, total membership count, and a chronological list of past events
+- _Edge case:_ **Given** a newly ratified club has no logged events yet, **When** Fatima opens its portfolio page, **Then** the events section displays "No events recorded yet" instead of an empty or broken list
+
 ### 3.5 Story Points
 
 
 | User Story | Points | Est. Hours | Rationale |
 |------------|--------|------------|-----------|
 | US-3.1 | 3 | ~6 | Calendar view, conflict-detection logic across rooms and time ranges, approval workflow — new, moderately complex feature |
-| US-3.2 | 2 | ~4 | Expense logging, aggregate spend-vs-budget calculation, over-budget flag |
-| US-3.3 | 2 | ~4 | Scheduled reminder job, notification delivery, cancellation handling |
-| US-3.4 | 1 | ~2 | Boolean field on events plus display/filter logic — small |
-| US-3.5 | 3 | ~6 | Multi-field club creation form, validation, directory integration, initial roster |
-| US-3.6 | 2 | ~4 | Result entry, executive list update, tie-flagging edge case |
+| US-3.2 | 2 | ~4 | Scheduled reminder job, notification delivery, cancellation handling |
+| US-3.3 | 1 | ~2 | Boolean field on events plus display/filter logic — small |
+| US-3.4 | 3 | ~6 | Multi-field club creation form, validation, directory integration, initial roster |
+| US-3.5 | 2 | ~4 | Result entry, executive list update, tie-flagging edge case |
+| US-3.7 | 2 | ~4 | Aggregates existing club data (executives, members, events) into a single read-only view — no new data entry required |
 | **Total** | **13** | **~26** | |
 
 ---
