@@ -114,15 +114,20 @@ title: Deliverable 1
 
 ### 2.2 Epic
 
-**E2:** As `[persona]`, I want to `[goal / desired feature]` so that `[value / benefit]`.
+**E2A:** As Chris Morin, I want to see campus incident reports in one structured, filterable view so that I can spot emerging issues without scanning a dozen platforms and wading through irrelevant noise..
+
+**E2B:** As Chris Morin, I want to see campus incident reports in one structured, filterable view so that I can spot emerging issues without scanning a dozen platforms and wading through irrelevant noise..
 
 ### 2.3 User Stories
 
 | ID | User Story | Priority |
 |---|---|---|
-| US-2.1 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
-| US-2.2 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
-| US-2.3 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
+| US-2.1A | As Chris, I want every incident report to include a date and time, a location, a category, a severity level and a description so that I can understand an issue at a glance without chasing details. | Must |
+| US-2.2A | As Chris, I want to view incidents on a campus heat map filtered by category, severity and date range so that I can see where issues concentrate and ignore what isn't relevant to me. | Must |
+| US-2.3A | As Chris, I want to see how many unique reporters are behind the reports in an area, alongside the total report count, so that I can tell whether an issue is widespread or driven by one person. | Must |
+| US-2.4B | As Chris, I want reports involving danger, injury or an imminent threat to prompt the reporter to contact Protective Services immediately so that urgent situations reach people who can respond instead of waiting in an app.| Could |
+| US-2.5B | As Chris, I want reports from first-time reporters to be held for moderator review before they appear publicly so that one bad actor can't flood the platform with false or harmful claims. | Could |
+| US-2.6B | As MikeMediaMonitor, I want each report to show whether it came from a verified university community member so that I can judge how much weight to give it. | Should |
 
 **INVEST check:** `[...]`
 
