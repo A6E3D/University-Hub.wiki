@@ -369,12 +369,12 @@ Anonymous flag, hiding identity in views
 
 | ID | User Story | Priority |
 |----|------------|----------|
-| US-3.1 | As Fatima, I want to see all existing and requested club space bookings in one calendar view so that I can catch scheduling conflicts before approving a new request. | Must |
-| US-3.2 | As Fatima, I want each club's spending to be tracked against its allocated budget so that I can prepare the annual Union budget and flag clubs approaching their limit. | Must |
-| US-3.3 | As Fatima, I want events to automatically remind registered students before they happen so that turnout improves and fewer events are missed due to forgetfulness.| Should |
-| US-3.4 | As Fatima, I want event listings to show whether free food is offered so that I can recommend the incentive to clubs whose events are at risk of low turnout.| Should |
-| US-3.5 | As Fatima, I want a streamlined process for creating a new club and adding its founding executives so that new clubs can be ratified and operational without manual paperwork.| Could |
-| US-3.6 | As Fatima, I want club election results recorded in the platform so that leadership transitions are transparent and documented over time. | Could |
+| US-3.1 | As Fatima, I want to see all existing and requested club space bookings in one calendar view so that I can catch scheduling conflicts before approving a new request. | |
+| US-3.2 | As Fatima, I want each club's spending to be tracked against its allocated budget so that I can prepare the annual Union budget and flag clubs approaching their limit. | |
+| US-3.3 | As Fatima, I want events to automatically remind registered students before they happen so that turnout improves and fewer events are missed due to forgetfulness.| |
+| US-3.4 | As Fatima, I want event listings to show whether free food is offered so that I can recommend the incentive to clubs whose events are at risk of low turnout.| |
+| US-3.5 | As Fatima, I want a streamlined process for creating a new club and adding its founding executives so that new clubs can be ratified and operational without manual paperwork.| |
+| US-3.6 | As Fatima, I want club election results recorded in the platform so that leadership transitions are transparent and documented over time. | |
 
 
 **INVEST check:** Each story stands alone (Independent) and targets one operational pain point rather than a bundle. Priorities and thresholds (e.g., reminder timing, budget warning levels) are open to negotiation with the team (Negotiable). Each ties directly to a responsibility Fatima is accountable for — bookings, budget, turnout, club onboarding (Valuable). Scope is concrete enough to estimate confidently (Estimable), and each fits within a single morning-to-afternoon of work (Small). Every story has a Given/When/Then test with at least one negative or edge case (Testable). US-3.5 and US-3.6 are marked Could rather than Must, since they add real scope (multi-field forms, tie handling) without being blocking for the core booking/finance/turnout problems.
