@@ -17,7 +17,7 @@ title: Deliverable 1
 | Persona | Feature Area | Name | NSID | Student Number |
 |---|---|---|---|---|
 | Persona 1 | `[e.g. Campus Clubs]` | `[Full Name]` | `[abc123]` | `[11xxxxxxx]` |
-| Persona 2 | `[e.g. Campus Events]` | Mir Shabab Hasnat | pnh498 | 11369045 |
+| Persona 2 | Incident Reporting | Mir Shabab Hasnat | pnh498 | 11369045 |
 | Persona 3 | '[e.g. Incident Report]' | `[Full Name]` | `[abc123]` | `[11xxxxxxx]` |
 | Persona 4 | `[e.g. Campus Map / Dashboard]` | `[Full Name]` | `[abc123]` | `[11xxxxxxx]` |
 
