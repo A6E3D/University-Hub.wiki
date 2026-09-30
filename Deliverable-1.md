@@ -13,10 +13,10 @@ title: Deliverable 1
 
 | Persona | Feature Area | Name | NSID | Student Number |
 |---------|--------------|------|------|----------------|
-| Persona 1 |  | Borhan Uddin | hvr193 | 11342068 |
+| Persona 1 | Event Management | Borhan Uddin | hvr193 | 11342068 |
 | Persona 2 | Incident Reporting | Mir Shabab Hasnat | pnh498 | 11369045 |
 | Persona 3 | Clubs Management | Muhammad Abeed Hassan | gva135 | 11353934 |
-| Persona 4 | `[e.g. Campus Map / Dashboard]` | `[Harris Massroor]` | `[Bgl742]` | `[11340878]` |
+| Persona 4 | `[e.g. Campus Map / Dashboard]` | `[Harris Massroor]` | `[Bgl742]` | `[11340878] ` |
 
 <!--Numbering scheme used throughout: Persona N → Epic EN → User Story US-N.x → Acceptance Test AT-N.x
      e.g. Persona 3 → E3 → US-3.1, US-3.2 → AT-3.1, AT-3.2-->
@@ -49,65 +49,57 @@ Epic2: In the four year I have been in university, I had to face a lot of issues
 
 **Epic 1**
 
-**User Story 1.1:** As a fourth-year student, I cannot attend every event, so I have certain criteria for the events I will attend, such as event name, time/date, location, attendance, food provided, and if I need to bring anything for the event. So, I want to be able to browse these about the event.
+**User Story 1.1A:** As a fourth-year student, I cannot attend every event, so I have certain criteria for the events I will attend, such as event name, time/date, location, attendance, food provided, and if I need to bring anything for the event. So, I want to be able to browse these about the event.
 
-**User Story 1.2**: I am a current student, and budget is an important thing for me. So, I want to be able to filter events for free or paid so I can attend events that are more in my budget.
+**User Story 1.2A**: I am a current student, and budget is an important thing for me. So, I want to be able to filter events for free or paid so I can attend events that are more in my budget.
 
-**User Story 1.3**: When I sign up for an event, I only want me and the event organizers to see that I signed up for the event.
-
-**User Story 1.4:** I want to get notifications or can set a reminder for the events I signed up for so that I do not forget to attend.
-
- 
+**User Story 1.3A**: When I sign up for an event, I only want me and the event organizers to see that I signed up for the event. 
 
 **Epic 2**
 
-**User Story 2.1:** I want to report an issue with details such as image, location, and description. So, it’s easier to determine where and what the issue is.
+**User Story 2.4B:** I want to report an issue with details such as image, location, and description. So, it’s easier to determine where and what the issue is.
 
-**User Story 2.2:** I want to see the status of my reports so that I know whether they are being worked on.
+**User Story 2.5B:** I want to see the status of my reports so that I know whether they are being worked on.
 
-**User Story 2.3:** I want the ability to report issues with accuracy and see how the submitted report is progressing.
-
-**User Story 2.4:** Anonymity is an important thing for me in issue reporting; I want to be able to report issues anonymously. But I also do not want any false reports because of this anonymity.
+**User Story 2.6B:** I want the ability to report issues with accuracy and see how the submitted report is progressing.
 
 **Step 4: Acceptance tests**
 
-**AT 1.1: Browse upcoming events**
+**AT 1.1A: Browse upcoming events**
 
 ·       Given 4 upcoming events exist, when I open the events page, then event should show poster, name, date/time and attendee count.
 
-*  When I open particular event dashboard for details, then food provided and what to bring are shown; if one is empty, that field should remain hidden.
-*  An event with no poster should provide a default/placeholder image.
-*  A current event that is ongoing should be labelled “Happening now.”
+* When I open particular event dashboard for details, then food provided and what to bring are shown; if one is empty, that field should remain hidden.
+* An event with no poster should provide a default/placeholder image.
+* A current event that is ongoing should be labelled “Happening now.”
 
-**AT 1.2: Event finder**
+**AT 1.2A: Event finder**
 
 * Given there is 5 even 3 free and 2 paid, when I select “Free”, then exactly the 3 free events appear.
 * When I select “paid” then exactly the 2 paid events show up.
 * If I do not use the filter all 5 events show.
 * In case no event matches the filter search, “NO EVENT FOUND” is shown.
 
-**AT 1.3: Sign up and get a reminder**
+**AT 1.3A: Sign up and get a reminder**
 
 * · When I sign up for an event, its attendee count goes up by 1 and it appears in my Event list.
 * · If I try to sign up for the same event I am signed up for, it should prompt a message “Already Signed up”
 * Given I signed up for an event with start time 6:00pm, I should be able to set up a custom reminder for that event.
 
-**AT 2.1: Report a campus issue**
+**AT 1.4B: Report a campus issue**
 
 * When an issue is submitted, all the required fields should be filled up, if one of the required fields are missing, then the report is rejected and the missing field is highlighted.
 * When submitting an image for the report, only accepted formats are JPG and PNG, other file types are rejected.
 * When a valid report is submitted, then a report ID is created in respect to the user and the status changes to "Submitted."
 *  
 
-**AT 2.2: Track status and get notified**
+**AT 1.5B: Track status and get notified**
 
 * · When a report is submitted, there should be one of three statuses shown: Submitted, In Progress, and Resolved.
 * · When admin or staff changes the report status, it shows up on the user end with a notification or a reminder saying the report status changed.
 * · Each user can only see their reports on their dashboard and get status changes notifications about those reports.
 
- 
-
-**AT 2.3: Report anonymously**
+**AT 1.6B: Report anonymously**
 
 * · Reports submission should have an "Anonymous" an option; when “Anonymous” is selected and submitted, then user details are hidden.
 * · The anonymous reports should still end up on my dashboard.
@@ -124,7 +116,7 @@ Epic2: In the four year I have been in university, I had to face a lot of issues
 <th>Rationale</th>
 </tr>
 <tr>
-<td>US-1.1</td>
+<td>US-1.1A</td>
 <td>
 
 `3`
@@ -136,7 +128,7 @@ Epic2: In the four year I have been in university, I had to face a lot of issues
 <td>Events list and detail views, ordering, placeholder, "Happening now" logic</td>
 </tr>
 <tr>
-<td>US-1.2</td>
+<td>US-1.2A</td>
 <td>
 
 `2`
@@ -156,7 +148,7 @@ Epic2: In the four year I have been in university, I had to face a lot of issues
 </td>
 </tr>
 <tr>
-<td>US-1.3</td>
+<td>US-1.3A</td>
 <td>5</td>
 <td>
 
@@ -173,7 +165,7 @@ Epic2: In the four year I have been in university, I had to face a lot of issues
 </td>
 </tr>
 <tr>
-<td>US-2.3</td>
+<td>US-1.4B</td>
 <td>3</td>
 <td>
 
@@ -190,7 +182,7 @@ Epic2: In the four year I have been in university, I had to face a lot of issues
 </td>
 </tr>
 <tr>
-<td>US-2.3</td>
+<td>US-1.5B</td>
 <td>5</td>
 <td>
 
@@ -207,7 +199,7 @@ Epic2: In the four year I have been in university, I had to face a lot of issues
 </td>
 </tr>
 <tr>
-<td>US-2.3</td>
+<td>US-1.6B</td>
 <td>2</td>
 <td>
 
@@ -347,14 +339,14 @@ Anonymous flag, hiding identity in views
 
 ## Persona 3 — Fatima Al-Azaawi
 
-> **Author:** `Muhammad Abeed Hassan · **NSID:** gva135 · **Student #:** 11353934 **Feature area:** Clubs Coordinator and Management **Stakeholder source:** Student Union Vice-President Operations and Finance interviewed 28th September 2026
+> **Author:** \`Muhammad Abeed Hassan · **NSID:** gva135 · **Student #:** 11353934 **Feature area:** Clubs Coordinator and Management **Stakeholder source:** Student Union Vice-President Operations and Finance interviewed 28th September 2026
 
 ### 3.1 Persona
 
 | Attribute | Description |
 |-----------|-------------|
 | **Descriptive Name** | Fatima Al-Azaawi |
-| **Vital Statistics** | 23. Vice-President Operations and Finance, Student Union, in her final year of a Chemical Engineering degree while completing an internship at Nutrien researching phosphate. Sits on a 4-person executive team. An international student from Libya whose family lives in Libya, whom she visits periodically. Lives with her cat, Momo. |
+| **Vital Statistics** | 23\. Vice-President Operations and Finance, Student Union, in her final year of a Chemical Engineering degree while completing an internship at Nutrien researching phosphate. Sits on a 4-person executive team. An international student from Libya whose family lives in Libya, whom she visits periodically. Lives with her cat, Momo. |
 | **Goals / Needs** | Keep club space bookings conflict-free and transparent. Track each club's budget against its spending as part of preparing the annual Union budget. Reduce missed events and low turnout across campus groups through better visibility and timely reminders. Streamline how new clubs are created, staffed, and transitioned through elections. |
 | **Motivations** | Directly accountable for the Union's operational and financial health, including the annual budget and audit. Wants campus groups to run smoothly without her having to manually chase down booking conflicts, unreported spending, or clubs that quietly stop functioning. Cares about student engagement and sees incentives like free food as a practical, low-cost way to improve turnout. |
 | **Frustrations** | Space bookings are handled through a static form with no visibility into existing bookings, so conflicts surface only after the fact. Club finances are reported inconsistently, making budget prep and audit support slower than it should be. Events suffer from low turnout due to schedule conflicts, poor timing, or simply low visibility, not lack of interest. Creating a new club, onboarding its executives, and recording election results all rely on manual, ad hoc processes. |
@@ -369,15 +361,15 @@ Anonymous flag, hiding identity in views
 
 | ID | User Story | Priority |
 |----|------------|----------|
-| US-3.1 | As Fatima, I want to see all existing and requested club space bookings in one calendar view so that I can catch scheduling conflicts before approving a new request. | |
-| US-3.2 | As Fatima, I want each club's spending to be tracked against its allocated budget so that I can prepare the annual Union budget and flag clubs approaching their limit. | |
-| US-3.3 | As Fatima, I want events to automatically remind registered students before they happen so that turnout improves and fewer events are missed due to forgetfulness.| |
-| US-3.4 | As Fatima, I want event listings to show whether free food is offered so that I can recommend the incentive to clubs whose events are at risk of low turnout.| |
-| US-3.5 | As Fatima, I want a streamlined process for creating a new club and adding its founding executives so that new clubs can be ratified and operational without manual paperwork.| |
-| US-3.6 | As Fatima, I want club election results recorded in the platform so that leadership transitions are transparent and documented over time. | |
+| US-3.1 | As Fatima, I want to see all existing and requested club space bookings in one calendar view so that I can catch scheduling conflicts before approving a new request. |  |
+| US-3.2 | As Fatima, I want each club's spending to be tracked against its allocated budget so that I can prepare the annual Union budget and flag clubs approaching their limit. |  |
+| US-3.3 | As Fatima, I want events to automatically remind registered students before they happen so that turnout improves and fewer events are missed due to forgetfulness. |  |
+| US-3.4 | As Fatima, I want event listings to show whether free food is offered so that I can recommend the incentive to clubs whose events are at risk of low turnout. |  |
+| US-3.5 | As Fatima, I want a streamlined process for creating a new club and adding its founding executives so that new clubs can be ratified and operational without manual paperwork. |  |
+| US-3.6 | As Fatima, I want club election results recorded in the platform so that leadership transitions are transparent and documented over time. |  |
 | US-3.7 | As Fatima, I want each club to have a portfolio page showing its executives, current membership, and history of past events so that I can assess a club's activity level and standing at a glance. | Must |
 
-**INVEST check:** *To be updated*
+**INVEST check:** _To be updated_
 
 ### 3.4 Acceptance Tests
 
@@ -391,6 +383,7 @@ Anonymous flag, hiding identity in views
 **AT-3.2 — Club budget tracking**
 
 **Given** a club has an allocated budget of $500 and has logged $420 in approved expenses
+
 - **When** Fatima opens the club's finance page
 - **Then** the page displays the allocated budget, amount spent, and remaining balance ($80)
 - _Negative case:_ **When** logged expenses exceed the allocated budget, **Then** the finance page displays a visible over-budget warning rather than a silent negative balance
@@ -432,16 +425,15 @@ Anonymous flag, hiding identity in views
 
 ### 3.5 Story Points
 
-
 | User Story | Points | Est. Hours | Rationale |
 |------------|--------|------------|-----------|
-| US-3.1 | 3 | ~6 | Calendar view, conflict-detection logic across rooms and time ranges, approval workflow — new, moderately complex feature |
-| US-3.2 | 2 | ~4 | Scheduled reminder job, notification delivery, cancellation handling |
-| US-3.3 | 1 | ~2 | Boolean field on events plus display/filter logic — small |
-| US-3.4 | 3 | ~6 | Multi-field club creation form, validation, directory integration, initial roster |
-| US-3.5 | 2 | ~4 | Result entry, executive list update, tie-flagging edge case |
-| US-3.7 | 2 | ~4 | Aggregates existing club data (executives, members, events) into a single read-only view — no new data entry required |
-| **Total** | **13** | **~26** | |
+| US-3.1 | 3 | \~6 | Calendar view, conflict-detection logic across rooms and time ranges, approval workflow — new, moderately complex feature |
+| US-3.2 | 2 | \~4 | Scheduled reminder job, notification delivery, cancellation handling |
+| US-3.3 | 1 | \~2 | Boolean field on events plus display/filter logic — small |
+| US-3.4 | 3 | \~6 | Multi-field club creation form, validation, directory integration, initial roster |
+| US-3.5 | 2 | \~4 | Result entry, executive list update, tie-flagging edge case |
+| US-3.7 | 2 | \~4 | Aggregates existing club data (executives, members, events) into a single read-only view — no new data entry required |
+| **Total** | **13** | **\~26** |  |
 
 ---
 
@@ -463,8 +455,7 @@ Anonymous flag, hiding identity in views
 
 ### 4.2 Epic
 
-**E4:** As `[BusyBasisah]`, I want to `[able to get notifications when an event is about to happen and the person should be notified at least a hour before the event.
-]` so that `[Students don't miss any Events Happning around campus]`.
+**E4:** As `[BusyBasisah]`, I want to `[able to get notifications when an event is about to happen and the person should be notified at least a hour before the event. ]` so that `[Students don't miss any Events Happning around campus]`.
 
 ### 4.3 User Stories
 
@@ -510,46 +501,151 @@ Anonymous flag, hiding identity in views
 
 ---
 
-
 ## 6. Prioritized Product Backlog
 
-**GitLab board:** [link to issue board]
+**GitLab board:** \[link to issue board\]
 
 ### Prioritized
 
-| Rank | ID | User Story | Persona · Owner | Epic | Priority | Points | Notes |
-|---|---|---|---|---|---|---|---|
-| 1 | US-2.1A | Structured incident report (date, location, category, severity, description) | P2 · Mir Shabab Hasnat | E2A | Must | 1 | Data source for the heat map and all other incident features |
-| 2 | US-2.2A | Incident heat map filtered by category, severity and date range | P2 · Mir Shabab Hasnat | E2A | Must | 2 | Depends on US-2.1A and the campus map |
-| 3 | | | | | | | |
-| 4 | | | | | | | |
-| 5 | | | | | | | |
-| 6 | | | | | | | |
-| 7 | | | | | | | |
-| 8 | | | | | | | |
-| 9 | | | | | | | |
+<table>
+<tr>
+<th>Rank</th>
+<th>ID</th>
+<th>User Story</th>
+<th>Persona · Owner</th>
+<th>Epic</th>
+<th>Priority</th>
+<th>Points</th>
+<th>Notes</th>
+</tr>
+<tr>
+<td>1</td>
+<td>US-2.1A</td>
+<td>Structured incident report (date, location, category, severity, description)</td>
+<td>P2 · Mir Shabab Hasnat</td>
+<td>E2A</td>
+<td>Must</td>
+<td>1</td>
+<td>Data source for the heat map and all other incident features</td>
+</tr>
+<tr>
+<td>2</td>
+<td>US-2.2A</td>
+<td>Incident heat map filtered by category, severity and date range</td>
+<td>P2 · Mir Shabab Hasnat</td>
+<td>E2A</td>
+<td>Must</td>
+<td>2</td>
+<td>Depends on US-2.1A and the campus map</td>
+</tr>
+<tr>
+<td>3</td>
+<td>US 1.1A</td>
+<td>
+
+**Browse upcoming events**
+</td>
+<td>P1 Borhan uddin</td>
+<td>E1A</td>
+<td>Must</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>US 1.2A</td>
+<td>
+
+**Event finder (Filter)**
+</td>
+<td>P1 - Borhan Uddin</td>
+<td>E1A</td>
+<td>Must</td>
+<td>2</td>
+<td>Must finish 1.1A to start</td>
+</tr>
+<tr>
+<td>5</td>
+<td>US 1.3A</td>
+<td>
+
+**Sign up and get a reminder**
+</td>
+<td>
+
+P1-Borhan
+
+Uddin
+</td>
+<td>E1A</td>
+<td>Must</td>
+<td>5</td>
+<td>sign up is 1st priority, reminder maybe included  </td>
+</tr>
+<tr>
+<td>6</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</table>
 
 ### Unprioritized
 
-| # | ID | User Story | Persona · Owner | Epic | Priority | Points | Notes |
-|---|---|---|---|---|---|---|---|
+| \# | ID | User Story | Persona · Owner | Epic | Priority | Points | Notes |
+|----|----|------------|-----------------|------|----------|--------|-------|
 | 10 | US-2.3A | Show unique reporters vs. total reports | P2 · Mir Shabab Hasnat | E2A | Must | 1 | Summary panel on the heat map |
-| 11 | US-2.4B | Prompt reporters to contact Protective Services for dangerous incidents | P2 · Mir Shabab Hasnat | E2B | Could | 1 | |
-| 12 | US-2.5B | Hold first-time reporters' reports for moderator review | P2 · Mir Shabab Hasnat | E2B | Could | 2 | |
-| 13 | US-2.6B | Show whether a reporter is a verified community member | P2 · Mir Shabab Hasnat | E2B | Should | 1 | |
-| 14 | | | | | | | |
-| 15 | | | | | | | |
-| 16 | | | | | | | |
-| 17 | | | | | | | |
-| 18 | | | | | | | |
-| 19 | | | | | | | |
-| 20 | | | | | | | |
-| 21 | | | | | | | |
+| 11 | US-2.4B | Prompt reporters to contact Protective Services for dangerous incidents | P2 · Mir Shabab Hasnat | E2B | Could | 1 |  |
+| 12 | US-2.5B | Hold first-time reporters' reports for moderator review | P2 · Mir Shabab Hasnat | E2B | Could | 2 |  |
+| 13 | US-2.6B | Show whether a reporter is a verified community member | P2 · Mir Shabab Hasnat | E2B | Should | 1 |  |
+| 14 | US-2.4B | Report A campus issue with details | P1 - Borhan Uddin | E2B | Could | 1 | Might overlap with other US |
+| 15 | US-2.5B | **Track status and get notified** | P1- Borhan Uddin | E2B | Could | 1 | Tracking and notification are substantial amount of work, low priority |
+| 16 | **US-1.6B** | **Report anonymously** | P1- Borhan Uddin | E2B | Could | 2 | Not an important feature to the core platform  |
+| 17 |  |  |  |  |  |  |  |
+| 18 |  |  |  |  |  |  |  |
+| 19 |  |  |  |  |  |  |  |
+| 20 |  |  |  |  |  |  |  |
+| 21 |  |  |  |  |  |  |  |
 
 ### Totals
 
-| | Stories | Points |
-|---|---|---|
-| Prioritized | 9 | |
-| Unprioritized | 12 | |
-| **Total** | **21** | |
+|  | Stories | Points |
+|--|---------|--------|
+| Prioritized | 9 |  |
+| Unprioritized | 12 |  |
+| **Total** | **21** |  |
+
