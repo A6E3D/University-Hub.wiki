@@ -176,12 +176,15 @@ title: Deliverable 1
 
 ### 2.5 Story Points
 
-| User Story | Points | Est. Hours | Rationale |
-|---|---|---|---|
-| US-2.1 | `[x]` | `[...]` | `[...]` |
-| US-2.2 | `[x]` | `[...]` | `[...]` |
-| US-2.3 | `[x]` | `[...]` | `[...]` |
-| **Total** | **`[x]`** | **`[x]`** | |
+| User Story | Points | Est. Hours | Rationale                                                                                             |
+|------------|--------|------------|-------------------------------------------------------------------------------------------------------|
+| US-2.1     | 1      | ~1         | Form, validation, map location picker, category and severity lists, save endpoint                     |
+| US-2.2     | 2      | ~4         | Heat map layer, three combined filters, aggregation endpoint, empty state. New territory for the team |
+| US-2.3     | 1      | ~2         | One aggregate query (count vs. count distinct) plus a summary panel                                   |
+| US-2.4     | 1      | ~1         | Category/severity rule and an acknowledgement prompt. Small, but must be tested carefully             |
+| US-2.5     | 2      | ~4.        | Moderation status field, trust rule, moderator queue view, approve/reject actions                     |
+| US-2.6     | 1      | ~1.        | Verification flag from university email domain plus a badge on reports                                |
+| Total      | 8      | ~13        |                                                                                                       |
 
 ---
 
