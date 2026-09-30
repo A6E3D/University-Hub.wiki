@@ -95,22 +95,22 @@ title: Deliverable 1
 
 ---
 
-## Persona 2 — `[DescriptiveName]`
+## Persona 2 — `Chris Morin`
 
-> **Author:** `[Full Name]` · **NSID:** `[abc123]` · **Student #:** `[11xxxxxxx]`
-> **Feature area:** `[e.g. Campus Events]` · **Stakeholder source:** `[e.g. Student user, interviewed Oct X]`
+> **Author:** Mir Shabab Hasnat · **NSID:** pnh498 · **Student #:** 11369045
+> **Feature area:** Incident Reporting · **Stakeholder source:** Admin User, University Relations and Communications, Interviews Sep 29th.
 
 ### 2.1 Persona
 
 | Attribute | Description |
 |---|---|
-| **Descriptive Name** | `[e.g. PriyaFirstYearExplorer]` |
-| **Vital Statistics** | `[Age, job/program and year, family/living situation, other relevant context]` |
-| **Goals / Needs** | `[...]` |
-| **Motivations** | `[...]` |
-| **Frustrations** | `[...]` |
-| **Activities** | `[...]` |
-| **Technical Usage / Proficiency** | `[...]` |
+| **Descriptive Name** | Chris Morin |
+| **Vital Statistics** | 38. Team Lead, External Communications, University Relations, University of Saskatchewan. Recently moved into the lead role after 10 years in communications positions at the university. Lives in Saskatoon with his partner and young child. |
+| **Goals / Needs** | Stay aware of what the campus community is saying and experiencing before it becomes a public story. Escalate issues quickly to the right people (Protective Services or campus leaders). Get information that is structured, credible and verifiable, not scattered and anonymous. |
+| **Motivations** | Protecting the university's reputation and making sure its public response is accurate. He is accountable for every external channel, so a story that catches the university off guard lands on his team. He also genuinely wants campus problems to reach people who can fix them. |
+| **Frustrations** | No single tool captures every mention of the university across social media, news and Reddit, so he checks many platforms and still misses things. Monitoring tools return mostly irrelevant noise. Posts on open platforms like Reddit are unverified, so he can't tell whether 30 reports are 30 people or one person. Unverified claims can reach journalists before the university can confirm anything. |
+| **Activities** | Meets with campus units (colleges, research, student events, Huskies Athletics) about upcoming content and where it should go. Scans social media, local news, Reddit and the student newsletter. Escalates issues by email, phone and Teams. Writes communications policy and trains staff. Mostly desk-based, but attends events during busy periods like September and Homecoming. |
+| **Technical Usage / Proficiency** | High as a professional user of digital communications tools: social media platforms, web content management, YouTube, Google Alerts, third-party keyword-monitoring tools, Microsoft Teams and email. Not a developer. He judges tools by whether they cut noise and give him information he can trust. Uses a laptop at his desk and a phone at events. |
 
 ### 2.2 Epic
 
