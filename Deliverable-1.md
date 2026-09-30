@@ -1,5 +1,5 @@
 ---
-title: Deliverable 1 - Software Req
+title: Deliverable 1
 ---
 # Deliverable 1 — Software Requirements
 
