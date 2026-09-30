@@ -1,5 +1,5 @@
 ---
-title: Deliverable 1
+title: Deliverable 1 - Personas
 ---
 # Deliverable 1 — Software Requirements
 
