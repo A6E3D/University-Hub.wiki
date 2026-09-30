@@ -651,192 +651,93 @@ Uddin
 
 # University Hub: Conceptual Data Model
 
-```mermaid
-erDiagram
-    USER ||--o{ CLUB_MEMBER : "joins"
-    CLUB ||--o{ CLUB_MEMBER : "has"
-    CLUB ||--o{ EVENT : "hosts"
-    USER ||--o{ EVENT : "organizes"
-    EVENT ||--o{ EVENT_SIGNUP : "receives"
-    USER ||--o{ EVENT_SIGNUP : "makes"
-    USER ||--o{ REMINDER : "sets"
-    EVENT ||--o{ REMINDER : "has"
-    USER ||--o{ NOTIFICATION : "receives"
-    BUILDING ||--o{ ROOM : "contains"
-    BUILDING ||--o{ EVENT : "location of"
-    ROOM ||--o{ ROOM_BOOKING : "booked in"
-    CLUB ||--o{ ROOM_BOOKING : "requests"
-    CLUB ||--o{ BUDGET : "allocated"
-    CLUB ||--o{ EXPENSE : "spends"
-    CLUB ||--o{ ELECTION : "holds"
-    ELECTION ||--o{ ELECTION_RESULT : "records"
-    USER ||--o{ ELECTION_RESULT : "wins"
-    USER ||--o{ INCIDENT_REPORT : "submits"
-    INCIDENT_CATEGORY ||--o{ INCIDENT_REPORT : "classifies"
-    BUILDING ||--o{ INCIDENT_REPORT : "location of"
-    INCIDENT_REPORT ||--o{ INCIDENT_PHOTO : "has"
-    INCIDENT_REPORT ||--o{ INCIDENT_STATUS_UPDATE : "tracked by"
+![User Engagement Pipeline-2026-09-30-225311.png](uploads/0f4499b8eea6e0de24ec9b4758f2d2e9/User_Engagement_Pipeline-2026-09-30-225311.png){width="900" height="560"}
 
-    USER {
-        uuid id PK
-        string name
-        string email
-        string role
-        boolean is_verified
-    }
-    CLUB {
-        int id PK
-        string name
-        string description
-        string category
-        date ratified_on
-    }
-    CLUB_MEMBER {
-        uuid user_id FK
-        int club_id FK
-        string role
-        string title
-        date joined_on
-    }
-    EVENT {
-        int id PK
-        int club_id FK
-        uuid organizer_id FK
-        string title
-        string description
-        string poster_url
-        datetime start_time
-        datetime end_time
-        decimal cost
-        boolean free_food
-        datetime free_food_updated_at
-        string what_to_bring
-        string location_text
-        int building_id FK
-        float latitude
-        float longitude
-        string status
-        datetime updated_at
-    }
-    EVENT_SIGNUP {
-        uuid user_id FK
-        int event_id FK
-        datetime signed_up_at
-    }
-    REMINDER {
-        int id PK
-        uuid user_id FK
-        int event_id FK
-        int minutes_before
-        datetime sent_at
-    }
-    NOTIFICATION {
-        int id PK
-        uuid user_id FK
-        string type
-        string message
-        datetime sent_at
-    }
-    BUILDING {
-        int id PK
-        string name
-        float latitude
-        float longitude
-    }
-    ROOM {
-        int id PK
-        int building_id FK
-        string name
-        int capacity
-    }
-    ROOM_BOOKING {
-        int id PK
-        int room_id FK
-        int club_id FK
-        datetime start_time
-        datetime end_time
-        string status
-        uuid reviewed_by FK
-    }
-    BUDGET {
-        int id PK
-        int club_id FK
-        string fiscal_year
-        decimal allocated_amount
-    }
-    EXPENSE {
-        int id PK
-        int club_id FK
-        decimal amount
-        string description
-        date spent_on
-        string status
-    }
-    ELECTION {
-        int id PK
-        int club_id FK
-        date held_on
-        boolean has_tie
-    }
-    ELECTION_RESULT {
-        int election_id FK
-        uuid user_id FK
-        string position
-    }
-    INCIDENT_CATEGORY {
-        int id PK
-        string name
-        boolean is_dangerous
-    }
-    INCIDENT_REPORT {
-        int id PK
-        uuid reporter_id FK
-        boolean is_anonymous
-        int category_id FK
-        string severity
-        string description
-        datetime occurred_at
-        string location_text
-        int building_id FK
-        float latitude
-        float longitude
-        string resolution_status
-        string moderation_status
-        boolean ps_prompt_acknowledged
-        datetime created_at
-    }
-    INCIDENT_PHOTO {
-        int id PK
-        int report_id FK
-        string photo_url
-    }
-    INCIDENT_STATUS_UPDATE {
-        int id PK
-        int report_id FK
-        string status
-        uuid changed_by FK
-        datetime changed_at
-    }
-```
+# Entity Summary
 
-![User Engagement Pipeline-2026-09-30-225311.png](uploads/0f4499b8eea6e0de24ec9b4758f2d2e9/User_Engagement_Pipeline-2026-09-30-225311.png){width=900 height=560}
+ER model for a campus platform covering **clubs, events, room bookings, finances, elections, and incident reporting**. It contains 21 entities, grouped by domain below.
 
-## Entity summary
+## Table of Contents
 
-| Entity | Purpose | Main persona |
-|--------|---------|--------------|
-| USER | Anyone with an account (student, organizer, staff, moderator) | All |
-| CLUB, CLUB_MEMBER | Clubs and who belongs to them (members and executives) | P3 |
-| EVENT | A campus event with time, cost, food, location and pin coordinates | P1, P3, P4 |
-| EVENT_SIGNUP | A student's sign-up for an event; visible only to the student and the organizer | P1, P3 |
-| REMINDER | A reminder set for a signed-up event (minutes before start) | P1, P3, P4 |
-| NOTIFICATION | Messages sent to users (reminders, status changes) | All |
-| BUILDING, ROOM | Campus locations used by events, bookings and incidents | P2, P3, P4 |
-| ROOM_BOOKING | A club's request to use a room at a given time | P3 |
-| BUDGET, EXPENSE | A club's allocated budget and its logged spending | P3 |
-| ELECTION, ELECTION_RESULT | Club elections and their outcomes | P3 |
-| INCIDENT_REPORT | A reported campus issue or incident (shared by P1 and P2) | P1, P2 |
-| INCIDENT_CATEGORY | Category list, with a flag for dangerous categories | P2 |
-| INCIDENT_PHOTO | Photos attached to a report | P1 |
-| INCIDENT_STATUS_UPDATE | History of status changes on a report | P1 |
+- [Relationship Diagram](#relationship-diagram)
+- [Core Entities](#core-entities)
+- [Clubs and Membership](#clubs-and-membership)
+- [Events](#events)
+- [Rooms and Finance](#rooms-and-finance)
+- [Incident Reporting](#incident-reporting)
+- [Key Relationships](#key-relationships)
+- [Design Notes](#design-notes)
+
+## Relationship Diagram
+
+## Core Entities
+
+| Entity | Purpose | Key Fields |
+|--------|---------|------------|
+| **USER** | Platform account | id (uuid, PK), name, email, role, is_verified |
+| **CLUB** | Student organization | id (PK), name, description, category, ratified_on |
+| **BUILDING** | Physical campus location | id (PK), name, latitude, longitude |
+
+## Clubs and Membership
+
+| Entity | Purpose | Key Fields |
+|--------|---------|------------|
+| **CLUB_MEMBER** | Joins users to clubs (M:N) | user_id (FK), club_id (FK), role, title, joined_on |
+| **ELECTION** | Club election held on a date | id (PK), club_id (FK), held_on, has_tie |
+| **ELECTION_RESULT** | Winner of a position in an election | election_id (FK), user_id (FK), position |
+
+## Events
+
+| Entity | Purpose | Key Fields |
+|--------|---------|------------|
+| **EVENT** | Club-hosted event | id (PK), club_id (FK), organizer_id (FK), title, description, poster_url, start_time, end_time, cost, free_food, free_food_updated_at, what_to_bring, location_text, building_id (FK), latitude, longitude, status, updated_at |
+| **EVENT_SIGNUP** | User registers for an event (M:N) | user_id (FK), event_id (FK), signed_up_at |
+| **REMINDER** | User-set reminder for an event | id (PK), user_id (FK), event_id (FK), minutes_before, sent_at |
+| **NOTIFICATION** | Message sent to a user | id (PK), user_id (FK), type, message, sent_at |
+
+## Rooms and Finance
+
+| Entity | Purpose | Key Fields |
+|--------|---------|------------|
+| **ROOM** | Bookable room inside a building | id (PK), building_id (FK), name, capacity |
+| **ROOM_BOOKING** | Club's request to book a room | id (PK), room_id (FK), club_id (FK), start_time, end_time, status, reviewed_by (FK) |
+| **BUDGET** | Yearly allocation to a club | id (PK), club_id (FK), fiscal_year, allocated_amount |
+| **EXPENSE** | Club spending | id (PK), club_id (FK), amount, description, spent_on, status |
+
+## Incident Reporting
+
+| Entity | Purpose | Key Fields |
+|--------|---------|------------|
+| **INCIDENT_REPORT** | Safety or incident report | id (PK), reporter_id (FK), is_anonymous, category_id(FK), severity, description, occurred_at, location_text, building_id (FK), latitude, longitude, resolution_status, moderation_status, ps_prompt_acknowledged, created_at |
+| **INCIDENT_CATEGORY** | Classification of incidents | id (PK), name, is_dangerous |
+| **INCIDENT_STATUS_UPDATE** | Status history log for a report | id (PK), report_id (FK), status, changed_by (FK), changed_at |
+| **INCIDENT_PHOTO** | Photo attached to a report | id (PK), report_id (FK), photo_url |
+
+## Key Relationships
+
+| From | Relationship | To | Cardinality |
+|------|--------------|----|-------------|
+| club | allocated | BUDGET | 1 : many |
+| club | spends | expense  | 1 : many |
+| club | requests | room booking | 1 : many |
+| club | holds | election | 1 : many |
+| club | hosts | event | 1 : many |
+| club | has | members | 1 : many |
+| Building | contains | room | 1 : many |
+| Building | location of | event | 1 : many |
+| Building | location of | incident report | 1 : many |
+| room | booked in | room booking | 1 : many |
+| User | organizes | EVENT | 1 : many |
+| User | joins | members | 1 : many |
+|  User | makes | event signup | 1 : many |
+| User | sets | reminder | 1 : many |
+| User | receives | Notification | 1 : many |
+| User | wins |  election result | 1 : many |
+| User | submits | incident report | 1 : many |
+| election | records | election result | 1 : many |
+| event | receives | sign up | 1 : many |
+| event | has | reminder | 1 : many |
+| Incident-category | classifies | incident report | 1 : many |
+| Incident-report | tracked by | status update | 1 : many |
+| Incident-report | has | Incident photo | 1 : many |
 
