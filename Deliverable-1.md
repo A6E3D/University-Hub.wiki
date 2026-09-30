@@ -16,7 +16,7 @@ title: Deliverable 1
 | Persona 1 |  | Borhan Uddin | hvr193 | 11342068 |
 | Persona 2 | Incident Reporting | Mir Shabab Hasnat | pnh498 | 11369045 |
 | Persona 3 | Clubs Management | Muhammad Abeed Hassan | gva135 | 11353934 |
-| Persona 4 | `[e.g. Campus Map / Dashboard]` | `[Full Name]` | `[abc123]` | `[11xxxxxxx]` |
+| Persona 4 | `[e.g. Campus Map / Dashboard]` | `[Harris Massroor]` | `[Bgl742]` | `[11340878]` |
 
 <!--Numbering scheme used throughout: Persona N → Epic EN → User Story US-N.x → Acceptance Test AT-N.x
      e.g. Persona 3 → E3 → US-3.1, US-3.2 → AT-3.1, AT-3.2-->
@@ -431,66 +431,67 @@ Anonymous flag, hiding identity in views
 
 ---
 
-## Persona 4 — `[DescriptiveName]`
+## Persona 4 — `[BusyBasisah]`
 
-> **Author:** `[Full Name]` · **NSID:** `[abc123]` · **Student #:** `[11xxxxxxx]` **Feature area:** `[e.g. Campus Map / Dashboard]` · **Stakeholder source:** `[...]`
+> **Author:** `[Harris Massroor]` · **NSID:** `[Bgl742]` · **Student #:** `[11340878]` **Feature area:** `[e.g. Campus Map / Dashboard]` · **Stakeholder source:** `[Basisah]`
 
 ### 4.1 Persona
 
 | Attribute | Description |
 |-----------|-------------|
-| **Descriptive Name** | `[...]` |
-| **Vital Statistics** | `[...]` |
-| **Goals / Needs** | `[...]` |
-| **Motivations** | `[...]` |
-| **Frustrations** | `[...]` |
-| **Activities** | `[...]` |
-| **Technical Usage / Proficiency** | `[...]` |
+| **Descriptive Name** | `[BusyBasisah]` |
+| **Vital Statistics** | `[20 year undergrad student in her first year of studying computer science. She is also a events director in a club and she is also organizing events around campus as well, the club is amazon web services student builder group. Studying Computer Science, taking a full course load aka 5 courses a term, But she also want to network so she can improve her chances of a good Job Prospects. ]` |
+| **Goals / Needs** | `[make sure to attend as many networking events as possible. ]` |
+| **Motivations** | `[Want to graduate with a full time Job.]` |
+| **Frustrations** | `[A lot of classes, That makes it hard to keep up with all the events happening.]` |
+| **Activities** | `[in Her free time she likes to draw, Go for walks and explore the campus as much as she can because she feels she hasn't explored a lot of things yet.]` |
+| **Technical Usage / Proficiency** | `[A computer science student that is well versed in basic technology and using things such as apple watch's, laptop's and Phones.]` |
 
 ### 4.2 Epic
 
-**E4:** As `[persona]`, I want to `[goal / desired feature]` so that `[value / benefit]`.
+**E4:** As `[BusyBasisah]`, I want to `[able to get notifications when an event is about to happen and the person should be notified at least a hour before the event.
+]` so that `[I don't miss any Events Happning around campus]`.
 
 ### 4.3 User Stories
 
 | ID | User Story | Priority |
 |----|------------|----------|
-| US-4.1 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
-| US-4.2 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
-| US-4.3 | As `[persona]`, I want to `[desired feature]` so that `[value / benefit]`. | `[Must / Should / Could]` |
+| US-4.1 | As `[BusyBasisah]`, I want to `[I want to see all the Events happening on campus in one glance]` so that `[benefit of that would be she wouldn't have to search every event on campus.]`. | `[It would save me time if all the events would be on map that I can view in one glance.]` |
+| US-4.2 | As `[BusyBasisah]`, I want to `be able to advertise her events on the map with a location Pin]` so that `[the benefit of that would be that campus clubs will be able to advertise their clubs easily]`. | `[students can access the locations easily on the map]` |
+| US-4.3 | As `[BusyBasisah]`, I want to `[ As a event organizer I want's to be able to update event details and be able to publish them on the map]` so that `[The benefit of that would be It would be easy to make last minute changes]`. | `[the students involved would be well informed.]` |
 
 **INVEST check:** `[...]`
 
 ### 4.4 Acceptance Tests
 
-**AT-4.1 — `[Short title for US-4.1]`**
+**AT-4.1 — `[Campus map]`**
 
-- **Given** `[...]`
-- **When** `[...]`
-- **Then** `[...]`
-- _Negative / edge case:_ **When** `[...]` **Then** `[...]`
+- **Given** `[Displayed on the Screen]`
+- **When** `[On the Map Page]`
+- **Then** `[All events Happning on Campus Pop up as Pins]`
+- _Negative / edge case:_ **When** `[Map Might Glitch]` **Then** `[Refresh Button]`
 
-**AT-4.2 — `[Short title for US-4.2]`**
+**AT-4.2 — `[Interactable Pins]`**
 
-- **Given** `[...]`
-- **When** `[...]`
-- **Then** `[...]`
-- _Negative / edge case:_ **When** `[...]` **Then** `[...]`
+- **Given** `[User can click on Pins]`
+- **When** `[On the Map Page]`
+- **Then** `[Event's description is displayed on the side of the Screen Like a Tab]`
+- _Negative / edge case:_ **When** `[Event Dosent Update]` **Then** `[Refresh Button]`
 
-**AT-4.3 — `[Short title for US-4.3]`**
+**AT-4.3 — `[Update/Edit Event Button]`**
 
-- **Given** `[...]`
-- **When** `[...]`
-- **Then** `[...]`
-- _Negative / edge case:_ **When** `[...]` **Then** `[...]`
+- **Given** `[Clicking the button allows editing and republishing event details]`
+- **When** `[On the Map Page When the User Click's the Pin]`
+- **Then** `[They should be able to edit Event Description tab Such as the name, Location, Host and Room/Building]`
+- _Negative / edge case:_ **When** `[Type of Data entered]` **Then** `[If the type of data entered is incorrect prompt user.]`
 
 ### 4.5 Story Points
 
 | User Story | Points | Est. Hours | Rationale |
 |------------|--------|------------|-----------|
-| US-4.1 | `[x]` | `[...]` | `[...]` |
-| US-4.2 | `[x]` | `[...]` | `[...]` |
-| US-4.3 | `[x]` | `[...]` | `[...]` |
-| **Total** | **`[x]`** | **`[x]`** |  |
+| US-4.1 | `[5]` | `[5]` | `[Interactive Map will take some time to create. That was the main part of the project so We will have to find a usable map.]` |
+| US-4.2 | `[3]` | `[3]` | `[Create/Remove Pins Create's event Pins and Lets you Delete/Remove Pins.]` |
+| US-4.3 | `[2]` | `[2]` | `[Update/Edit Button For Events Made]` |
+| **Total** | **`[10]`** | **`[20]`** |  |
 
 ---
