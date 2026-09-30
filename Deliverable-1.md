@@ -16,7 +16,7 @@ title: Deliverable 1
 | Persona 1 | Event Management | Borhan Uddin | hvr193 | 11342068 |
 | Persona 2 | Incident Reporting | Mir Shabab Hasnat | pnh498 | 11369045 |
 | Persona 3 | Clubs Management | Muhammad Abeed Hassan | gva135 | 11353934 |
-| Persona 4 | `[e.g. Campus Map / Dashboard]` | `[Harris Massroor]` | `[Bgl742]` | `[11340878] ` |
+| Persona 4 | `[e.g. Campus Map / Dashboard]` | `[Harris Massroor]` | `[Bgl742]` | `[11340878]` |
 
 <!--Numbering scheme used throughout: Persona N → Epic EN → User Story US-N.x → Acceptance Test AT-N.x
      e.g. Persona 3 → E3 → US-3.1, US-3.2 → AT-3.1, AT-3.2-->
@@ -580,7 +580,7 @@ Uddin
 <td>E1A</td>
 <td>Must</td>
 <td>5</td>
-<td>sign up is 1st priority, reminder maybe included  </td>
+<td>sign up is 1st priority, reminder maybe included</td>
 </tr>
 <tr>
 <td>6</td>
@@ -634,7 +634,7 @@ Uddin
 | 13 | US-2.6B | Show whether a reporter is a verified community member | P2 · Mir Shabab Hasnat | E2B | Should | 1 |  |
 | 14 | US-2.4B | Report A campus issue with details | P1 - Borhan Uddin | E2B | Could | 1 | Might overlap with other US |
 | 15 | US-2.5B | **Track status and get notified** | P1- Borhan Uddin | E2B | Could | 1 | Tracking and notification are substantial amount of work, low priority |
-| 16 | **US-1.6B** | **Report anonymously** | P1- Borhan Uddin | E2B | Could | 2 | Not an important feature to the core platform  |
+| 16 | **US-1.6B** | **Report anonymously** | P1- Borhan Uddin | E2B | Could | 2 | Not an important feature to the core platform |
 | 17 |  |  |  |  |  |  |  |
 | 18 |  |  |  |  |  |  |  |
 | 19 |  |  |  |  |  |  |  |
@@ -649,3 +649,198 @@ Uddin
 | Unprioritized | 12 |  |
 | **Total** | **21** |  |
 
+# University Hub: Conceptual Data Model
+
+```mermaid
+erDiagram
+    USER ||--o{ CLUB_MEMBER : "joins"
+    CLUB ||--o{ CLUB_MEMBER : "has"
+    CLUB ||--o{ EVENT : "hosts"
+    USER ||--o{ EVENT : "organizes"
+    EVENT ||--o{ EVENT_SIGNUP : "receives"
+    USER ||--o{ EVENT_SIGNUP : "makes"
+    USER ||--o{ REMINDER : "sets"
+    EVENT ||--o{ REMINDER : "has"
+    USER ||--o{ NOTIFICATION : "receives"
+    BUILDING ||--o{ ROOM : "contains"
+    BUILDING ||--o{ EVENT : "location of"
+    ROOM ||--o{ ROOM_BOOKING : "booked in"
+    CLUB ||--o{ ROOM_BOOKING : "requests"
+    CLUB ||--o{ BUDGET : "allocated"
+    CLUB ||--o{ EXPENSE : "spends"
+    CLUB ||--o{ ELECTION : "holds"
+    ELECTION ||--o{ ELECTION_RESULT : "records"
+    USER ||--o{ ELECTION_RESULT : "wins"
+    USER ||--o{ INCIDENT_REPORT : "submits"
+    INCIDENT_CATEGORY ||--o{ INCIDENT_REPORT : "classifies"
+    BUILDING ||--o{ INCIDENT_REPORT : "location of"
+    INCIDENT_REPORT ||--o{ INCIDENT_PHOTO : "has"
+    INCIDENT_REPORT ||--o{ INCIDENT_STATUS_UPDATE : "tracked by"
+
+    USER {
+        uuid id PK
+        string name
+        string email
+        string role
+        boolean is_verified
+    }
+    CLUB {
+        int id PK
+        string name
+        string description
+        string category
+        date ratified_on
+    }
+    CLUB_MEMBER {
+        uuid user_id FK
+        int club_id FK
+        string role
+        string title
+        date joined_on
+    }
+    EVENT {
+        int id PK
+        int club_id FK
+        uuid organizer_id FK
+        string title
+        string description
+        string poster_url
+        datetime start_time
+        datetime end_time
+        decimal cost
+        boolean free_food
+        datetime free_food_updated_at
+        string what_to_bring
+        string location_text
+        int building_id FK
+        float latitude
+        float longitude
+        string status
+        datetime updated_at
+    }
+    EVENT_SIGNUP {
+        uuid user_id FK
+        int event_id FK
+        datetime signed_up_at
+    }
+    REMINDER {
+        int id PK
+        uuid user_id FK
+        int event_id FK
+        int minutes_before
+        datetime sent_at
+    }
+    NOTIFICATION {
+        int id PK
+        uuid user_id FK
+        string type
+        string message
+        datetime sent_at
+    }
+    BUILDING {
+        int id PK
+        string name
+        float latitude
+        float longitude
+    }
+    ROOM {
+        int id PK
+        int building_id FK
+        string name
+        int capacity
+    }
+    ROOM_BOOKING {
+        int id PK
+        int room_id FK
+        int club_id FK
+        datetime start_time
+        datetime end_time
+        string status
+        uuid reviewed_by FK
+    }
+    BUDGET {
+        int id PK
+        int club_id FK
+        string fiscal_year
+        decimal allocated_amount
+    }
+    EXPENSE {
+        int id PK
+        int club_id FK
+        decimal amount
+        string description
+        date spent_on
+        string status
+    }
+    ELECTION {
+        int id PK
+        int club_id FK
+        date held_on
+        boolean has_tie
+    }
+    ELECTION_RESULT {
+        int election_id FK
+        uuid user_id FK
+        string position
+    }
+    INCIDENT_CATEGORY {
+        int id PK
+        string name
+        boolean is_dangerous
+    }
+    INCIDENT_REPORT {
+        int id PK
+        uuid reporter_id FK
+        boolean is_anonymous
+        int category_id FK
+        string severity
+        string description
+        datetime occurred_at
+        string location_text
+        int building_id FK
+        float latitude
+        float longitude
+        string resolution_status
+        string moderation_status
+        boolean ps_prompt_acknowledged
+        datetime created_at
+    }
+    INCIDENT_PHOTO {
+        int id PK
+        int report_id FK
+        string photo_url
+    }
+    INCIDENT_STATUS_UPDATE {
+        int id PK
+        int report_id FK
+        string status
+        uuid changed_by FK
+        datetime changed_at
+    }
+```
+
+## Entity summary
+
+| Entity | Purpose | Main persona |
+|--------|---------|--------------|
+| USER | Anyone with an account (student, organizer, staff, moderator) | All |
+| CLUB, CLUB_MEMBER | Clubs and who belongs to them (members and executives) | P3 |
+| EVENT | A campus event with time, cost, food, location and pin coordinates | P1, P3, P4 |
+| EVENT_SIGNUP | A student's sign-up for an event; visible only to the student and the organizer | P1, P3 |
+| REMINDER | A reminder set for a signed-up event (minutes before start) | P1, P3, P4 |
+| NOTIFICATION | Messages sent to users (reminders, status changes) | All |
+| BUILDING, ROOM | Campus locations used by events, bookings and incidents | P2, P3, P4 |
+| ROOM_BOOKING | A club's request to use a room at a given time | P3 |
+| BUDGET, EXPENSE | A club's allocated budget and its logged spending | P3 |
+| ELECTION, ELECTION_RESULT | Club elections and their outcomes | P3 |
+| INCIDENT_REPORT | A reported campus issue or incident (shared by P1 and P2) | P1, P2 |
+| INCIDENT_CATEGORY | Category list, with a flag for dangerous categories | P2 |
+| INCIDENT_PHOTO | Photos attached to a report | P1 |
+| INCIDENT_STATUS_UPDATE | History of status changes on a report | P1 |
+
+## Key design decisions
+
+- One INCIDENT_REPORT table serves both the student's "report an issue" stories (P1) and the staff incident view (P2).
+- `resolution_status` (Submitted, In progress, Resolved) and `moderation_status` (Pending review, Approved, Rejected) are separate fields.
+- `reporter_id` is always stored. `is_anonymous` only hides the reporter in the interface, so unique-reporter counts and the verified badge still work.
+- EVENT is shared: P1 browses it, P3 adds the free-food flag, and P4 shows it as a map pin using latitude, longitude and building.
