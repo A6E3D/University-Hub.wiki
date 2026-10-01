@@ -57,11 +57,11 @@ Epic2: In the four year I have been in university, I had to face a lot of issues
 
 **Epic 2**
 
-**User Story 2.4B:** I want to report an issue with details such as image, location, and description. So, it’s easier to determine where and what the issue is.
+**User Story 1.4B:** I want to report an issue with details such as image, location, and description. So, it’s easier to determine where and what the issue is.
 
-**User Story 2.5B:** I want to see the status of my reports so that I know whether they are being worked on.
+**User Story 1.5B:** I want to see the status of my reports so that I know whether they are being worked on.
 
-**User Story 2.6B:** I want the ability to report issues with accuracy and see how the submitted report is progressing.
+**User Story 1.6B:** I want the ability to report issues with accuracy and see how the submitted report is progressing.
 
 **Step 4: Acceptance tests**
 
@@ -379,7 +379,6 @@ Anonymous flag, hiding identity in views
 - Then the system flags the request as conflicting with the 4–6pm booking and shows both existing bookings before Fatima can approve it
 - Edge case: When a club requests a room and time slot with no existing bookings, Then the request proceeds without a conflict warning and is queued for approval
 
-
 **AT-3.2 — Automatic event reminders**
 
 - **Given** a student has registered for an event scheduled 48 hours from now
@@ -419,13 +418,13 @@ Anonymous flag, hiding identity in views
 
 | User Story | Points | Est. Hours | Rationale |
 |------------|--------|------------|-----------|
-| US-3.1 | 3 | ~6 | Calendar view, conflict-detection logic across rooms and time ranges, approval workflow — new, moderately complex feature |
-| US-3.2 | 2 | ~4 | Scheduled reminder job, notification delivery, cancellation handling |
-| US-3.3 | 1 | ~2 | Boolean field on events plus display/filter logic — small |
-| US-3.4 | 3 | ~6 | Multi-field club creation form, validation, directory integration, initial roster |
-| US-3.5 | 2 | ~4 | Result entry, executive list update, tie-flagging edge case |
-| US-3.6 | 2 | ~4 | Aggregates existing club data (executives, members, events) into a single read-only view — no new data entry required |
-| **Total** | **13** | **~26** | |
+| US-3.1 | 3 | \~6 | Calendar view, conflict-detection logic across rooms and time ranges, approval workflow — new, moderately complex feature |
+| US-3.2 | 2 | \~4 | Scheduled reminder job, notification delivery, cancellation handling |
+| US-3.3 | 1 | \~2 | Boolean field on events plus display/filter logic — small |
+| US-3.4 | 3 | \~6 | Multi-field club creation form, validation, directory integration, initial roster |
+| US-3.5 | 2 | \~4 | Result entry, executive list update, tie-flagging edge case |
+| US-3.6 | 2 | \~4 | Aggregates existing club data (executives, members, events) into a single read-only view — no new data entry required |
+| **Total** | **13** | **\~26** |  |
 
 ---
 
@@ -499,121 +498,17 @@ Anonymous flag, hiding identity in views
 
 ### Prioritized
 
-<table>
-<tr>
-<th>Rank</th>
-<th>ID</th>
-<th>User Story</th>
-<th>Persona · Owner</th>
-<th>Epic</th>
-<th>Priority</th>
-<th>Points</th>
-<th>Notes</th>
-</tr>
-<tr>
-<td>1</td>
-<td>US-2.1A</td>
-<td>Structured incident report (date, location, category, severity, description)</td>
-<td>P2 · Mir Shabab Hasnat</td>
-<td>E2A</td>
-<td>Must</td>
-<td>1</td>
-<td>Data source for the heat map and all other incident features</td>
-</tr>
-<tr>
-<td>2</td>
-<td>US-2.2A</td>
-<td>Incident heat map filtered by category, severity and date range</td>
-<td>P2 · Mir Shabab Hasnat</td>
-<td>E2A</td>
-<td>Must</td>
-<td>2</td>
-<td>Depends on US-2.1A and the campus map</td>
-</tr>
-<tr>
-<td>3</td>
-<td>US 1.1A</td>
-<td>
-
-**Browse upcoming events**
-</td>
-<td>P1 Borhan uddin</td>
-<td>E1A</td>
-<td>Must</td>
-<td>3</td>
-<td></td>
-</tr>
-<tr>
-<td>4</td>
-<td>US 1.2A</td>
-<td>
-
-**Event finder (Filter)**
-</td>
-<td>P1 - Borhan Uddin</td>
-<td>E1A</td>
-<td>Must</td>
-<td>2</td>
-<td>Must finish 1.1A to start</td>
-</tr>
-<tr>
-<td>5</td>
-<td>US 1.3A</td>
-<td>
-
-**Sign up and get a reminder**
-</td>
-<td>
-
-P1-Borhan
-Uddin
-</td>
-<td>E1A</td>
-<td>Must</td>
-<td>5</td>
-<td>sign up is 1st priority, reminder maybe included</td>
-</tr>
-<tr>
-<td>6</td>
-<td>US-3.4</td>
-<td>Create New Club(s) & Adding Founding Executive Members</td>
-<td>P3 ~ Muhammad Abeed Hassan</td>
-<td>E3</td>
-<td>Must</td>
-<td>2</td>
-<td>*Needed for all club related features</td>
-</tr>
-<tr>
-<td>7</td>
-<td>US-3.6</td>
-<td>Create Club Portfolio (Past Events, Execs, Membership count etc.)</td>
-<td>P3 ~ Muhammad Abeed Hassan </td>
-<td>E3</td>
-<td>Must</td>
-<td>2</td>
-<td>Prerequisite: US-3.5</td>
-</tr>
-<tr>
-<td>8</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>9</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</table>
+| Rank | ID | User Story | Persona · Owner | Epic | Priority | Points | Notes |
+|------|----|------------|-----------------|------|----------|--------|-------|
+| 1 | US-2.1A | Structured incident report (date, location, category, severity, description) | P2 · Mir Shabab Hasnat | E2A | Must | 1 | Data source for the heat map and all other incident features |
+| 2 | US-2.2A | Incident heat map filtered by category, severity and date range | P2 · Mir Shabab Hasnat | E2A | Must | 2 | Depends on US-2.1A and the campus map |
+| 3 | US 1.1A | **Browse upcoming events** | P1 Borhan uddin | E1A | Must | 3 |  |
+| 4 | US 1.2A | **Event finder (Filter)** | P1 - Borhan Uddin | E1A | Must | 2 | Must finish 1.1A to start |
+| 5 | US 1.3A | **Sign up and get a reminder** | P1-Borhan Uddin | E1A | Must | 5 | sign up is 1st priority, reminder maybe included |
+| 6 | US-3.4 | Create New Club(s) & Adding Founding Executive Members | P3 \~ Muhammad Abeed Hassan | E3 | Must | 2 | \*Needed for all club related features |
+| 7 | US-3.6 | Create Club Portfolio (Past Events, Execs, Membership count etc.) | P3 \~ Muhammad Abeed Hassan | E3 | Must | 2 | Prerequisite: US-3.5 |
+| 8 |  |  |  |  |  |  |  |
+| 9 |  |  |  |  |  |  |  |
 
 ### Unprioritized
 
@@ -623,15 +518,16 @@ Uddin
 | 11 | US-2.4B | Prompt reporters to contact Protective Services for dangerous incidents | P2 · Mir Shabab Hasnat | E2B | Could | 1 |  |
 | 12 | US-2.5B | Hold first-time reporters' reports for moderator review | P2 · Mir Shabab Hasnat | E2B | Could | 2 |  |
 | 13 | US-2.6B | Show whether a reporter is a verified community member | P2 · Mir Shabab Hasnat | E2B | Should | 1 |  |
-| 14 | US-2.4B | Report A campus issue with details | P1 - Borhan Uddin | E2B | Could | 1 | Might overlap with other US |
-| 15 | US-2.5B | **Track status and get notified** | P1- Borhan Uddin | E2B | Could | 1 | Tracking and notification are substantial amount of work, low priority |
+| 14 | US-1.4B | Report A campus issue with details | P1 - Borhan Uddin | E2B | Could | 1 | Might overlap with other US |
+| 15 | US-1.5B | **Track status and get notified** | P1- Borhan Uddin | E2B | Could | 1 | Tracking and notification are substantial amount of work, low priority |
 | 16 | **US-1.6B** | **Report anonymously** | P1- Borhan Uddin | E2B | Could | 2 | Not an important feature to the core platform |
-| 17 | US-3.1 | Calender view for scheduling conflicts (Space-booking conflict detection) | P3 ~ Muhammad Abeed Hassan | E3 | Could | 3 |  |
-| 18 | US-3.2 | Scheduled reminder job, notification delivery, cancellation handling | P3 ~ Muhammad Abeed Hassan | E3 | Could | 2 |  |
-| 19 | US-3.3 | Free food indicator | P3 ~ Muhammad Abeed Hassan | E3 | Could | 1 |  |
-| 20 | US-3.5 | Result entry, executive list update, tie-flagging edge case | P3 ~ Muhammad Abeed Hassan | E3 | Could | 2 |  |
+| 17 | US-3.1 | Calender view for scheduling conflicts (Space-booking conflict detection) | P3 \~ Muhammad Abeed Hassan | E3 | Could | 3 |  |
+| 18 | US-3.2 | Scheduled reminder job, notification delivery, cancellation handling | P3 \~ Muhammad Abeed Hassan | E3 | Could | 2 |  |
+| 19 | US-3.3 | Free food indicator | P3 \~ Muhammad Abeed Hassan | E3 | Could | 1 |  |
+| 20 | US-3.5 | Result entry, executive list update, tie-flagging edge case | P3 \~ Muhammad Abeed Hassan | E3 | Could | 2 |  |
 | 21 |  |  |  |  |  |  |  |
-| 22 |  |  |  |  |  |  |  | 
+| 22 |  |  |  |  |  |  |  |
+
 ### Totals
 
 |  | Stories | Points |
@@ -709,7 +605,7 @@ ER model for a campus platform covering **clubs, events, room bookings, finances
 | From | Relationship | To | Cardinality |
 |------|--------------|----|-------------|
 | club | allocated | BUDGET | 1 : many |
-| club | spends | expense  | 1 : many |
+| club | spends | expense | 1 : many |
 | club | requests | room booking | 1 : many |
 | club | holds | election | 1 : many |
 | club | hosts | event | 1 : many |
@@ -720,10 +616,10 @@ ER model for a campus platform covering **clubs, events, room bookings, finances
 | room | booked in | room booking | 1 : many |
 | User | organizes | EVENT | 1 : many |
 | User | joins | members | 1 : many |
-|  User | makes | event signup | 1 : many |
+| User | makes | event signup | 1 : many |
 | User | sets | reminder | 1 : many |
 | User | receives | Notification | 1 : many |
-| User | wins |  election result | 1 : many |
+| User | wins | election result | 1 : many |
 | User | submits | incident report | 1 : many |
 | election | records | election result | 1 : many |
 | event | receives | sign up | 1 : many |
