@@ -626,7 +626,7 @@ Uddin
 | 14 | US-2.4B | Report A campus issue with details | P1 - Borhan Uddin | E2B | Could | 1 | Might overlap with other US |
 | 15 | US-2.5B | **Track status and get notified** | P1- Borhan Uddin | E2B | Could | 1 | Tracking and notification are substantial amount of work, low priority |
 | 16 | **US-1.6B** | **Report anonymously** | P1- Borhan Uddin | E2B | Could | 2 | Not an important feature to the core platform |
-| 17 | US-3.1 | Calender view for scheduling conflicts | P3 ~ Muhammad Abeed Hassan | E3 | Could | 3 |  |
+| 17 | US-3.1 | Calender view for scheduling conflicts (Space-booking conflict detection) | P3 ~ Muhammad Abeed Hassan | E3 | Could | 3 |  |
 | 18 | US-3.2 | Scheduled reminder job, notification delivery, cancellation handling | P3 ~ Muhammad Abeed Hassan | E3 | Could | 2 |  |
 | 19 | US-3.3 | Free food indicator | P3 ~ Muhammad Abeed Hassan | E3 | Could | 1 |  |
 | 20 | US-3.5 | Result entry, executive list update, tie-flagging edge case | P3 ~ Muhammad Abeed Hassan | E3 | Could | 2 |  |
