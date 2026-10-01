@@ -584,12 +584,12 @@ Uddin
 <tr>
 <td>6</td>
 <td>US-3.5</td>
-<td>Create New Club & Adding Founding Exec Members</td>
+<td>Create New Club(s) & Adding Founding Executive Members</td>
 <td>P3 ~ Muhammad Abeed Hassan</td>
 <td>E3</td>
 <td>Must</td>
 <td>2</td>
-<td>**Needed for all club related features**</td>
+<td>*Needed for all club related features</td>
 </tr>
 <tr>
 <td>7</td>
