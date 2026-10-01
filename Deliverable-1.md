@@ -419,13 +419,13 @@ Anonymous flag, hiding identity in views
 
 | User Story | Points | Est. Hours | Rationale |
 |------------|--------|------------|-----------|
-| US-3.1 | 3 | \~6 | Calendar view, conflict-detection logic across rooms and time ranges, approval workflow — new, moderately complex feature |
-| US-3.2 | 2 | \~4 | Scheduled reminder job, notification delivery, cancellation handling |
-| US-3.3 | 1 | \~2 | Boolean field on events plus display/filter logic — small |
-| US-3.4 | 3 | \~6 | Multi-field club creation form, validation, directory integration, initial roster |
-| US-3.5 | 2 | \~4 | Result entry, executive list update, tie-flagging edge case |
-| US-3.7 | 2 | \~4 | Aggregates existing club data (executives, members, events) into a single read-only view — no new data entry required |
-| **Total** | **13** | **\~26** |  |
+| US-3.1 | 3 | ~6 | Calendar view, conflict-detection logic across rooms and time ranges, approval workflow — new, moderately complex feature |
+| US-3.2 | 2 | ~4 | Scheduled reminder job, notification delivery, cancellation handling |
+| US-3.3 | 1 | ~2 | Boolean field on events plus display/filter logic — small |
+| US-3.4 | 3 | ~6 | Multi-field club creation form, validation, directory integration, initial roster |
+| US-3.5 | 2 | ~4 | Result entry, executive list update, tie-flagging edge case |
+| US-3.6 | 2 | ~4 | Aggregates existing club data (executives, members, events) into a single read-only view — no new data entry required |
+| **Total** | **13** | **~26** | |
 
 ---
 
