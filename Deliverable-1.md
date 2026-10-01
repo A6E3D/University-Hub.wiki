@@ -588,18 +588,18 @@ Uddin
 <td>P3 ~ Muhammad Abeed Hassan</td>
 <td>E3</td>
 <td>Must</td>
+<td>2</td>
 <td>**Needed for all club related features**</td>
-<td></td>
 </tr>
 <tr>
 <td>7</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td>US-3.7</td>
+<td>Create Club Portfolio (Past Events, Execs, Membership count etc.)</td>
+<td>P3 ~ Muhammad Abeed Hassan </td>
+<td>E3</td>
+<td>Must</td>
+<td>2</td>
+<td>Prerequisite: US-3.5</td>
 </tr>
 <tr>
 <td>8</td>
