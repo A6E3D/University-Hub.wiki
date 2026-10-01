@@ -361,13 +361,12 @@ Anonymous flag, hiding identity in views
 
 | ID | User Story | Priority |
 |----|------------|----------|
-| US-3.1 | As Fatima, I want to see all existing and requested club space bookings in one calendar view so that I can catch scheduling conflicts before approving a new request. |  |
-| US-3.2 | As Fatima, I want each club's spending to be tracked against its allocated budget so that I can prepare the annual Union budget and flag clubs approaching their limit. |  |
-| US-3.3 | As Fatima, I want events to automatically remind registered students before they happen so that turnout improves and fewer events are missed due to forgetfulness. |  |
-| US-3.4 | As Fatima, I want event listings to show whether free food is offered so that I can recommend the incentive to clubs whose events are at risk of low turnout. |  |
-| US-3.5 | As Fatima, I want a streamlined process for creating a new club and adding its founding executives so that new clubs can be ratified and operational without manual paperwork. |  |
-| US-3.6 | As Fatima, I want club election results recorded in the platform so that leadership transitions are transparent and documented over time. |  |
-| US-3.7 | As Fatima, I want each club to have a portfolio page showing its executives, current membership, and history of past events so that I can assess a club's activity level and standing at a glance. | Must |
+| US-3.1 | As Fatima, I want to see all existing and requested club space bookings in one calendar view so that I can catch scheduling conflicts before approving a new request. | Could |
+| US-3.2 | As Fatima, I want events to automatically remind registered students before they happen so that turnout improves and fewer events are missed due to forgetfulness. | Should |
+| US-3.3 | As Fatima, I want event listings to show whether free food is offered so that I can recommend the incentive to clubs whose events are at risk of low turnout. | Could |
+| US-3.4 | As Fatima, I want a streamlined process for creating a new club and adding its founding executives so that new clubs can be ratified and operational without manual paperwork. | Must |
+| US-3.5 | As Fatima, I want club election results recorded in the platform so that leadership transitions are transparent and documented over time. | Could |
+| US-3.6 | As Fatima, I want each club to have a portfolio page showing its executives, current membership, and history of past events so that I can assess a club's activity level and standing at a glance. | Must |
 
 **INVEST check:** _To be updated_
 
@@ -380,43 +379,36 @@ Anonymous flag, hiding identity in views
 - Then the system flags the request as conflicting with the 4–6pm booking and shows both existing bookings before Fatima can approve it
 - Edge case: When a club requests a room and time slot with no existing bookings, Then the request proceeds without a conflict warning and is queued for approval
 
-**AT-3.2 — Club budget tracking**
 
-**Given** a club has an allocated budget of $500 and has logged $420 in approved expenses
-
-- **When** Fatima opens the club's finance page
-- **Then** the page displays the allocated budget, amount spent, and remaining balance ($80)
-- _Negative case:_ **When** logged expenses exceed the allocated budget, **Then** the finance page displays a visible over-budget warning rather than a silent negative balance
-
-**AT-3.3 — Automatic event reminders**
+**AT-3.2 — Automatic event reminders**
 
 - **Given** a student has registered for an event scheduled 48 hours from now
 - **When** the reminder window is reached
 - **Then** the student receives a reminder with the event's date, time, and location
 - _Negative case:_ **Given** the student cancels their registration before the reminder window, **When** the reminder job runs, **Then** no reminder is sent to that student
 
-**AT-3.4 — Free food indicator**
+**AT-3.3 — Free food indicator**
 
 - **Given** an organizer has marked an event as offering free food
 - **When** Fatima reviews upcoming events with low registration counts
 - **Then** events with the free food tag are visually distinguished from those without it
 - _Edge case:_ **Given** an organizer removes the free food tag after publishing, **When** Fatima reviews the event, **Then** the tag no longer appears and the change is timestamped
 
-**AT-3.5 — Club creation and roster setup**
+**AT-3.4 — Club creation and roster setup**
 
 - **Given** a new club has been ratified by the Union
 - **When** Fatima creates its profile and adds its founding executives
 - **Then** the club appears in the directory with its executives listed and an empty roster ready for member sign-ups
 - _Negative case:_ **When** a required field (club name, category, or at least one executive) is missing, **Then** the club cannot be published and the missing fields are highlighted
 
-**AT-3.6 — Election results tracking**
+**AT-3.5 — Election results tracking**
 
 - **Given** a club holds an executive election
 - **When** the results are entered into the system
 - **Then** the club's executive list updates to reflect the newly elected members, and a dated election record is stored
 - _Edge case:_ **Given** the entered results include a tie, **When** Fatima reviews the record, **Then** the system flags the tie for manual resolution instead of assigning a winner automatically
 
-**AT-3.7 — Club portfolio overview**
+**AT-3.6 — Club portfolio overview**
 
 - **Given** a club has 3 executives, 42 members, and 5 past events logged in the system
 - **When** Fatima opens the club's portfolio page
@@ -583,7 +575,7 @@ Uddin
 </tr>
 <tr>
 <td>6</td>
-<td>US-3.5</td>
+<td>US-3.4</td>
 <td>Create New Club(s) & Adding Founding Executive Members</td>
 <td>P3 ~ Muhammad Abeed Hassan</td>
 <td>E3</td>
@@ -593,7 +585,7 @@ Uddin
 </tr>
 <tr>
 <td>7</td>
-<td>US-3.7</td>
+<td>US-3.6</td>
 <td>Create Club Portfolio (Past Events, Execs, Membership count etc.)</td>
 <td>P3 ~ Muhammad Abeed Hassan </td>
 <td>E3</td>
@@ -634,12 +626,12 @@ Uddin
 | 14 | US-2.4B | Report A campus issue with details | P1 - Borhan Uddin | E2B | Could | 1 | Might overlap with other US |
 | 15 | US-2.5B | **Track status and get notified** | P1- Borhan Uddin | E2B | Could | 1 | Tracking and notification are substantial amount of work, low priority |
 | 16 | **US-1.6B** | **Report anonymously** | P1- Borhan Uddin | E2B | Could | 2 | Not an important feature to the core platform |
-| 17 |  |  |  |  |  |  |  |
-| 18 |  |  |  |  |  |  |  |
-| 19 |  |  |  |  |  |  |  |
-| 20 |  |  |  |  |  |  |  |
+| 17 | US-3.1 | Calender view for scheduling conflicts | P3 ~ Muhammad Abeed Hassan | E3 | Could | 3 |  |
+| 18 | US-3.2 | Scheduled reminder job, notification delivery, cancellation handling | P3 ~ Muhammad Abeed Hassan | E3 | Could | 2 |  |
+| 19 | US-3.3 | Free food indicator | P3 ~ Muhammad Abeed Hassan | E3 | Could | 1 |  |
+| 20 | US-3.5 | Result entry, executive list update, tie-flagging edge case | P3 ~ Muhammad Abeed Hassan | E3 | Could | 2 |  |
 | 21 |  |  |  |  |  |  |  |
-
+| 22 |  |  |  |  |  |  |  | 
 ### Totals
 
 |  | Stories | Points |
