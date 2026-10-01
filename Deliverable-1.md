@@ -574,7 +574,6 @@ Anonymous flag, hiding identity in views
 <td>
 
 P1-Borhan
-
 Uddin
 </td>
 <td>E1A</td>
@@ -584,12 +583,12 @@ Uddin
 </tr>
 <tr>
 <td>6</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
+<td>US-3.5</td>
+<td>Create New Club & Adding Founding Exec Members</td>
+<td>P3 ~ Muhammad Abeed Hassan</td>
+<td>E3</td>
+<td>Must</td>
+<td>**Needed for all club related features**</td>
 <td></td>
 </tr>
 <tr>
