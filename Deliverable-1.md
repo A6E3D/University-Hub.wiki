@@ -643,7 +643,7 @@ ER model for a campus platform covering **clubs, events, room bookings, finances
 | Name |  Potential core Feature  | Description |
 |------|--------------------------|-------------|
 | Borhan uddin | Event management ( Still to be decided) | Could work on the event management feature and UML digram for the 9 core features. |
-| Mir Shabab Hasnat |  |  |
+| Mir Shabab Hasnat | Incident Report and UI | Generate UI ideas and start working on UML diagram |
 | Muhammad Abeed Hassan |  |  |
 | Harris Massroor |  |  |
 | Total  | 9  |  |
