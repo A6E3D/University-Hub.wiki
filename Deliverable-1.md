@@ -23,6 +23,12 @@ title: Deliverable 1
 
 ---
 
+> [!IMPORTANT]
+> **AI Use Disclosure**
+> Generative AI tools were used in this project: Claude (claude.ai) for drafting and refining initial ideas, and Mermaid AI for generating the University Hub Conceptual Data Model. All AI-generated content was reviewed and revised by the team.
+
+## Persona
+
 ## Persona 1 — Hal Jordan
 
 > **Author:** **Borhan uddin** · **NSID:** hvr193 · **Student #:** 11342068 **Feature area:** Campus events`· **Stakeholder source:**`Ccontinuing Student(4th year), interview 24th September
