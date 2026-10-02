@@ -628,10 +628,13 @@ ER model for a campus platform covering **clubs, events, room bookings, finances
 | Incident-report | tracked by | status update | 1 : many |
 | Incident-report | has | Incident photo | 1 : many |
 
-Name                    NSID    Stories  Sched  Meet  Setup  Total   %
-Borhan Uddin            hvr193     8       2     2     4      16   30%
-Mir Shabab Hasnat       pnh498     6       2     2     4      14   30%
-Muhammad Abeed Hassan   gva135     6       2     2     0      10   20%
-Harris Massroor         bgl742     3       0     2     0       5   20%
---------------------------------------------------------------------------
-Total                                                         45    100%
+## Contribution
+ 
+|Name                   | NSID    | Stories | Sched | Meet | Setup | Total |  %  |
+|-----------------------|---------|---------|-------|------|-------|-------|-----|
+| Borhan Uddin          |  hvr193 |    8    |   2   |  2   |  4    |  16   | 30% |
+| Mir Shabab Hasnat     |  pnh498 |    6    |   2   |  2   |  4    |  14   | 30% |
+| Muhammad Abeed Hassan |  gva135 |    6    |   2   |  2   |  0    |  10   | 20% |
+| Harris Massroor       |  bgl742 |    3    |   0   |  2   |  0    |   5   | 20% |
+|-----------------------|---------|---------|-------|------|-------|-------|-----|
+|Total                                                             |  45   | 100%|
