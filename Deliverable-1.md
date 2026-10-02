@@ -636,5 +636,4 @@ ER model for a campus platform covering **clubs, events, room bookings, finances
 | Mir Shabab Hasnat     |  pnh498 |    6    |   2   |  2   |  4    |  14   | 30% |
 | Muhammad Abeed Hassan |  gva135 |    6    |   2   |  2   |  0    |  10   | 20% |
 | Harris Massroor       |  bgl742 |    3    |   0   |  2   |  0    |   5   | 20% |
-|-----------------------|---------|---------|-------|------|-------|-------|-----|
 |Total                                                             |  45   | 100%|
