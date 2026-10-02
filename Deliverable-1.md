@@ -629,14 +629,22 @@ ER model for a campus platform covering **clubs, events, room bookings, finances
 | Incident-report | has | Incident photo | 1 : many |
 
 ## Contribution
- 
-|Name                   | NSID    | Stories | Sched | Meet | Setup | Total |  %  |
-|-----------------------|---------|---------|-------|------|-------|-------|-----|
-| Borhan Uddin          |  hvr193 |    8    |   2   |  2   |  4    |  16   | 30% |
-| Mir Shabab Hasnat     |  pnh498 |    6    |   2   |  2   |  4    |  14   | 30% |
-| Muhammad Abeed Hassan |  gva135 |    6    |   2   |  2   |  0    |  10   | 20% |
-| Harris Massroor       |  bgl742 |    3    |   0   |  2   |  0    |   5   | 20% |
-|Total                  |         |         |       |      |       |   45  | 100%|
 
-## Action Plan
-*To be updated*
+| Name | NSID | Stories | Sched | Meet | Setup | Total | % |
+|------|------|---------|-------|------|-------|-------|---|
+| Borhan Uddin | hvr193 | 8 | 2 | 2 | 4 | 16 | 30% |
+| Mir Shabab Hasnat | pnh498 | 6 | 2 | 2 | 4 | 14 | 30% |
+| Muhammad Abeed Hassan | gva135 | 6 | 2 | 2 | 0 | 10 | 20% |
+| Harris Massroor | bgl742 | 3 | 0 | 2 | 0 | 5 | 20% |
+| Total |  |  |  |  |  | 45 | 100% |
+
+## Action Plan for Deliverable 2
+
+| Name |  Potential core Feature  | Description |
+|------|--------------------------|-------------|
+| Borhan uddin | Event management ( Still to be decided) | Could work on the event management feature and UML digram for the 9 core features. |
+| Mir Shabab Hasnat |  |  |
+| Muhammad Abeed Hassan |  |  |
+| Harris Massroor |  |  |
+| Total  | 9  |  |
+
