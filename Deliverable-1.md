@@ -637,3 +637,6 @@ ER model for a campus platform covering **clubs, events, room bookings, finances
 | Muhammad Abeed Hassan |  gva135 |    6    |   2   |  2   |  0    |  10   | 20% |
 | Harris Massroor       |  bgl742 |    3    |   0   |  2   |  0    |   5   | 20% |
 |Total                  |         |         |       |      |       |   45  | 100%|
+
+## Action Plan
+*To be updated*
