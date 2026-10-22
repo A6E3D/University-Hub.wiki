@@ -26,7 +26,7 @@ title: Deliverable 2
 
 ### 2. Design Storyboard: Browse, filter and sign up (US-1.1A, 1.2A, 1.3A)
 
-![E1 storyboard](E1_storyboard.png)
+![E1_storyboard](uploads/0d1ba7a76d5bbd4f0bf462534a2dffa3/E1_storyboard.png){width=738 height=600}
 
 A medium-fidelity, four-frame walkthrough of Hal using the feature. Each frame shows the screen, the user's action, the system's response, and the acceptance test it covers:
 
@@ -37,7 +37,7 @@ A medium-fidelity, four-frame walkthrough of Hal using the feature. Each frame s
 
 ### 3. UML Sequence Diagram: Epic E1 (US-1.1A, US-1.2A, US-1.3A)
 
-![E1 sequence diagram](E1_sequence.png)
+![E1_sequence](uploads/6425ea00ee2e70fbac220e82f2b61826/E1_sequence.png){width=208 height=600}
 
 Participants: **Admin / Event Organizer**, **Student**, the React pages (**Events Page**, **Event Detail Page**, **My Events Page**), the **Backend (FastAPI events router)** and the **Database (Supabase Postgres)**. The diagram covers, in order:
 
@@ -72,4 +72,4 @@ Two swimlanes, **User** and **System**:
 
 ### AI use disclosure (Borhan)
 
-Claude (Anthropic) was used to help draft the UML diagrams (PlantUML sources), the storyboard mock-up, and the B1 events backend code. All output was reviewed, tested (the B1 endpoints were verified manually against the seed data) and edited by me.
+Claude (Anthropic) was used to help draft the UML diagrams (PlantUML sources) and the storyboard mock-up and also drafted the B1 initial events backend code/snippets. All UML outputs and code were reviewed, modified, and tested (the B1 endpoints were verified manually against the seed data) and edited by me.
