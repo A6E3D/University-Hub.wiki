@@ -9,7 +9,7 @@ title: Deliverable 2
 
 ### 1. UML Use Case Diagram: Epic E1
 
-![E1 use case diagram](E1_use_case.png)
+![E1_use_case](uploads/f1c09bbd9e2113060db9dcd3a9a746a2/E1_use_case.png){width=399 height=600}
 
 **Actors**
 - **Student (Hal Jordan):** browses, searches, filters and views events, signs up, cancels a sign-up, and views *My events*.
