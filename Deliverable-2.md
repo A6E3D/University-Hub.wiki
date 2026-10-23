@@ -1,8 +1,8 @@
 ---
 title: Deliverable 2
 ---
-##UML Class Diagram for Product Design
-##University Hub
+## UML Class Diagram for Product Design
+## University Hub
 ![university_hub_class_diagram](uploads/459ff5c95ee437f5c8e410ca0247b2c7/university_hub_class_diagram.png){width=900 height=425}
 
 
