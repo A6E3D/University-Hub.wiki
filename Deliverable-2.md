@@ -1,6 +1,13 @@
 ---
 title: Deliverable 2
 ---
+##UML Class Diagram for Product Design
+##University Hub
+![university_hub_class_diagram](uploads/459ff5c95ee437f5c8e410ca0247b2c7/university_hub_class_diagram.png){width=900 height=425}
+
+
+
+
 ## Epic E1: Campus Events (Borhan Uddin)
 
 > **Owner:** Borhan Uddin · **NSID:** hvr193 · **Persona:** Hal Jordan, 4th-year CS student
