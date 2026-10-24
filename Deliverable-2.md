@@ -93,7 +93,7 @@ Claude (Anthropic) was used to help draft the UML diagrams (PlantUML sources) an
 
 ### 1. UML Use Case Diagram: Epic E2A
 
-![E2A_use_case](E2A_use_case.png){width=900 height=551}
+![E2A_use_case]![image](uploads/799b6de22cf203f91f37f65dc4f5efd5/image.png){width=900 height=551}{width=900 height=551}
 
 **Actors**
 - **App User** (students, staff, University Communications): reports incidents, views the heat map and incident list, filters, opens reports and votes.
