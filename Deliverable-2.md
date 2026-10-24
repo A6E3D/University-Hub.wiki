@@ -60,7 +60,7 @@ Participants: **Admin / Event Organizer**, **Student**, the React pages (**Event
 
 ### 4. UML Activity Diagram: US-1.1A / US-1.2A Browse, filter and search events
 
-![E1 activity diagram](E1_activity.png)
+![E1_activity](uploads/451745e274d2079517b52406d1fbee8c/E1_activity.png){width=338 height=600}
 
 Two swimlanes, **User** and **System**:
 - The user opens the Events page, and the system loads published events that haven't ended.
