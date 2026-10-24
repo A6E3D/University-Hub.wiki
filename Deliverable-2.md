@@ -5,7 +5,9 @@ title: Deliverable 2
 ## University Hub
 ![university_hub_class_diagram](uploads/459ff5c95ee437f5c8e410ca0247b2c7/university_hub_class_diagram.png){width=900 height=425}
 
+## UML Component Diagram of Software Architecture
 
+![university_hub_class_diagram](![component-diagram](uploads/87c8e5b88e473df0c60f9530edb4e16e/component-diagram.png){width=900 height=425}
 
 
 ## Epic E1: Campus Events (Borhan Uddin)
