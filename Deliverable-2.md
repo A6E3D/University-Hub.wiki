@@ -231,38 +231,38 @@ The flow begins with the user filling in the *Create club* form, optionally atta
 
 ### Product Version 1: Muhammad Abeed Hassan (E3)
 
-| Feature | What it does | Who uses it | User story / AT | Components (from the component diagram) |
-|---|---|---|---|---|
-| **Club creation request** | Any user can request a new club by entering its name, category and description, listing its founding executives, and optionally attaching a portfolio. Missing required fields are highlighted and the request isn't sent. Valid requests are saved with status *Pending*. | Any user (student, faculty, staff) | US-3.4 · AT-3.4 (negative case: required field missing) | Clubs UI (Create club form) → clubsApi → `POST /clubs` → clubs router → ClubService → Supabase Postgres (`clubs`, `club_executives`, `portfolio_items`), Supabase Storage (portfolio files) |
-| **Club approval queue** | A general admin sees every pending club request, reviews its description, founding executives and portfolio, then approves it (the club is published in the directory) or rejects it (a reason is required). The person who made the request is notified either way. | General admin (persona: Fatima Al-Azaawi) | US-3.4 · AT-3.4 (main, negative and edge cases) | Club Approval UI → clubsApi → `GET /clubs?status=PENDING`, `GET /clubs/{id}/application`, `POST /clubs/{id}/ratify`, `POST /clubs/{id}/reject` → ClubService → NotificationService |
-| **Club admin role assignment** | A general admin can turn on "club admin" for a user, giving them admin controls for that club (for example managing its events). It can be turned off again. | General admin | Supports US-3.4 (an approved club's founding executives become its club admins) and E1 club-admin event management | Admin UI → `PATCH /users/{id}/club-admin` → get_current_user (role check) → Supabase Postgres (user role / club admin link) |
-| **Place or move an event on the map** | A club admin can drop a pin for their club's event on the campus map, or drag an existing pin to a new location. Only admins of the event's club can do this. | Club admin | Supports E1 (View Event Location on Map) and the Campus Map use cases (Add Event Pin, Republish Event) | Campus Map UI (uses the Map API through IMapAPI) → eventsApi → `PATCH /events/{id}/location` → events router → get_current_user (club admin check) → EventService → Supabase Postgres |
+| Task | Work | Status |
+|---|---|---|
+| 1 | Backend: club request endpoint (`POST /clubs`) with name, category, description, founding executives and optional portfolio; required-field validation; requests saved as Pending (US-3.4) | [update] |
+| 2 | Backend: general admin endpoints to list pending requests, approve or reject them (reason required on reject) and notify the requester; admin role check on every route (US-3.4) | [update] |
+| 3 | Backend + UI: general admin can turn "club admin" on or off for a user (user search, role update, permission checks) | [update] |
+| 4 | Create club UI: request form, student search for founding executives, missing-field highlighting, "Pending approval" status for the requester (US-3.4) | [update] |
+| 5 | Admin controls UI: pending request queue, review page with description, executives and portfolio check, approve / reject dialogs (US-3.4) | [update] |
+| 6 | Club admin map tools: place an event pin on the campus map and drag to move it; save the location (only for events of the admin's own club) (Campus Map) | [update] |
 
-**Access rules**
-- **Any signed-in user** can request a club.
-- **General admins** can approve or reject requests and turn club admin on or off for a user.
-- **Club admins** can place and move pins only for their own club's events.
-- The server checks every role through `get_current_user`, not just the page.
+## AI Use Disclosure
 
----
+**Tool used:** Claude (Anthropic), through claude.ai.
 
-### AI Use Disclosure
+**What it was used for (Epic E3, Muhammad Abeed Hassan):**
+- **UML diagrams:** Claude drafted and refined the E3 use case diagram, the US-3.4 sequence and activity diagrams, and the team component diagram. It wrote the diagram source code (Graphviz DOT and Mermaid) and rendered the images. Earlier drafts of the class diagram and US-3.6 diagrams were also produced this way.
+- **Design storyboard:** Claude built the medium-fidelity US-3.4 storyboard frames in a design tool, using our team's University Hub design system (colours and fonts).
 
-**Tool used:** Claude (Anthropic), an AI assistant, used through claude.ai.
+**Inputs we gave the AI:**
+- Our own Epic E3 document: persona, epic, user stories US-3.1 to US-3.6 and acceptance tests.
+- Our teammates' existing diagrams (E1, E2A, Campus Map), so the E3 diagrams would match their style and component names.
+- A UML sequence-diagram reference image from uml-diagrams.org, showing execution specifications, synchronous/asynchronous messages and combined fragments.
 
-**What it was used for**
-- **UML diagrams:** drafting and revising the E3 use case diagram, the US-3.4 sequence and activity diagrams, and the team component diagram. Claude wrote the diagram source code (Graphviz `.dot` and Mermaid `.mmd`) and rendered it to PNG with Graphviz and the Mermaid CLI.
-- **Storyboard:** building the medium-fidelity US-3.4 storyboard frames in Claude's design canvas, using our team's University Hub design system (colours, typography).
+**Decisions made by the team, not the AI:**
+- Changing the persona to Student Body Executive, and limiting her extra permission to approving clubs.
+- Focusing on US-3.4, and adding the "any user creates a club" actor.
+- Choosing which storyboard option and diagram style to keep.
 
-**What I did**
-- Provided the persona, the epic, the user stories and acceptance tests, and every scope decision. For example: the student body executive / general admin is the only role that approves clubs, any user can request a club, and the diagrams should follow a single-user-plus-admin layout.
-- Reviewed every diagram and asked for changes over several rounds: changing the actors, focusing on US-3.4, adding club creation by users, adding execution boxes to the sequence diagram, using ball-and-socket interfaces, and correcting the map component to the third-party Map API we use.
-- Checked that the diagrams match our acceptance tests and our planned architecture (React + Vite, FastAPI, Supabase) before submitting.
+We reviewed every diagram against our user stories and acceptance tests and asked for corrections where needed (for example: adding execution boxes, bringing back the User actor, using ball-and-socket interfaces and the third-party map API).
 
-**Sources used to create the diagrams**
-- Our own Deliverable 1 work: the Fatima Al-Azaawi persona, Epic E3, user stories US-3.1 to US-3.6 and acceptance tests AT-3.1 to AT-3.6.
-- uml-diagrams.org's sequence diagram reference (the "submit_comments" example), used for the execution-box notation.
-- Standard UML 2 notation for use case, sequence, activity and component diagrams. No other outside websites or documents were used.
+**Sources:**
+- UML notation: uml-diagrams.org (sequence diagram reference)
+- Diagram tools: Graphviz (graphviz.org) and Mermaid (mermaid.js.org)
 
 # DATA DICTIONARY — UNIVERSITY HUB
 **Deliverable 2: Software Design & Product (Comprehensive Project-Wide Edition)**  
