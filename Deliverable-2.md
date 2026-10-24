@@ -82,6 +82,89 @@ Two swimlanes, **User** and **System**:
 Claude (Anthropic) was used to help draft the UML diagrams (PlantUML sources) and the storyboard mock-up and also drafted the B1 initial events backend code/snippets. All UML outputs and code were reviewed, modified, and tested (the B1 endpoints were verified manually against the seed data) and edited by me.
 
 
+## Epic E2A: Community Incident Reporting (Mir Shabab Hasnat)
+
+> **Owner:** Mir Shabab Hasnat · **NSID:** pnh498 · **Persona:** Chris Morin, Team Lead, External Communications, University Relations
+> **Stories covered:** US-2.1A Structured incident report (quick report + form report) · US-2.2A Incident heat map with filters · US-2.3A Unique reporters vs. total reports · admin review of form reports
+> **Design decisions since Deliverable 1:** all incident data is community-reported (nothing is pulled from outside sources and the university does not verify reports); there are **no categories**; **severity is set by community votes**, not chosen by the reporter (net votes under 5 = Low, 5–9 = Medium, 10 or more = High); quick reports appear instantly, while form reports wait for a general admin to approve them.
+> **Editable sources:** `docs/deliverable-2/shabab/` in the repo (PlantUML `.puml` files and the storyboard `.html`)
+
+### 1. UML Use Case Diagram: Epic E2A
+
+![E2A_use_case](E2A_use_case.png){width=900 height=551}
+
+**Actors**
+- **App User** (students, staff, University Communications): reports incidents, views the heat map and incident list, filters, opens reports and votes.
+- **Admin:** a general admin who also has every App User action, plus moderation of form reports.
+- **Device GPS**, **Device Camera** and **Supabase Auth** (system actors): current location for quick reports, optional photos, and sign-in.
+
+**Use cases and relationships**
+- **Report an incident (US-2.1A):** *Report Incident* is generalized into *Quick Report* (one tap, pin at current location) and *Form Report* (manual details).
+  - *Quick Report* includes *Capture Current Location*.
+  - *Form Report* includes *Enter Date & Time and Description*, *Pick Location on Map* and *Validate Required Fields*.
+  - Both are extended by *Attach Photo (optional)*.
+- **View, filter and vote (US-2.2A, US-2.3A):** *View Incident Heat Map* is extended by:
+  - *Filter Incidents (severity, date range)*, which is in turn extended by *Clear Filters* and *Show "No incidents match these filters"*;
+  - *View Incident Details* [pin selected];
+  - *View Area Summary (total reports vs. unique reporters)* [building selected].
+- *Upvote / Downvote Incident* extends *View Incident Details* and includes *Update Severity from Net Votes*.
+- **Moderate form reports (Admin):** *View Pending Form Reports* is extended by *Approve Form Report* and *Delete Form Report*.
+- *Sign In* is included by reporting, voting and moderation, and is connected to Supabase Auth.
+- **Notes:**
+  - Quick reports have no description and are shown instantly.
+  - Severity is set by community votes, one vote per user per report.
+  - Only form reports are moderated.
+
+### 2. Design Storyboard: US-2.2A Filterable incident heat map
+
+![E2A_storyboard](E2A_storyboard.png){width=725 height=600}
+
+A medium-fidelity, four-frame walkthrough of Chris using the feature. Each frame shows the screen, Chris's action, the system's response, and what it covers:
+
+1. **Chris opens the campus heat map:** every community report is drawn as heat spots with the total count underneath, plus *Quick report here* and *Report with form* buttons (sets up AT-2.2A).
+2. **He filters to what matters to him:** *High* severity and *Last 7 days*. Only reports matching both filters stay on the map, and the matching count is shown (AT-2.2A).
+3. **He opens the hotspot and adds his vote:** the report card shows a photo, the description and the vote counts. His upvote moves the report from 11 to 12 upvotes (net +10), which raises severity from Medium to High. Reporter names are never shown.
+4. **Nothing matches, so he clears the filters:** the map shows "No incidents match these filters" instead of a blank map, and *Clear filters* restores the full view (AT-2.2A edge case).
+
+### 3. UML Sequence Diagram: US-2.2A (with admin review)
+
+![E2A_sequence](E2A_sequence.png){width=226 height=600}
+
+Participants: **User**, **Admin**, **Heat Map Page (React)**, **Backend (FastAPI)** and **Database (Supabase)**. Activation bars show how long each participant is busy handling a call. The diagram covers, in order:
+
+1. **Open the heat map:** the backend loads quick reports plus *approved* form reports and returns incident points and a count.
+2. **Filter incidents:** the user picks severity and date range; the backend loads matching reports (`alt`: "No incidents match these filters" / filtered heat map with the number of matches).
+3. **View and vote on an incident:** tapping a pin loads the report, its votes and severity. A vote is saved (or updated, one per user), the backend **recalculates severity from net votes**, saves it, and the page shows the new count and severity.
+4. **Clear filters:** reloads all quick reports and approved form reports.
+5. **Admin reviews form reports:** the backend checks the user is an admin, loads pending form reports, and the admin opens one (`alt`: *Approve* → status set to Approved, and the report now shows on the heat map / *Delete* → report removed).
+
+### 4. UML Activity Diagram: US-2.2A View and filter incidents on the heat map
+
+![E2A_activity](E2A_activity.png){width=304 height=600}
+
+- The user opens the heat map and all incidents are shown.
+- **Loop:** the user picks severity and date range and clicks *Apply*.
+  - **Decision:** if there are matching incidents, show the filtered heat map and the number of matches; otherwise show "No incidents match these filters".
+  - **Decision:** if the user taps an incident, show the incident card. A nested **decision** on voting saves the upvote or downvote, recalculates severity from net votes and shows the new vote count and severity.
+  - **Decision:** if the user clears the filters, all incidents are shown again.
+- The loop repeats while the user filters again; otherwise the activity ends.
+
+### Product Version 1: implementation status (E2A)
+
+| Task | Work | Status |
+|---|---|---|
+| 1 | Backend core: quick + form report endpoints, photo upload, voting, severity from net votes (US-2.1A) | [update] |
+| 2 | Backend: heat map endpoint with severity and date filters, unique-reporter summary, seed data (US-2.2A, US-2.3A) | [update] |
+| 3 | Heat map page: filters, "No incidents match" state, incident card, voting (US-2.2A) | [update] |
+| 4 | Reporting UI: one-tap quick report and the report form (US-2.1A) | [update] |
+| 5 | Admin: review, approve and delete form reports | [update] |
+| 6 | Polish: loading states, severity legend, mobile layout | [update] |
+
+### AI use disclosure (Shabab)
+
+Claude (Anthropic) was used to help draft the UML diagrams (PlantUML sources), the storyboard mock-up and the work-split plan and prompts for the team. All outputs were reviewed and edited by me. [Add any code Claude helped write, and how you tested it.]
+
+
 # DATA DICTIONARY — UNIVERSITY HUB
 **Deliverable 2: Software Design & Product (Comprehensive Project-Wide Edition)**  
 **Target System:** University Hub  
