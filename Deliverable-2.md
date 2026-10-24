@@ -119,7 +119,7 @@ Claude (Anthropic) was used to help draft the UML diagrams (PlantUML sources) an
 
 ### 2. Design Storyboard: US-2.2A Filterable incident heat map
 
-![E2A_storyboard](E2A_storyboard.png){width=725 height=600}
+![E2A_storyboard]![image](uploads/4fdc4bb0a4787ab6e715274387565e16/image.png){width=726 height=600}{width=725 height=600}
 
 A medium-fidelity, four-frame walkthrough of Chris using the feature. Each frame shows the screen, Chris's action, the system's response, and what it covers:
 
@@ -130,7 +130,7 @@ A medium-fidelity, four-frame walkthrough of Chris using the feature. Each frame
 
 ### 3. UML Sequence Diagram: US-2.2A (with admin review)
 
-![E2A_sequence](E2A_sequence.png){width=226 height=600}
+![E2A_sequence]![image](uploads/212d48a00422c65af72a8abfb0c2226d/image.png){width=226 height=600}{width=226 height=600}
 
 Participants: **User**, **Admin**, **Heat Map Page (React)**, **Backend (FastAPI)** and **Database (Supabase)**. Activation bars show how long each participant is busy handling a call. The diagram covers, in order:
 
@@ -142,7 +142,7 @@ Participants: **User**, **Admin**, **Heat Map Page (React)**, **Backend (FastAPI
 
 ### 4. UML Activity Diagram: US-2.2A View and filter incidents on the heat map
 
-![E2A_activity](E2A_activity.png){width=304 height=600}
+![E2A_activity]![image](uploads/2e9809b751b05b8a2c62589d07752dca/image.png){width=305 height=600}{width=304 height=600}
 
 - The user opens the heat map and all incidents are shown.
 - **Loop:** the user picks severity and date range and clicks *Apply*.
