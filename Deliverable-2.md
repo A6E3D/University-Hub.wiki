@@ -192,8 +192,15 @@ Claude (Anthropic) was used to help draft the UML diagrams (PlantUML sources), t
 
 ### 2. Design Storyboard: Club creation and ratification (US-3.4)
 
-<!-- UPLOAD: drag E3_storyboard.png here, then delete this line -->
-{width=900}
+![US-3.4 Pending_applications](uploads/89fdd5a6fa92b2172fe7b39ece87c46d/US-3.4___1_Pending_applications.png){width=677 height=600}
+
+![US-3.4 Review_the_application](uploads/c0b82bed9427644903c884717fa629af/US-3.4___2_Review_the_application.png){width=677 height=600}
+
+![US-3.4 Confirm_ratification](uploads/7809a1dbe5f09ff64770999aeb52cbec/US-3.4___3_Confirm_ratification.png){width=677 height=600}
+
+![US-3.4 Club_appears_in_the_directory](uploads/cb108b6e02fe420caab3e3133d67c54e/US-3.4___4_Club_appears_in_the_directory.png){width=677 height=600}
+
+![US-3.4 Reject_with_a_reason__negative_case_](uploads/94adf166d4b84631d5fc77d0825f22a6/US-3.4___5_Reject_with_a_reason__negative_case_.png){width=677 height=600}
 
 A medium-fidelity, five-frame walkthrough of Fatima reviewing club applications. Each frame shows the screen, the user's action, the system's response, and the acceptance test it covers:
 
@@ -205,8 +212,7 @@ A medium-fidelity, five-frame walkthrough of Fatima reviewing club applications.
 
 ### 3. UML Sequence Diagram: US-3.4 Club creation and ratification
 
-<!-- UPLOAD: drag E3_sequence.png here, then delete this line -->
-{width=500}
+![fatima-sequence-US-3.4](uploads/33924b4288fa7a1aba4299455e8cfc07/fatima-sequence-US-3.4.png){width=325 height=600}
 
 Participants: **User (club founder)**, **Fatima (student body executive)**, the React pages (**Clubs UI / Club Approval UI**), **clubsApi**, the **clubs router (FastAPI)**, **get_current_user (auth.py)**, **Supabase Postgres** and the **NotificationService**. Execution boxes show when each participant is active. The diagram covers, in order:
 
@@ -219,8 +225,7 @@ Participants: **User (club founder)**, **Fatima (student body executive)**, the 
 
 ### 4. UML Activity Diagram: US-3.4 Club creation and ratification
 
-<!-- UPLOAD: drag E3_activity.png here, then delete this line -->
-{width=320}
+![3-activity-3.4-flow](uploads/47958dc0025d4c0232c5e276ed395d63/3-activity-3.4-flow.png){width=239 height=600}
 
 The flow begins with the user filling in the *Create club* form, optionally attaching a portfolio, and submitting it. If a required field is missing, the form highlights it and loops back. Otherwise the club is saved as Pending. Fatima then opens *Pending approval*, reviews the description and executives, and checks the portfolio (showing "No portfolio provided" when there isn't one). If the club meets Union requirements she ratifies it: the club is published in the directory and the user is notified. If not, she rejects it with a required reason, and the user is notified with that reason.
 
