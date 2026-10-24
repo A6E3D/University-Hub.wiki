@@ -240,7 +240,7 @@ The flow begins with the user filling in the *Create club* form, optionally atta
 | 5 | Admin controls UI: pending request queue, review page with description, executives and portfolio check, approve / reject dialogs (US-3.4) | [update] |
 | 6 | Club admin map tools: place an event pin on the campus map and drag to move it; save the location (only for events of the admin's own club) (Campus Map) | [update] |
 
-## AI Use Disclosure
+### AI Use Disclosure
 
 **Tool used:** Claude (Anthropic), through claude.ai.
 
