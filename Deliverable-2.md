@@ -7,7 +7,7 @@ title: Deliverable 2
 
 ## UML Component Diagram of Software Architecture
 
-![component-diagram](uploads/87c8e5b88e473df0c60f9530edb4e16e/component-diagram.png){width=900 height=425}
+![UMLComponentDiagram](uploads/d43c43fd1a20048c2d874c701f83b1da/UMLComponentDiagram.png){width=900 height=425}
 
 
 ## Epic E1: Campus Events (Borhan Uddin)
@@ -165,6 +165,64 @@ Participants: **User**, **Admin**, **Heat Map Page (React)**, **Backend (FastAPI
 ### AI use disclosure (Shabab)
 
 Claude (Anthropic) was used to help draft the UML diagrams (PlantUML sources), the storyboard mock-up and the work-split plan and prompts for the team. All outputs were reviewed and edited by me. [Add any code Claude helped write, and how you tested it.]
+
+## Epic E3: Clubs Coordinator and Management (Muhammad Abeed Hassan)
+
+> **Owner:** Muhammad Abeed Hassan · **NSID:** gva135 · **Persona:** Fatima Al-Azaawi, Student Body Executive
+> **Stories covered:** US-3.4 Club creation and ratification (focus of this deliverable) · the use case diagram also shows US-3.1 Space bookings, US-3.2 Event reminders, US-3.3 Free food indicator, US-3.5 Election results and US-3.6 Club portfolio
+
+
+### 1. UML Use Case Diagram: Epic E3
+
+![fatima-use-case-E3](uploads/cbc83f363ef8eea06768cb06c782b36e/fatima-use-case-E3.png){width=719 height=600}
+
+**Actors**
+- **User (students, faculty, staff):** uses every everyday feature: creates a club and submits it for approval, views club portfolios, views and requests space bookings, registers for and cancels event registrations, reviews upcoming events, and views club election records.
+- **Student Body Executive (Fatima Al-Azaawi):** has all User actions, plus one extra: reviewing pending club applications and ratifying or rejecting them.
+- **Supabase Auth** (system actor): verifies the user's Google sign-in.
+- **Notification Service** (system actor): sends event reminders and club decisions.
+
+**Use cases and relationships**
+- **US-3.4 (highlighted):** *Create Club (submit for approval)* includes *Add Founding Executives* and is extended by *Attach Portfolio (optional)* and by *Highlight Missing Required Fields* [name, category or executive missing].
+- *Review Pending Club Applications* (Fatima only) includes *View Club Description and Founding Executives* and *View Club Portfolio* (the portfolio check), and is extended by *Ratify Club* [meets Union requirements] and *Reject Club* [does not meet requirements].
+- *Ratify Club* includes *Publish Club in Directory with Executives Listed*. *Reject Club* includes *Enter Rejection Reason*. Both include *Notify Applicant of Decision*.
+- **US-3.6 (highlighted):** *View Club Portfolio* includes *View Current Executives*, *View Membership Count* and *View Past Events (chronological)*. *Show "No events recorded yet"* extends *View Past Events* [no logged events].
+- **Other stories:** *Request Club Space Booking* includes *Check for Booking Conflicts* (extended by *Show Conflicting Bookings*). *Register for Event* includes *Send Event Reminder*. *Review Upcoming Events by Registration Count* includes *See Free Food Tag*. *Review Club Election Records* is extended by *Flag Tie for Manual Resolution*.
+- *Sign In* is required for every use case and is connected to Supabase Auth.
+
+### 2. Design Storyboard: Club creation and ratification (US-3.4)
+
+<!-- UPLOAD: drag E3_storyboard.png here, then delete this line -->
+{width=900}
+
+A medium-fidelity, five-frame walkthrough of Fatima reviewing club applications. Each frame shows the screen, the user's action, the system's response, and the acceptance test it covers:
+
+1. **Fatima checks pending applications:** the Clubs page looks the same for every user, except Fatima also sees a *Pending approval* tab listing submitted applications and whether each includes a portfolio (AT-3.4 Given).
+2. **She reviews the application:** the club's description, founding executives and portfolio, with *Reject* and *Ratify club* always in view (AT-3.4 When).
+3. **She confirms the ratification:** a dialog restates what will happen and lets her add an optional welcome message, so a club can't be ratified by accident.
+4. **The club appears in the directory:** Robotics Club is listed with its executives, the founder is notified, and the pending count drops (AT-3.4 Then).
+5. **She rejects an application with a reason:** the application has no portfolio, so the page shows "No portfolio provided". Rejecting requires a reason, which is sent to the applicant (AT-3.4 negative and edge cases).
+
+### 3. UML Sequence Diagram: US-3.4 Club creation and ratification
+
+<!-- UPLOAD: drag E3_sequence.png here, then delete this line -->
+{width=500}
+
+Participants: **User (club founder)**, **Fatima (student body executive)**, the React pages (**Clubs UI / Club Approval UI**), **clubsApi**, the **clubs router (FastAPI)**, **get_current_user (auth.py)**, **Supabase Postgres** and the **NotificationService**. Execution boxes show when each participant is active. The diagram covers, in order:
+
+1. **A user creates the club:** the page checks the required fields first (`alt`: missing fields highlighted, request not sent / form complete), then `POST /clubs` verifies the token and saves the club with status PENDING (`alt`: 422 missing fields / 201 submitted).
+2. **Fatima opens the pending list:** `GET /clubs?status=PENDING` after a role check (`alt`: 403 not a student body executive / list of pending clubs).
+3. **Portfolio check:** `GET /clubs/{id}/application` loads the description, executives and portfolio (`alt`: "No portfolio provided" / portfolio items).
+4. **Decision** (`alt`):
+   - **Ratify:** `POST /clubs/{id}/ratify` (`alt`: 409 already decided / status → RATIFIED). The NotificationService tells the user asynchronously.
+   - **Reject:** a reason is required before the request is sent. `POST /clubs/{id}/reject` sets the status to REJECTED and the user is notified with the reason.
+
+### 4. UML Activity Diagram: US-3.4 Club creation and ratification
+
+<!-- UPLOAD: drag E3_activity.png here, then delete this line -->
+{width=320}
+
+The flow begins with the user filling in the *Create club* form, optionally attaching a portfolio, and submitting it. If a required field is missing, the form highlights it and loops back. Otherwise the club is saved as Pending. Fatima then opens *Pending approval*, reviews the description and executives, and checks the portfolio (showing "No portfolio provided" when there isn't one). If the club meets Union requirements she ratifies it: the club is published in the directory and the user is notified. If not, she rejects it with a required reason, and the user is notified with that reason.
 
 
 # DATA DICTIONARY — UNIVERSITY HUB
