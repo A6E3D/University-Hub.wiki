@@ -11,12 +11,12 @@ title: Deliverable 3
 
 | # | Section | Type | Status |
 |---|---|---|---|
-| 1 | [Product Version 2 and backlog](#1-product-version-2-and-backlog) | Individual | Shabab ✅ · Borhan ⏳ · Abeed ⏳ · Harris ⏳ |
+| 1 | [Product Version 2 and backlog](#1-product-version-2-and-backlog) | Individual | ✅ All four |
 | 2 | [Test / QA Plan](#2-test--qa-plan) | Group | ✅ |
-| 3 | [Unit testing evidence](#3-unit-testing-evidence) | Individual | Shabab ✅ · Borhan ⏳ · Abeed ⏳ · Harris ⏳ |
+| 3 | [Unit testing evidence](#3-unit-testing-evidence) | Individual | Shabab ✅ · Borhan, Abeed, Harris: test cases planned, results ⏳ |
 | 4 | [Inspection: group checklist](#4-inspection-group-checklist) | Group | ✅ |
 | 5 | [Inspection: individual code review reports](#5-inspection-individual-code-review-reports) | Individual | Shabab ✅ · Borhan ⏳ · Abeed ⏳ · Harris ⏳ |
-| 6 | [Contributions and action plan](#6-contributions-and-action-plan) | Group | ⏳ (percentages to agree) |
+| 6 | [Contributions and action plan](#6-contributions-and-action-plan) | Group | Contributions ✅ · percentages and others' action plans ⏳ |
 
 ---
 
@@ -26,8 +26,8 @@ title: Deliverable 3
 
 | | Version 1 (Deliverable 2) | Version 2 (this deliverable) |
 |---|---|---|
-| **Epics implemented** | E1A Campus Events (backend), E2A Community Incident Reporting, E3 Clubs (club creation) | **New: E4 Campus Map** (US-4.1A campus map, US-4.2A interactable event pins, US-4.2 advertise an event with a pin). **Completed:** E1A Campus Events (browse, filter, event management, RSVP), E2A Community Incident Reporting (all of US-2.1A, 2.2A, 2.3A), E3 Clubs (club portfolio, join / leave) |
-| **Stories** | [fill in] | [fill in] |
+| **Epics implemented** | E1A Campus Events (browse and filter), E2A Community Incident Reporting, E3 club portfolio | **New epics: E4 Campus Map** (campus map, interactable event pins, pin placement) and **E3 Clubs Coordination and Management** (club creation, ratification and general admin controls). **Completed:** E1A Campus Events (event management, RSVP, event lifecycle) and E2A Community Incident Reporting (resolution tracking, instant signals) |
+| **Stories** | US-1.1A Browse upcoming events · US-1.2A Filter by free / paid + search · US-2.1A Structured incident report · US-2.2A Incident heat map with filters, voting and moderation · US-2.3A Unique reporters vs total reports · US-3.6 Club portfolio | US-4.1A Campus map · US-4.2A Interactable event pins · US-4.2 Advertise an event with a pin · US-3.4 Create a club and add founding executives (+ general admin approve / reject) · US-1.3A Sign up for an event (without reminders) · event management for club executives · join / leave a club · #26 setup wizard and roles · map dashboard, instant signals and building search (new features) |
 
 - **Source code:** all code is on `main` in GitLab: https://git.cs.usask.ca/cmpt370-group/cmpt370-project
 - **Backlog:** [link to the GitLab issue board]. Stories are kept in To Do / Doing / Test / Done.
@@ -52,27 +52,40 @@ title: Deliverable 3
 
 #### Borhan Uddin
 
-> ⏳ **To be completed by Borhan Uddin.** Use the same table: feature / story, Version 2 work, status.
-
 | Feature / story | Version 2 work | Status |
 |---|---|---|
-| | | |
+| US-1.1A Browse upcoming events | Events table (poster or placeholder, date and time, location, cost, attendee count, club link, "Happening now" pill) and the full event detail page | ✅ Done |
+| US-1.2A Filter by free / paid + search | Free / Paid / All toggle with counts, case-insensitive search by name, filters kept in the URL | ✅ Done |
+| Event management backend | Create (as a draft), edit, publish and cancel events, with checks that only the club's executives (or an admin) can do it | ✅ Done |
+| Map backend (B5) | `GET /map/events`: published events that haven't ended, using the event's own pin or else its building's coordinates, with a `from` / `to` date window | ✅ Done |
+| US-4.1A Campus map (B6) | `/map` page: pins in the design colours (mint live, pink upcoming, yellow selected), sidebar list with Live now / Upcoming counts, Today / This week / All upcoming filter, legend, "No events available" state | ✅ Done |
+| US-4.2A Interactable event pins (B7) | Click a pin for the side panel with event details and "View details"; Refresh button and refresh when the tab regains focus; events sharing a building fanned out so none hide each other | ✅ Done |
+| Move pin integration | "Move pin" for club executives, wired to Abeed's pin placement tool; pins are refetched after a save (fixed pins vanishing after "Place a pin") | ✅ Done |
+| Building coordinates | All 13 buildings corrected from OpenStreetMap (most were 100–726 m off), plus a one-off SQL to move existing events without touching hand-placed pins | ✅ Done |
 
 #### Muhammad Abeed Hassan
 
-> ⏳ **To be completed by Muhammad Abeed Hassan.**
-
 | Feature / story | Version 2 work | Status |
 |---|---|---|
-| | | |
+| US-3.4 Create a club and add founding executives | Club request form (name, category, description, founding executives by email with titles); checks for unknown or repeated emails and taken names; the requester is added as Founder; a rejected request can be fixed and resubmitted | ✅ Done |
+| US-3.4 My club requests | The requester sees each request's status (pending / approved / rejected) and the rejection reason | ✅ Done |
+| General admin: club review | Review queue (oldest pending first), approve (records the ratification date and reviewer) or reject with a required reason; admin overview stats | ✅ Done |
+| General admin: user directory | Read-only search of users with their role and the approved clubs they run | ✅ Done |
+| Club roles | Removed the separate "club admin" flag: executives of an approved club manage it | ✅ Done |
+| Club directory | Approved clubs with search, category filter, result count and "clear filters" | ✅ Done |
+| Event management pages | Create / edit event form and the manage-events panel for club executives (drafts, publish, cancel); Events tab on the admin page | ✅ Done |
+| US-4.2 Advertise an event with a pin | "Place a pin" / "Move pin" tool on the campus map: pick an event, drag the pin or snap to a building, kept inside campus, only for the executive's own clubs | ✅ Done |
 
 #### Harris Massroor
 
-> ⏳ **To be completed by Harris Massroor.**
-
 | Feature / story | Version 2 work | Status |
 |---|---|---|
-| | | |
+| US-3.6 Club portfolio | Portfolio page with the club's description, executives, member count, and upcoming and past events; pending clubs hidden except from their requester and admins | ✅ Done |
+| Join / leave a club (stretch) | Members can join and leave approved clubs; executives can't leave this way; admins can remove a member | ✅ Done |
+| US-1.3A Sign up for an event (without reminders) | "I'm Going" button with live attendee count; My Events page grouped into Upcoming, Past and Cancelled | ✅ Done |
+| Event lifecycle | Ended events drop off the events list and map automatically and can't be edited; cancelled events show a cancellation notice and stay visible to the people who signed up | ✅ Done |
+| Building labels and search | Building names with icons in event and incident lists; building search results on the dashboard map (Enter or click to select) | ✅ Done |
+| Building outlines | Selected buildings are outlined on the dashboard map and the incident location picker, from OpenStreetMap outlines stored in the repo | ✅ Done |
 
 ---
 
@@ -194,41 +207,41 @@ Each member lists their unit test approach, test cases and test data, proof of s
 
 **Test cases**
 
-| ID | What is tested | Test data | Expected result | Result |
-|---|---|---|---|---|
-| UT-S1 | `POST /users/me`, listed admin email | email in `ADMIN_EMAILS` (different letter case) | `role = admin` | Pass |
-| UT-S2 | `POST /users/me`, unlisted email | email not listed | `role = user` | Pass |
-| UT-S3 | Profile required for feature endpoints | valid token, no profile row | 403 "Complete onboarding first" | Pass |
-| UT-S4 | Admin promotion on `GET /users/me` | email added to the list, then removed | promoted; never demoted | Pass |
-| UT-S5 | Year of study only for students | staff / student with year "2" | cleared / kept | Pass |
-| UT-S6 | Interests validation | `["Sports", "Juggling"]` | 422 "Unknown interest: Juggling" | Pass |
-| IT-S1 | Setup wizard for a new account | name with spaces, repeated interest | 201, trimmed, de-duplicated, `onboarded_at` set | Pass |
-| IT-S2 | Setup wizard for an existing profile | `onboarded_at = null` | set once | Pass |
-| IT-S2b | Wizard validation | blank name, bad role, bad interest, year "9" | 422 each; name only gives 201 | Pass |
-| IT-S3 | Second profile for the same account | profile exists | 409 | Pass |
-| UT-S7 | Reference format | id 123, id 1 | `INC-000123`, `INC-000001` | Pass |
-| UT-S8 | Description length (boundary) | 9 chars, 9 chars + spaces, 10 chars | 422, 422, accepted | Pass |
-| UT-S9 | No future incident times | tomorrow / now + 4 min | 422 / accepted (5 min allowance) | Pass |
-| UT-S10 | Location must be on campus (boundary) | 0.03° off, 0.019° off | 422 / accepted | Pass |
-| UT-S11 | Severity from net votes (7 cases) | medium +5/+4/−5/−4, high +7, low −9, low +12 | high, medium, low, medium, high, low, medium | Pass |
-| UT-S12 | Heat weights | low / medium / high | 0.4 / 0.7 / 1.0 | Pass |
-| UT-S13 | Vote values | −1, 0, 1 / 2, −2 | accepted / 422 | Pass |
-| IT-S4 | Create a report | valid report | 201, pending, reference matches id | Pass |
-| IT-S5 | Unknown category | `category_id = 999` | 422 on `category_id` | Pass |
-| IT-S6 | My reports | 2 mine, 1 someone else's | only mine, newest first | Pass (after fixing defect 5) |
-| IT-S7 | Heat map shows approved only | 1 approved, 1 pending | 1 point, weight 1.0 | Pass |
-| IT-S8 | Filters combine with AND | 3 reports, each matching a different subset | only the one matching both | Pass |
-| IT-S9 | Date range | 2- and 20-day-old reports; reversed range | only the recent one; 422 | Pass |
-| IT-S10 | One vote per user | +1, +1, −1, 0 | score 1, 1, −1, 0 | Pass |
-| IT-S11 | Votes raise severity | 5 users vote +1 on medium | high at the 5th vote | Pass |
-| IT-S12 | Building summary (US-2.3A) | 25 + 5 reports, plus 1 elsewhere and 1 pending | 30 reports, 6 unique reporters | Pass |
-| IT-S13 | Privacy | report by Sam, viewed by Kai, 4 endpoints | no reporter id, name or email anywhere | Pass |
-| IT-S14 | Moderation is admin-only | normal user / admin | 403 ×3 / approve 200 | Pass |
-| IT-S15 | Status tracking | pending / approved / `"closed"` | 409 / 200 / 422 | Pass |
-| IT-S16 | Delete a report | admin deletes twice | 204, gone from map and detail, then 404 | Pass |
-| IT-S17 | Instant signal shown for 12 h | on-campus signal | visible now, gone after 12 h | Pass |
-| IT-S18 | Signal cooldown | same kind / other kind within 10 min | 429 with `retry_after` / 201 | Pass |
-| IT-S19 | Signals only on campus | off-campus point | 422 | Pass |
+| ID | What is tested | Inputs (test data) | Expected result | Why it's tested | Result |
+|---|---|---|---|---|---|
+| UT-S1 | `POST /users/me`, listed admin email | email in `ADMIN_EMAILS` (different letter case) | `role = admin` | The first admin can only be created this way; case must not matter | Pass |
+| UT-S2 | `POST /users/me`, unlisted email | email not listed | `role = user` | Nobody else may become admin by signing up | Pass |
+| UT-S3 | Profile required for feature endpoints | valid token, no profile row | 403 "Complete onboarding first" | Users must finish setup before using features (role checks need the profile) | Pass |
+| UT-S4 | Admin promotion on `GET /users/me` | email added to the list, then removed | promoted; never demoted | Existing accounts can be promoted later; removal mustn't silently lock an admin out | Pass |
+| UT-S5 | Year of study only for students | staff / student with year "2" | cleared / kept | Non-students have no year of study | Pass |
+| UT-S6 | Interests validation | `["Sports", "Juggling"]` | 422 "Unknown interest: Juggling" | Only the listed interests can be stored; the message names the bad one | Pass |
+| IT-S1 | Setup wizard for a new account | name with spaces, repeated interest | 201, trimmed, de-duplicated, `onboarded_at` set | Finishing the wizard is what lets a new user in | Pass |
+| IT-S2 | Setup wizard for an existing profile | `onboarded_at = null` | set once | Accounts from before the wizard are sent through it once | Pass |
+| IT-S2b | Wizard validation | blank name, bad role, bad interest, year "9" | 422 each; name only gives 201 | Bad input is rejected, but every step except the name can be skipped | Pass |
+| IT-S3 | Second profile for the same account | profile exists | 409 | One profile per account | Pass |
+| UT-S7 | Reference format | id 123, id 1 | `INC-000123`, `INC-000001` | Users quote this reference, so it must be stable and padded | Pass |
+| UT-S8 | Description length (boundary) | 9 chars, 9 chars + spaces, 10 chars | 422, 422, accepted | Boundary value: padding with spaces mustn't get around the 10-character minimum | Pass |
+| UT-S9 | No future incident times | tomorrow / now + 4 min | 422 / accepted | Future reports make no sense, but slightly-off phone clocks must still work | Pass |
+| UT-S10 | Location must be on campus (boundary) | 0.03° off, 0.019° off | 422 / accepted | The app only covers campus; tests both sides of the edge | Pass |
+| UT-S11 | Severity from net votes (7 cases) | medium +5/+4/−5/−4, high +7, low −9, low +12 | high, medium, low, medium, high, low, medium | Core community rule: tests both ±5 boundaries, clamping and one-level-only | Pass |
+| UT-S12 | Heat weights | low / medium / high | 0.4 / 0.7 / 1.0 | The heat map's intensity depends on these exact values | Pass |
+| UT-S13 | Vote values | −1, 0, 1 / 2, −2 | accepted / 422 | A vote can't count more than once | Pass |
+| IT-S4 | Create a report | valid report | 201, pending, reference matches id | Form reports must wait for admin approval | Pass |
+| IT-S5 | Unknown category | `category_id = 999` | 422 on `category_id` | The form can highlight the exact field | Pass |
+| IT-S6 | My reports | 2 mine, 1 someone else's | only mine, newest first | Users see only their own reports, in a stable order | Pass (after fixing defect 5) |
+| IT-S7 | Heat map shows approved only | 1 approved, 1 pending | 1 point, weight 1.0 | Unreviewed reports must not appear publicly | Pass |
+| IT-S8 | Filters combine with AND | 3 reports, each matching a different subset | only the one matching both | AT-2.2A: filters narrow results together | Pass |
+| IT-S9 | Date range | 2- and 20-day-old reports; reversed range | only the recent one; 422 | Date filter is inclusive and rejects impossible ranges | Pass |
+| IT-S10 | One vote per user | +1, +1, −1, 0 | score 1, 1, −1, 0 | One person can't inflate a report's severity | Pass |
+| IT-S11 | Votes raise severity | 5 users vote +1 on medium | high at the 5th vote | End-to-end check of the voting rule through the API | Pass |
+| IT-S12 | Building summary (US-2.3A) | 25 + 5 reports, plus 1 elsewhere and 1 pending | 30 reports, 6 unique reporters | AT-2.3A: shows whether one person or many report a problem | Pass |
+| IT-S13 | Privacy | report by Sam, viewed by Kai, 4 endpoints | no reporter id, name or email anywhere | Reporters must stay anonymous to other users | Pass |
+| IT-S14 | Moderation is admin-only | normal user / admin | 403 ×3 / approve 200 | Only general admins may approve or delete reports | Pass |
+| IT-S15 | Status tracking | pending / approved / `"closed"` | 409 / 200 / 422 | Only approved reports can be tracked, with the three allowed statuses | Pass |
+| IT-S16 | Delete a report | admin deletes twice | 204, gone from map and detail, then 404 | Deleted reports must disappear everywhere | Pass |
+| IT-S17 | Instant signal shown for 12 h | on-campus signal | visible now, gone after 12 h | "Incident now" shows what's happening right now, then expires | Pass |
+| IT-S18 | Signal cooldown | same kind / other kind within 10 min | 429 with `retry_after` / 201 | Stops one person flooding the heat map | Pass |
+| IT-S19 | Signals only on campus | off-campus point | 422 | Signals outside campus are meaningless | Pass |
 
 **Proof of success.** 40 tests, **40 passed** in 1.4 s.
 
@@ -257,17 +270,46 @@ Generated report and full output in the repo: `docs/qa/shabab-results.xml` (JUni
 
 ### 3.2 Borhan Uddin: events (E1A), event management backend, campus map (E4)
 
-> ⏳ **To be completed by Borhan Uddin.** Include: approach, test data, test case table (UT-B1 to UT-B9, IT-B1 to IT-B14 from `docs/qa-plan.md` §5.2) with results, proof of success (screenshot or report), and defects found and resolved.
+> ⏳ **Borhan Uddin: run these tests and fill in the Result column, proof of success and defects.** Full cases: `docs/qa-plan.md`.
 
-**Approach.** [ ]
+**Code under test:** `services/events.py`, `api_types/events.py`, `routers/events.py`, `routers/map.py`, `api_types/map.py`.
+**Test files:** `backend/tests/test_events_api.py`, `backend/tests/test_map_api.py`.
 
-**Test data.** [ ]
+**Approach.** Automated pytest tests: **unit tests** call the rule or Pydantic model directly; **integration tests** call each endpoint through the real FastAPI app with `httpx.AsyncClient`, against a fresh in-memory SQLite database per test with the signed-in user swapped in. Cases use equivalence partitioning and boundary value analysis, plus a refusal test for every role that must be blocked. Time rules use a fixed clock (`NOW = 2026-10-20 12:00 UTC`) so results never depend on today's date.
 
-| ID | What is tested | Test data | Expected result | Result |
-|---|---|---|---|---|
-| | | | | |
+**Test data.** A normal user; an executive of an approved club A; an executive of a second club B; one building. Events are created per test with chosen status (draft / published / cancelled), cost (0, 0.01, 25), times relative to now (ended, live, future) and location (own pin, building only, none).
 
-**Proof of success.** [screenshot]
+**Test cases**
+
+| ID | What is tested | Inputs (test data) | Expected result | Why it's tested | Result |
+|---|---|---|---|---|---|
+| UT-B1 | `is_free` | cost 0, 0.00, none | `True` | "Free" must include every way of storing zero (US-1.2A) |  |
+| UT-B2 | `is_free` | cost 0.01, 25 | `False` | Boundary: one cent is already paid |  |
+| UT-B3 | `is_happening_now` | start 30 min ago, end in 1 h | `True` | Drives the "Happening now" pill and live pins |  |
+| UT-B4 | `is_happening_now` (boundaries) | start = now / end = now | `True` / `False` | An event is live from its start until, but not at, its end |  |
+| UT-B5 | `EventWrite` model | end time = start time | 422 "End time must be after the start time" | Boundary value for the time rule |  |
+| UT-B6 | `EventWrite` model | cost = −5 | 422 on `cost` | Negative prices are invalid |  |
+| UT-B7 | `EventWrite` model | title of only spaces | 422 on `title` | Blank titles must not slip through after trimming |  |
+| UT-B8 | `EventWrite` model | poster URL `ftp://x` | 422 "Poster URL must start with http:// or https://" | Only web images can be shown safely |  |
+| UT-B9 | `_escape_like` | search `50%_off` | `%` and `_` escaped | Wildcards typed by users must match literally, not everything |  |
+| IT-B1 | `GET /events` | 1 published future, 1 draft, 1 ended, 1 cancelled event | only the published future event | AT-1.1A: only upcoming, public events are listed |  |
+| IT-B2 | `GET /events?cost=free` / `paid` | 3 free and 2 paid events | exactly 3 / exactly 2 | AT-1.2A: the filter must never mix free and paid |  |
+| IT-B3 | `GET /events?q=CHESS` | "Chess Lessons", "Board Games" | only "Chess Lessons" | Search is case-insensitive |  |
+| IT-B4 | `GET /events/{id}` as a normal user | a draft event | 404 | Drafts stay private to their club |  |
+| IT-B5 | `POST /events` as a normal user | valid event | 403 | Only club executives can create events |  |
+| IT-B6 | `POST /events` as a club executive | valid event | 201, status draft | New events start as drafts |  |
+| IT-B7 | Publish then cancel | the executive's draft | published, then cancelled; gone from `GET /events` | The event lifecycle works end to end |  |
+| IT-B8 | `PUT /events/{id}` by another club's executive | valid body | 403 | Executives can't edit other clubs' events |  |
+| IT-B9 | `GET /events/managed` | executive of club A; events in A and B | only club A's events, all statuses | The manage page shows exactly your clubs' events |  |
+| IT-B10 | `GET /map/events` | event with its own pin, event with only a building, event with neither | first two shown (second at the building); third left out | Pins fall back to the building and never appear at a random spot |  |
+| IT-B11 | `GET /map/events` | draft, cancelled, ended and published future events | only the published future event | The map shows only what's on |  |
+| IT-B12 | `GET /map/events?from=…&to=…` | event that started before `from` and is still running | included | "Today" must include events already in progress |  |
+| IT-B13 | `GET /map/events` | `to` equal to `from` | 422 | Impossible date windows are rejected |  |
+| IT-B14 | `GET /map/events` `can_manage` | the club's executive / a normal user | `true` / `false` | Only executives see "Move pin" |  |
+
+**Proof of success.** [screenshot of `poetry run pytest -v` for the test files above]
+
+**Defects found and resolved**
 
 | # | Defect | Found by | Severity | Resolution |
 |---|---|---|---|---|
@@ -275,17 +317,39 @@ Generated report and full output in the repo: `docs/qa/shabab-results.xml` (JUni
 
 ### 3.3 Muhammad Abeed Hassan: clubs (E3), general admin, pin placement
 
-> ⏳ **To be completed by Muhammad Abeed Hassan.** Include: approach, test data, test case table (UT-A1 to UT-A3, IT-A1 to IT-A13 from `docs/qa-plan.md` §5.3) with results, proof of success, and defects found and resolved.
+> ⏳ **Muhammad Abeed Hassan: run these tests and fill in the Result column, proof of success and defects.** Full cases: `docs/qa-plan.md`.
 
-**Approach.** [ ]
+**Code under test:** `api_types/clubs.py`, `routers/clubs.py`, `services/clubs.py`, `routers/admin_users.py`, `routers/map_pins.py`, `api_types/map_pins.py`.
+**Test files:** `backend/tests/test_clubs_api.py` (IT-A1 to IT-A5 and IT-A7 to IT-A10 are covered by existing tests; add the rest).
 
-**Test data.** [ ]
+**Approach.** Automated pytest tests: **unit tests** call the rule or Pydantic model directly; **integration tests** call each endpoint through the real FastAPI app with `httpx.AsyncClient`, against a fresh in-memory SQLite database per test with the signed-in user swapped in. Cases use equivalence partitioning and boundary value analysis, plus a refusal test for every role that must be blocked.
 
-| ID | What is tested | Test data | Expected result | Result |
-|---|---|---|---|---|
-| | | | | |
+**Test data.** An admin (Ada), normal users (Sam, Fran), an executive of the approved Chess Club (Cleo), a building, and an upcoming event of the Chess Club. Club requests are built per test with valid and invalid names, categories and executive lists (none, 21, an unregistered email, a repeated email).
 
-**Proof of success.** [screenshot]
+**Test cases**
+
+| ID | What is tested | Inputs (test data) | Expected result | Why it's tested | Result |
+|---|---|---|---|---|---|
+| UT-A1 | `ClubRequestCreate` model | no executives | 422 | A club needs at least one founding executive (US-3.4) |  |
+| UT-A2 | `ClubRequestCreate` model | blank name | 422 on `name` | Every club needs a name |  |
+| UT-A3 | `ClubRequestCreate` model | 21 executives | 422 on `executives` | Boundary: maximum 20 executives |  |
+| IT-A1 | `POST /clubs` | valid request | 201, pending, requester added as executive | AT-3.4: new requests wait for approval, and the founder runs the club |  |
+| IT-A2 | `POST /clubs` | executive email nobody registered | 422 naming that email | The form shows exactly which email is wrong |  |
+| IT-A3 | `POST /clubs` | a taken name (different case); resubmit after rejection | 409; 201 | No duplicate clubs, but a rejected request can be fixed |  |
+| IT-A4 | `POST /admin/clubs/{id}/approve` | pending club | approved, ratification date and reviewer set | Ratification is recorded for the Union |  |
+| IT-A5 | `POST /admin/clubs/{id}/reject` | no reason / a reason | 422 / reason shown to the requester | Rejections must be explained |  |
+| IT-A6 | `GET /admin/clubs` | as a normal user | 403 | Only general admins review clubs |  |
+| IT-A7 | `GET /admin/users` | as admin | read-only directory | Admins can find users without being able to edit them |  |
+| IT-A8 | `GET /clubs?category=…&q=…` | approved and pending clubs | only approved clubs matching both | The public directory hides pending clubs |  |
+| IT-A9 | `GET /users/me` `manages_clubs` | executive of a pending club, then of an approved one | false, then true | Executives get management rights only once the club is approved |  |
+| IT-A10 | `PATCH /map/events/{id}/location` | another club's executive | 403 | Executives can't move other clubs' pins |  |
+| IT-A11 | `PATCH /map/events/{id}/location` | the event's executive, point on campus | 200, coordinates saved | US-4.2: the pin is saved where it was placed |  |
+| IT-A12 | `PATCH /map/events/{id}/location` | point off campus; unknown building | 422; 422 | Pins stay on campus and on real buildings |  |
+| IT-A13 | `GET /map/events/placeable` | as a normal user | 403 "Club executives only" | The pin tool is only for executives |  |
+
+**Proof of success.** [screenshot of `poetry run pytest -v` for the test files above]
+
+**Defects found and resolved**
 
 | # | Defect | Found by | Severity | Resolution |
 |---|---|---|---|---|
@@ -293,17 +357,38 @@ Generated report and full output in the repo: `docs/qa/shabab-results.xml` (JUni
 
 ### 3.4 Harris Massroor: club portfolio (US-3.6), join / leave, RSVP and event lifecycle
 
-> ⏳ **To be completed by Harris Massroor.** Include: approach, test data, test case table (IT-H1 to IT-H15 from `docs/qa-plan.md` §5.4) with results, proof of success, and defects found and resolved.
+> ⏳ **Harris Massroor: run these tests and fill in the Result column, proof of success and defects.** Full cases: `docs/qa-plan.md`.
 
-**Approach.** [ ]
+**Code under test:** `routers/club_portfolio.py`, `api_types/club_portfolio.py`, and the RSVP / lifecycle code in `routers/events.py` and `services/events.py` (`sign_up`, `is_signed_up`, `list_my_events`, the ended-event edit check, cancelled-event visibility).
+**Test files:** `backend/tests/test_club_portfolio_api.py`, `backend/tests/test_event_signups_api.py`.
 
-**Test data.** [ ]
+**Approach.** Automated pytest tests: **unit tests** call the rule or Pydantic model directly; **integration tests** call each endpoint through the real FastAPI app with `httpx.AsyncClient`, against a fresh in-memory SQLite database per test with the signed-in user swapped in. Cases use equivalence partitioning and boundary value analysis, plus a refusal test for every role that must be blocked.
 
-| ID | What is tested | Test data | Expected result | Result |
-|---|---|---|---|---|
-| | | | | |
+**Test data.** An approved club with 3 executives and 4 members; a pending club and its requester; a normal user and an admin; published (future and past), draft, cancelled and ended events for the club.
 
-**Proof of success.** [screenshot]
+**Test cases**
+
+| ID | What is tested | Inputs (test data) | Expected result | Why it's tested | Result |
+|---|---|---|---|---|---|
+| IT-H1 | `GET /clubs/{id}` | approved club with 3 executives | portfolio lists the 3 executives | AT-3.6: the Union sees who runs the club |  |
+| IT-H2 | `GET /clubs/{id}` as a normal user | pending club | 404 | Unapproved clubs aren't public |  |
+| IT-H3 | `GET /clubs/{id}` as the requester / admin | own pending club | 200 / 200 | The requester and admins can still see it |  |
+| IT-H4 | `member_count` | 3 executives + 4 members | 7 | Executives count as members |  |
+| IT-H5 | Upcoming / past events | 2 future, 5 past published, 1 draft | 2 upcoming; 5 past newest first; draft hidden | AT-3.6: activity history is shown correctly |  |
+| IT-H6 | `GET /clubs/9999` | id that doesn't exist | 404 | Missing clubs fail cleanly |  |
+| IT-H7 | `POST /clubs/{id}/join` | approved club / pending club / already a member | 200 / 404 / 409 | You can only join approved clubs, once |  |
+| IT-H8 | `DELETE /clubs/{id}/join` | member / executive / not a member | 200 / 400 / 409 | Executives can't abandon a club this way |  |
+| IT-H9 | `DELETE /clubs/{id}/members/{user}` | admin removes a member / an executive; normal user tries | 200 / 400 / 403 | Only admins remove members, never executives |  |
+| IT-H10 | `POST /events/{id}/signup` | published future event | attendee count + 1; signup status true | AT-1.3A: "I'm Going" registers you |  |
+| IT-H11 | `POST /events/{id}/signup` twice | same user | counted once | Repeated clicks can't inflate attendance |  |
+| IT-H12 | `POST /events/{id}/signup` | draft / cancelled / ended event | 404 / 409 / 409 | You can't sign up for events that aren't on |  |
+| IT-H13 | `GET /events/mine` | signed up for an upcoming, an ended and a cancelled event | all 3, newest first | My Events keeps your full history |  |
+| IT-H14 | `PUT /events/{id}` | an event that has ended | 409 | Ended events can't be edited |  |
+| IT-H15 | `GET /events/{id}` | cancelled event, as an attendee / non-attendee / executive | 200 / 404 / 200 | Attendees see the cancellation notice; others don't see cancelled events |  |
+
+**Proof of success.** [screenshot of `poetry run pytest -v` for the test files above]
+
+**Defects found and resolved**
 
 | # | Defect | Found by | Severity | Resolution |
 |---|---|---|---|---|
@@ -502,9 +587,9 @@ The main weaknesses are at the **data-integrity edges** rather than in the main 
 | Member | Contributions to this milestone | % |
 |---|---|---|
 | **Mir Shabab Hasnat** | Completed E2A: incident report form, heat map with filters, community voting, admin moderation and resolution tracking, building summary (US-2.1A, 2.2A, 2.3A). Map dashboard (pins, activity list, search, heat toggle, follow-me location) and the community incidents table. "Incident now" instant signals. Three-step setup wizard and sign-in fixes (#26). Shared foundation maintenance (app shell, design system, shared models, role checks, seed data). QA: test setup, the Test / QA Plan, the group inspection checklist, 27 new test cases (33 automated tests) with evidence, and code reviews of MR !13 and the `feat/map` MR. Individual code review of Abeed's code. | [ ]% |
-| **Borhan Uddin** | [ ] | [ ]% |
-| **Muhammad Abeed Hassan** | [ ] | [ ]% |
-| **Harris Massroor** | [ ] | [ ]% |
+| **Borhan Uddin** | Events (E1A): events list and detail pages (US-1.1A), free / paid filter and search (US-1.2A), event management backend (create, edit, publish, cancel). Campus map (E4): `GET /map/events` (B5), the `/map` page with pins, sidebar, date filter and legend (US-4.1A), the pin side panel and refresh (US-4.2A), Move pin integration with Abeed's tool. Corrected all 13 building coordinates from OpenStreetMap, with a SQL fix for existing events. Addressed review feedback on the `feat/map` MR. | [ ]% |
+| **Muhammad Abeed Hassan** | Clubs (E3): club request form and My club requests (US-3.4), general admin review queue with approve / reject and admin stats, read-only user directory, club directory search and filters, simplified club roles (executives of approved clubs manage them). Event create / edit / manage pages for club executives and the admin Events tab. Pin placement tool (US-4.2). Backend tests for clubs, admin and pin placement (`test_clubs_api.py`). | [ ]% |
+| **Harris Massroor** | Club portfolio page and API (US-3.6) with join / leave and member removal. Event RSVP ("I'm Going") and My Events (US-1.3A), event lifecycle (ended events leave lists, can't be edited; cancellation notice). Building labels with icons in lists, building search and building outlines on the maps. Split and reworked MR !13 after review. | [ ]% |
 
 ### 6.2 Action plan for the next milestone
 
