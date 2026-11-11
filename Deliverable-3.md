@@ -320,42 +320,60 @@ Generated report and full output in the repo: `docs/qa/shabab-results.xml` (JUni
 
 ### 3.3 Muhammad Abeed Hassan: clubs (E3), general admin, pin placement
 
-> :hourglass_flowing_sand: **Muhammad Abeed Hassan: run these tests and fill in the Result column, proof of success and defects.** Full cases: `docs/qa-plan.md`.
+**Code under test:** `api_types/clubs.py`, `routers/clubs.py`, `services/clubs.py`, `routers/admin_users.py`, `routers/map_pins.py`, `api_types/map_pins.py`.
+**Test files:** `backend/tests/test_clubs_models.py` (unit tests UT-A1–A3) and `backend/tests/test_clubs_api.py` (integration tests: the 10 existing ones cover IT-A1–A5, IT-A7, IT-A9 and IT-A10; Deliverable 3 adds IT-A6, IT-A8 and IT-A11–A14). 20 tests in total, the new ones named by case ID.
 
-**Code under test:** `api_types/clubs.py`, `routers/clubs.py`, `services/clubs.py`, `routers/admin_users.py`, `routers/map_pins.py`, `api_types/map_pins.py`. **Test files:** `backend/tests/test_clubs_api.py` (IT-A1 to IT-A5 and IT-A7 to IT-A10 are covered by existing tests; add the rest).
+**Approach.** Automated pytest tests at two levels. **Unit tests** construct the `ClubRequestCreate` Pydantic model directly (no HTTP, no database) and assert which field the `ValidationError` names, because that field name is what the frontend uses to highlight the input. **Integration tests** call each endpoint through the real FastAPI app with `httpx.AsyncClient`, against a fresh in-memory SQLite database per test, with the signed-in user swapped in (`get_current_user` override) so no Google sign-in is needed. Cases use equivalence partitioning and boundary value analysis (20 vs 21 executives; a 3-character name after trimming; a pin 0.019° vs 0.021° from the campus centre), plus a refusal test for every role that must be blocked (normal user, and a club executive who is not a general admin). Write tests read the result back through a *different* endpoint (for example `GET /map/events/placeable` after a `PATCH`), so they prove the change was committed and not just echoed back.
 
-**Approach.** Automated pytest tests: **unit tests** call the rule or Pydantic model directly; **integration tests** call each endpoint through the real FastAPI app with `httpx.AsyncClient`, against a fresh in-memory SQLite database per test with the signed-in user swapped in. Cases use equivalence partitioning and boundary value analysis, plus a refusal test for every role that must be blocked.
-
-**Test data.** An admin (Ada), normal users (Sam, Fran), an executive of the approved Chess Club (Cleo), a building, and an upcoming event of the Chess Club. Club requests are built per test with valid and invalid names, categories and executive lists (none, 21, an unregistered email, a repeated email).
+**Test data.** Built per test by the `env` fixture: an admin (Ada), normal users (Sam, Fran), an executive of the approved Chess Club (Cleo, President), a second approved club (Other Club) owned by Fran, one building (Thorvaldson), and one upcoming published event per club. Tests add what they need on top: club requests with valid and invalid names, categories and executive lists (none, 20, 21, an unregistered email, a repeated email in different case); a pending "Chess Openings" request; a cancelled event and an already-ended event for IT-A14.
 
 **Test cases**
 
-| ID | What is tested | Inputs (test data) | Expected result | Why it's tested | Result |
-|----|----------------|--------------------|-----------------|-----------------|--------|
-| UT-A1 | `ClubRequestCreate` model | no executives | 422 | A club needs at least one founding executive (US-3.4) |  |
-| UT-A2 | `ClubRequestCreate` model | blank name | 422 on `name` | Every club needs a name |  |
-| UT-A3 | `ClubRequestCreate` model | 21 executives | 422 on `executives` | Boundary: maximum 20 executives |  |
-| IT-A1 | `POST /clubs` | valid request | 201, pending, requester added as executive | AT-3.4: new requests wait for approval, and the founder runs the club |  |
-| IT-A2 | `POST /clubs` | executive email nobody registered | 422 naming that email | The form shows exactly which email is wrong |  |
-| IT-A3 | `POST /clubs` | a taken name (different case); resubmit after rejection | 409; 201 | No duplicate clubs, but a rejected request can be fixed |  |
-| IT-A4 | `POST /admin/clubs/{id}/approve` | pending club | approved, ratification date and reviewer set | Ratification is recorded for the Union |  |
-| IT-A5 | `POST /admin/clubs/{id}/reject` | no reason / a reason | 422 / reason shown to the requester | Rejections must be explained |  |
-| IT-A6 | `GET /admin/clubs` | as a normal user | 403 | Only general admins review clubs |  |
-| IT-A7 | `GET /admin/users` | as admin | read-only directory | Admins can find users without being able to edit them |  |
-| IT-A8 | `GET /clubs?category=…&q=…` | approved and pending clubs | only approved clubs matching both | The public directory hides pending clubs |  |
-| IT-A9 | `GET /users/me` `manages_clubs` | executive of a pending club, then of an approved one | false, then true | Executives get management rights only once the club is approved |  |
-| IT-A10 | `PATCH /map/events/{id}/location` | another club's executive | 403 | Executives can't move other clubs' pins |  |
-| IT-A11 | `PATCH /map/events/{id}/location` | the event's executive, point on campus | 200, coordinates saved | US-4.2: the pin is saved where it was placed |  |
-| IT-A12 | `PATCH /map/events/{id}/location` | point off campus; unknown building | 422; 422 | Pins stay on campus and on real buildings |  |
-| IT-A13 | `GET /map/events/placeable` | as a normal user | 403 "Club executives only" | The pin tool is only for executives |  |
+| ID | What is tested | Inputs (test data) | Expected result | Why it's tested | Test | Result |
+|---|---|---|---|---|---|---|
+| UT-A1 | `ClubRequestCreate` model | no executives | 422 on `executives` | A club needs at least one founding executive (US-3.4) | `test_ut_a1_request_needs_at_least_one_executive` | Pass |
+| UT-A2 | `ClubRequestCreate` model | `""`, `"   "`; boundary `"  Ski  "` | 422 on `name`; `"Ski"` accepted | Every club needs a name; spaces can't fake one | `test_ut_a2_blank_name_rejected_after_trimming` | Pass |
+| UT-A3 | `ClubRequestCreate` model | 20 / 21 executives | accepted / 422 on `executives` | Boundary: maximum 20 executives | `test_ut_a3_executive_list_boundary_20_ok_21_rejected` | Pass |
+| IT-A1 | `POST /clubs` | valid request | 201, pending, requester added as "Founder" | AT-3.4: requests wait for approval; the founder runs the club | `test_create_request_pending_with_requester_as_founder` | Pass |
+| IT-A2 | `POST /clubs` | unregistered executive email; same email twice | 422 at `executives[0].email` naming the email; 422 | The form shows exactly which email is wrong | `test_validation_and_unknown_email` | Pass |
+| IT-A3 | `POST /clubs` | taken name in different case; resubmit after rejection | 409; 201 with same id, reason cleared | No duplicate clubs, but a rejected request can be fixed | `test_duplicate_name_409_and_resubmit_after_reject` | Pass |
+| IT-A4 | `POST /admin/clubs/{id}/approve` | pending club; approve twice; id 9999 | approved with reviewer and time; 409; 404 | Ratification is recorded; wrong-state actions refused | `test_admin_review_flow_and_roles` | Pass |
+| IT-A5 | `POST /admin/clubs/{id}/reject` | blank reason / a reason | 422 / reason shown in "My requests"; club not in directory | Rejections must be explained | `test_reject_stores_reason_for_requester`, `test_admin_review_flow_and_roles` | Pass |
+| IT-A6 | `GET /admin/clubs` (with and without `?status=pending`) | as a normal user; as a club executive | 403 / 403 | Only general admins review clubs; being an executive is not enough | `test_it_a6_admin_club_queue_is_admin_only[student/clubby]` | Pass |
+| IT-A7 | `GET /admin/users` | as admin, search "cle" | Cleo with `executive_of = ["Chess Club"]`; no edit route | Admins can find users without being able to edit them | `test_admin_users_directory_is_read_only` | Pass |
+| IT-A8 | `GET /clubs?category=…&q=…` | approved Chess Club + pending Chess Openings (same category) | only Chess Club; no match when category differs | The public directory hides pending clubs; filters combine with AND | `test_it_a8_directory_hides_pending_clubs_and_combines_filters`, `test_directory_filters` | Pass |
+| IT-A9 | `GET /users/me` `manages_clubs` | executive of a pending club, then after approval | false, then true | Management rights only once the club is approved | `test_me_reports_whether_the_user_manages_a_club`, `test_executive_manages_club_once_it_is_approved` | Pass |
+| IT-A10 | `PATCH /map/events/{id}/location` | another club's executive | 403 | Executives can't move other clubs' pins | `test_pin_placement_permissions_and_validation` | Pass |
+| IT-A11 | `PATCH /map/events/{id}/location` | the event's executive, point on campus | 200; coordinates read back from `/map/events/placeable` | US-4.2: the pin is saved where it was placed | `test_it_a11_executive_pin_is_saved_where_placed` | Pass (after fixing defect 2) |
+| IT-A12 | `PATCH /map/events/{id}/location` | 0.019° inside / 0.021° outside the campus box; building 999 | 200 / 422 / 422; rejected requests don't move the pin | Pins stay on campus and on real buildings | `test_it_a12_pin_off_campus_or_unknown_building_rejected` | Pass |
+| IT-A13 | `GET /map/events/placeable` | as a normal user | 403 "Club executives only" | The pin tool is only for executives | `test_it_a13_placeable_list_is_executives_only` | Pass |
+| IT-A14 *(new)* | `PATCH /map/events/{id}/location` | a cancelled event; an ended event; a live event | 409 / 409 / 200 | Lifecycle rule (checklist A5): pins of events not on the map can't be moved | `test_it_a14_pin_of_cancelled_or_ended_event_cannot_move` | Pass (after fixing defect 1) |
 
-**Proof of success.** \[screenshot of `poetry run pytest -v` for the test files above\]
+**Proof of success.** 20 tests, **20 passed**, no warnings. The whole backend suite (27 tests, including Shabab's) also passes on the same branch.
+
+```
+$ cd backend && poetry run pytest -v tests/test_clubs_models.py tests/test_clubs_api.py
+tests/test_clubs_models.py::test_ut_a1_request_needs_at_least_one_executive PASSED [  5%]
+...
+tests/test_clubs_api.py::test_it_a14_pin_of_cancelled_or_ended_event_cannot_move PASSED [ 95%]
+tests/test_clubs_api.py::test_it_a8_directory_hides_pending_clubs_and_combines_filters PASSED [100%]
+============================== 20 passed in 5.17s ==============================
+```
+
+[Screenshot: full `poetry run pytest -v tests/test_clubs_models.py tests/test_clubs_api.py` run]
+
+Report and full output can be found in the repo: `docs/qa/abeed-results.xml` (JUnit XML) and `docs/qa/abeed-pytest-output.txt`.
 
 **Defects found and resolved**
 
-| \# | Defect | Found by | Severity | Resolution |
-|----|--------|----------|----------|------------|
-|  |  |  |  |  |
+| # | Defect | Found by | Severity | Resolution |
+|---|---|---|---|---|
+| 1 | `PATCH /map/events/{id}/location` moved the pin of a cancelled or ended event (200). The placeable list hides those events, so the API contradicted itself and the event lifecycle (checklist A5) | Shabab's code review (finding L2), reproduced by new test IT-A14 (failed with `assert 200 == 409`) | medium | Returns 409 "This event is cancelled or has ended". The check runs *after* the permission check, so a non-manager still gets 403 and learns nothing about the event's state (`routers/map_pins.py`, commit [hash]) |
+| 2 | The first version of fix 1 crashed with 500 (`TypeError: can't compare offset-naive and offset-aware datetimes`): SQLite returns `end_time` without a time zone, while Postgres keeps it | IT-A11, IT-A12, IT-A14 and the existing pin test failed after fix 1 | medium | `end_time` is treated as UTC when the zone is missing, the same way `services/signals.py` does (commit [hash]) |
+| 3 | IT-A8 wasn't actually covered: the existing directory test seeded only approved clubs, so it couldn't show that pending clubs are hidden | Reviewing which test covers each case ID | low (test gap) | Added `test_it_a8_directory_hides_pending_clubs_and_combines_filters` |
+| 4 | The unit tests produced 3 pytest warnings: `test_clubs_api.py` marks every test as asyncio, but unit tests are plain functions | Test run on Windows | low (test hygiene) | Moved UT-A1–A3 to `test_clubs_models.py`; the run is now warning-free |
+
+**Known open defects (from Shabab's review, planned for the next milestone):** club deletion cascades from the founder's account (L1, high); approve/reject race (M1, medium); `ratified_on` uses the server date, not America/Regina (L3, low); field-shaped 422s in `map_pins.py` (L5, low).
 
 ### 3.4 Harris Massroor: club portfolio (US-3.6), join / leave, RSVP and event lifecycle
 
@@ -652,7 +670,85 @@ The weaknesses are in **rules at the edges** rather than the main flows: self-vo
 
 ### 5.3 Muhammad Abeed Hassan reviewing Harris Massroor
 
-> :hourglass_flowing_sand: **To be completed by Muhammad Abeed Hassan.** Use the same six parts as 5.1.
+#### 1. Code reviewed and its author
+
+**Author:** Harris Massroor. **Feature:** US-3.6 club portfolio, join / leave a club (stretch H3), US-1.3A event sign-up without reminders, and the event lifecycle rules (ended events can't be edited; cancelled events stay visible to attendees). **Version reviewed:** `main` at commit `13f2c46`.
+
+| File | Lines | What it does |
+|---|---|---|
+| `backend/src/backend/routers/club_portfolio.py` | 239 | `GET /clubs/{id}` portfolio, `POST`/`DELETE /clubs/{id}/join`, `DELETE /clubs/{id}/members/{user_id}` (admin) |
+| `backend/src/backend/api_types/club_portfolio.py` | 48 | Portfolio and membership response models |
+| `backend/src/backend/routers/events.py` (Harris's additions, commit `5ece417`) | +17 | `GET /events/mine`, `GET`/`POST /events/{id}/signup` |
+| `backend/src/backend/services/events.py` (Harris's additions, commits `5ece417`, `e80f77b`) | +68 | `list_my_events`, `is_signed_up`, `sign_up`, cancelled-event visibility in `get_detail`, ended-event check in `update_event` |
+| `frontend/src/features/clubs/pages/club-portfolio-page.tsx` | 551 | Portfolio page with join / leave and member removal |
+| `frontend/src/features/events/pages/my-events-page.tsx` | 121 | My Events grouped into Upcoming / Past / Cancelled |
+
+Related context the LLM was also given: `models/club.py`, `models/event.py`, `deps.py` (role checks), and the contracts in `docs/team-plan.md` §5.2, §5.3 and §8 (H1–H3, B8).
+
+#### 2. Criteria and checklist given to the LLM
+
+**LLM used:** Claude (Claude Opus 5.5), run against the repository through the Claude desktop app's linked folder, so it could open the files above, read the related models, role checks and contracts, and run the backend test harness to confirm its findings.
+
+**Checklist:** the full group checklist in section 4 (items A1–G4), pasted into the prompt.
+
+**Prompt:**
+
+> You are reviewing a teammate's code for a university software engineering project (University Hub: FastAPI + SQLAlchemy async backend, Postgres via Supabase, React frontend). Review only code written by Harris Massroor: `routers/club_portfolio.py`, `api_types/club_portfolio.py`, his sign-up and lifecycle additions to `routers/events.py` and `services/events.py` (commits 5ece417 and e80f77b), `features/clubs/pages/club-portfolio-page.tsx` and `features/events/pages/my-events-page.tsx`. You may read `models/club.py`, `models/event.py`, `deps.py` and the backend tests for context. The requirements are US-3.6 (the Union sees a club's description, executives, member count and upcoming / past events; pending clubs are hidden except from the requester and admins), stretch H3 (join / leave approved clubs; executives can't leave this way) and US-1.3A without reminders (sign up, cancel sign-up, My Events), and the API contracts in `docs/team-plan.md` §5.2, §5.3 and §8 (H1–H3, B8).
+>
+> Check the code against every item of this checklist: [group checklist A1–G4]. For each problem, give: the checklist ID, file and line, what is wrong, a concrete scenario where it causes a failure, a severity (high / medium / low), and a recommended fix. Where you can, confirm the scenario by running it against the in-memory test app. Don't report style preferences as defects. Then list the checklist items the code clearly passes.
+
+#### 3. Issues and recommendations identified by the LLM
+
+| # | Checklist | Location | Issue found by the LLM | LLM recommendation | LLM severity |
+|---|---|---|---|---|---|
+| H-L1 | B6 (privacy), A2 | `routers/club_portfolio.py:76,120`, `api_types/club_portfolio.py` | `GET /clubs/{id}` returns the full `members` list (user id, full name, role, join date) to **any** signed-in user, including non-members. The contract in §5.3 only exposes `executives` and `member_count`. Any student can list everyone in, for example, a religious or cultural club. Confirmed: a non-member's response contains `members`. | Return `members` only to the club's executives and admins (they need it for the remove action); everyone else gets `executives`, `member_count` and `is_member`. | medium |
+| H-L2 | A1, A2 | `routers/events.py` (sign-up routes) | There is no `DELETE /events/{id}/signup`. B8 requires "Cancel sign-up", but a user who clicks "I'm Going" can never undo it, and `attendee_count` can only grow. Confirmed: `DELETE /events/1/signup` gives 405. | Add `DELETE /events/{id}/signup` (204, idempotent) and a Cancel button. | medium |
+| H-L3 | G1, G4, D4 | `services/events.py:167` (`sign_up`), and the ended check in `update_event` | `event.end_time <= utc_now()` compares in Python. The SQLite test database returns a naive datetime, so every sign-up raises `TypeError` → 500 under the team's test harness (confirmed, even for a future event). It works on Supabase, but none of the QA plan's IT-H10–H14 cases can pass until it's fixed. | Treat a naive `end_time` as UTC (as `services/signals.py:52` does), or do the comparison in SQL. | medium |
+| H-L4 | A2 | `services/events.py` `sign_up`, `list_my_events`; `routers/events.py` | The sign-up API differs from the B8 contract: an ended event gives 409 (contract 400); a duplicate sign-up silently returns 200 (contract 409 "Already signed up"); the response is an `EventCard` with 200 (contract 201 `{attendee_count}`); `/events/mine` is newest first (contract soonest first); and sign-up status is a separate `GET /events/{id}/signup` call instead of `is_signed_up` on `EventDetail`, so the detail page makes two requests. | Either change the code to the contract or update team-plan §5.2 so both agree. | low |
+| H-L5 | D3 | `routers/club_portfolio.py:190,227,195,231` | Status codes are inconsistent: "not a member" gives 409 on leave but 404 on admin remove; an executive trying to leave gives 400, while checklist D3 uses 409 for wrong-state actions. Confirmed: 409 vs 404. | Use 409 for both "not a member" cases and for executives (or document why 400). | low |
+| H-L6 | A1 | `routers/club_portfolio.py:66-70` | A pending club is visible only to the requester and admins. The other founding executives named on the request get 404 for their own club. Confirmed. | Also allow users with a `club_members` row for that club. | low |
+| H-L7 | D3 | `services/events.py` `is_signed_up` | `GET /events/{id}/signup` returns 200 `false` for an event that doesn't exist or is a draft, instead of 404. Confirmed with id 9999. | Reuse the same 404 rule as `get_detail`. | low |
+| H-L8 | C6 | `routers/club_portfolio.py:44,89,100` | Lists sort by a timestamp with no unique tie-breaker (`start_time` for events; `joined_on, full_name` for members). Seeded events with the same start time come back in arbitrary order (the same defect Shabab fixed in his queries, his defect 5). | Add `Event.id` / `ClubMember.user_id` as the final sort key. | low |
+| H-L9 | A3, C4 | `routers/club_portfolio.py:76,92-102` | `members` and `past_events` are unbounded. A club with years of history returns every past event and every member in one response. | Limit past events (for example the 20 most recent, with a count), or paginate. | low |
+| H-L10 | F1 | `routers/events.py`, `services/events.py` | The sign-up code was added to Borhan's files. Team plan §3.3 makes `event_signups` and B8 Borhan's. | Confirm the reassignment with Borhan and update the ownership table and file headers. | low |
+| H-L11 | F4 | `api_types/club_portfolio.py:29` | `ClubPortfolioOut` sets `from_attributes=True`, but the model is always built field by field, so the setting does nothing. | Remove it. | low |
+
+**Items the LLM reported as passing:** B1 (the portfolio router depends on `get_current_profile`; the event routes use the `Profile` dependency), B2 (member removal requires `require_admin`), B3 (the user always comes from the token, never the body), C4 (the portfolio uses a fixed four queries regardless of club size; no N+1), C5 (join and sign-up both rely on the primary key and catch `IntegrityError`, so double-clicks can't create duplicates), A5 (ended events can't be edited; sign-up is refused for drafts, cancelled and ended events; cancelled events stay visible to attendees), D1 (path parameters are typed `int` / `UUID`, so bad ids give 422), E1 (no hard-coded hex colours or `asChild` in the reviewed pages), E2 (the portfolio and My Events pages have loading, empty, error-with-Retry and data states).
+
+#### 4. My assessment of the LLM's feedback
+
+| # | Agree? | Why |
+|---|---|---|
+| H-L1 | **Agree, medium** | I confirmed that a non-member's `GET /clubs/100` returns `members` with user ids and names, and that §5.3 doesn't include this field. Club membership can reveal religion, culture or identity, so this is a real privacy problem. But the LLM's fix is incomplete: the portfolio page uses `members` to show the admin "Remove" button (`club-portfolio-page.tsx:479`), so simply removing the field would break member removal. The fix has to keep `members` for admins and the club's executives, which is what the recommendation says but doesn't explain. |
+| H-L2 | **Agree, medium** | Confirmed: `DELETE /events/1/signup` gives 405, and there is no Cancel button. B8 explicitly lists "Cancel sign-up". Without it, attendee counts can only go up, so they become less accurate over time, which undermines the number the Union and executives rely on. |
+| H-L3 | **Agree, medium** | I reproduced the `TypeError`. My own pin fix hit exactly the same problem (my §3.3 defect 2), so I know it's real and easy to miss: it never shows on Supabase, only in tests. It matters for this deliverable because Harris's planned tests IT-H10–H14 can't pass until it's fixed. |
+| H-L4 | **Partly agree** | Every deviation the LLM listed is real. But I don't think the code is necessarily wrong. Returning 200 for a repeated sign-up (idempotent) is friendlier than a 409 for a double-click, and our QA plan (IT-H11–H13) was already written against the code's behaviour. The actual defect is that the contract in the team plan and the code disagree. I'd update team-plan §5.2 to match the code, except for `is_signed_up`, which I'd still add to `EventDetail` to save a request. |
+| H-L5 | **Partly agree** | 409 vs 404 for "not a member" is a real inconsistency. But the 400 for executives leaving is exactly what the H3 prompt in the team plan specified, so it follows the agreed contract and shouldn't be counted as a defect. |
+| H-L6 | **Agree, low** | Confirmed: a co-founder named on the request gets 404 on their own pending club. It's low impact because the requester can still see it, but co-founders can't check their own request's status. |
+| H-L7 | **Agree, low** | Confirmed: id 9999 returns 200 `false`. It leaks nothing, but it breaks our D3 rule that missing things give 404, and it would hide bugs in the frontend (a wrong id silently shows "not signed up"). |
+| H-L8 | **Agree, low** | Confirmed in the code. Seeded events often share start times, so the order can change between page loads. Shabab already found and fixed the same bug in his queries, so this is a known pattern for our team. |
+| H-L9 | **Disagree for now** | Technically true, but with our data sizes (a few clubs, tens of events) it can't cause a problem this term, and adding pagination would be extra work for no visible benefit. I'd note it for the future rather than call it a defect. |
+| H-L10 | **Disagree** | Deliverable 3 §1.2 assigns US-1.3A to Harris, so the team reassigned this work. Harris didn't break the ownership rule. The ownership table in §3.3 and the file headers are just out of date. |
+| H-L11 | **Disagree (style)** | It doesn't change behaviour. The prompt asked the LLM not to report style preferences, so this shouldn't have been listed. |
+
+Overall, the LLM was useful: it confirmed its findings by actually calling the endpoints, and H-L1 to H-L3 are real issues worth fixing. It also showed limits. It recommended removing `members` without noticing that the frontend depends on it (H-L1). It treated contract deviations as defects even where the team's own plan (H3, the QA plan) had accepted them (H-L4, H-L5). And it reported a style issue it was told to skip (H-L11). Its output had to be checked against the team plan and the frontend, not just the backend file.
+
+#### 5. Additional issues I found that the LLM did not
+
+| # | Checklist | Location | Issue | Recommendation | Severity |
+|---|---|---|---|---|---|
+| M1 | G1, A2 | `routers/club_portfolio.py:134-137` vs `docs/qa-plan.md` IT-H7 | `POST /clubs/{id}/join` returns **201**, but the QA plan's IT-H7 expects **200**. Confirmed with the API (201). Harris's own planned test will fail as written, or the plan is wrong. | Decide which is right (201 fits "creates a membership") and update the QA plan row before writing the test. | low |
+| M2 | A1 | `features/clubs/pages/club-portfolio-page.tsx` | Executives viewing their own club's portfolio have no link to create or manage its events. The portfolio is the natural place for it, and the event form already supports `/events/new?club=<id>`. Executives have to go through the Events or My Requests pages instead. | When the viewer is an executive (`isExecutive`, line 250), show "Create event" (`/events/new?club=<id>`) and "Manage events" buttons. | low |
+| M3 | F3 | `features/clubs/pages/club-portfolio-page.tsx:131-178` | The page builds its own loading / error / retry state machine with `useEffect`, `requestKey` and an `active` flag, while the shared `features/events/use-request.ts` hook already does exactly this (and Harris's own My Events page uses it). That's about 50 duplicated lines that can drift apart. | Use `useRequest` for the portfolio fetch, as My Events does. | low |
+| M4 | A1 (AT-3.6) | `routers/club_portfolio.py:81-102` | Cancelled events are left out of both upcoming and past events. AT-3.6 says the portfolio is how the Union judges a club's activity. A club that cancels most of its events looks the same as one that never planned them, which hides useful information from the Union. | Ask the USSU stakeholder whether cancelled events should appear in the history (for example greyed out with a "Cancelled" label). Until then, the current behaviour is reasonable. | low (question for the stakeholder) |
+| M5 | D4 | `routers/club_portfolio.py:62-70` | The fix for H-L1 has an ordering trap: `members` must still be built for admins and executives, but `isExecutive` on the frontend is computed from `executives` (line 250), not `members`. If someone later hides `executives` behind the same check, the Join / Executive badge logic breaks. | When fixing H-L1, add a test that a non-member gets `executives` but no `members`, and an admin gets both. | low |
+
+#### 6. Overall assessment of the code quality
+
+Harris's code is **solid and readable overall**. The endpoints are short, each has a clear 404 rule, and the portfolio is built with a fixed number of queries no matter how large the club is. The join and sign-up endpoints handle double-clicks properly by relying on the primary key and catching `IntegrityError`, which a lot of first versions miss. Role checks are in the right places (`get_current_profile` on every route, `require_admin` on member removal), and identity always comes from the token. On the frontend, both pages have complete loading, empty, error-with-Retry and data states and follow the design tokens.
+
+The main weaknesses are one privacy issue and two gaps. The portfolio exposes every club's member list to any signed-in user (H-L1). There is no way to cancel a sign-up (H-L2). And sign-up crashes on our SQLite test harness (H-L3), which means none of it is automatically tested yet. Beyond that, the problems are consistency issues: the code and the team plan's contract have drifted apart (H-L4, M1), status codes vary between similar actions (H-L5), and some page logic duplicates a shared hook (M3). I'd fix H-L1 to H-L3 before the final version. The rest can be handled by updating the team plan and QA plan to match what was actually built.
+
 
 ### 5.4 Harris Massroor reviewing Borhan Uddin
 
@@ -679,7 +775,7 @@ The weaknesses are in **rules at the edges** rather than the main flows: self-vo
 |--------|--------------|
 | **Mir Shabab Hasnat** | Run the regression pass and fix the defects it finds in my code; coordinate fixes for the inspection findings (with Abeed: the club cascade (L1) and the approve / reject race (M1)); keep the shared files, seed data and CLAUDE.md up to date; final integration and demo preparation. |
 | **Borhan Uddin** | For the final (100%) product: add the **“Activity now”** instant-signal button to the map dashboard, as agreed with Shabab. The backend already supports the activity kind, so this is the frontend button, confirmation and cooldown countdown. Go through **Harris’s code review** of my Events and map code, fix the findings I agree with, and add a test for each fix. Fix any defects found in the regression pass in my files. |
-| **Muhammad Abeed Hassan** | [ ] |
+| **Muhammad Abeed Hassan** | Fix the open inspection findings in my code with Shabab: the club cascade on founder deletion (L1, SQL migration), the approve / reject race (M1), the campus-date `ratified_on` (L3) and field-shaped pin errors (L5). Build the user profile page (my info, clubs, events and reports, with editing). Redesign the club portfolio with Harris (banner, logo, colours, social links, meeting info, editable by executives). Add draft saving to the club request form. Re-test pin placement end to end on the merged map. |
 | **Harris Massroor** | [ ] |
 
 ---
