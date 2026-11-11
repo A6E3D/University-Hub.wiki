@@ -595,7 +595,7 @@ The main weaknesses are at the **data-integrity edges** rather than in the main 
 
 | Member | Will work on |
 |---|---|
-| **Mir Shabab Hasnat** | Run the regression pass and fix the defects it finds in my code; coordinate fixes for the inspection findings (with Abeed: the club cascade (L1) and the approve / reject race (M1)); keep the shared files, seed data and CLAUDE.md up to date; final integration and demo preparation. [add your next feature or story] |
+| **Mir Shabab Hasnat** | Run the regression pass and fix the defects it finds in my code; coordinate fixes for the inspection findings (with Abeed: the club cascade (L1) and the approve / reject race (M1)); keep the shared files, seed data and CLAUDE.md up to date; final integration and demo preparation. |
 | **Borhan Uddin** | [ ] |
 | **Muhammad Abeed Hassan** | [ ] |
 | **Harris Massroor** | [ ] |
