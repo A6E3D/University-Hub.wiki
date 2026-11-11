@@ -13,9 +13,9 @@ title: Deliverable 3
 |----|---------|------|--------|
 | 1 | [Product Version 2 and backlog](#1-product-version-2-and-backlog) | Individual | :white_check_mark: All four |
 | 2 | [Test / QA Plan](#2-test--qa-plan) | Group | :white_check_mark: |
-| 3 | [Unit testing evidence](#3-unit-testing-evidence) | Individual | Shabab :white_check_mark: · Borhan, Abeed, Harris: test cases planned, results :hourglass_flowing_sand: |
+| 3 | [Unit testing evidence](#3-unit-testing-evidence) | Individual | Shabab :white_check_mark: · Borhan✅, Abeed, Harris: test cases planned, results :hourglass_flowing_sand: |
 | 4 | [Inspection: group checklist](#4-inspection-group-checklist) | Group | :white_check_mark: |
-| 5 | [Inspection: individual code review reports](#5-inspection-individual-code-review-reports) | Individual | Shabab :white_check_mark: · Borhan :hourglass_flowing_sand: · Abeed :hourglass_flowing_sand: · Harris :hourglass_flowing_sand: |
+| 5 | [Inspection: individual code review reports](#5-inspection-individual-code-review-reports) | Individual | Shabab :white_check_mark: · Borhan ✅ · Abeed :hourglass_flowing_sand: · Harris :hourglass_flowing_sand: |
 | 6 | [Contributions and action plan](#6-contributions-and-action-plan) | Group | Contributions :white_check_mark: · percentages and others' action plans :hourglass_flowing_sand: |
 
 ---
@@ -305,9 +305,9 @@ Generated report and full output in the repo: `docs/qa/shabab-results.xml` (JUni
 | IT-B13 | `GET /map/events` | `to` equal to `from` | 422 | Impossible date windows are rejected | Pass |
 | IT-B14 | `GET /map/events` `can_manage` | the club's executive / a normal user | `true` / `false` | Only executives see "Move pin" | Pass |
 
-**Proof of success.**  26 testcases passed in 0.74s.
+**Proof of success.** 26 testcases passed in 0.74s.
 
-![370-tests.png](uploads/be914a44ca466bcdf0475063158b44c1/370-tests.png){width=900 height=374}
+![370-tests.png](uploads/be914a44ca466bcdf0475063158b44c1/370-tests.png){width="900" height="374"}
 
 **Defects found and resolved**
 
@@ -317,7 +317,6 @@ Generated report and full output in the repo: `docs/qa/shabab-results.xml` (JUni
 | `GET /map/events` was empty and the `/map` page was a placeholder, so a pin saved with “Place a pin” vanished | Manual testing (reported by Abeed) | high | Fixed: B5–B7 implemented; the page refetches after a save |
 | `/map?event=ID` deep-link code could never run, because `/map?event=` redirects to the dashboard | Code review of the `feat/map` MR -done by Shabab | low | Fixed: dead code removed |
 | The building-coordinates SQL file started with a hidden UTF-8 byte-order mark, which `psql` can reject | Code review | low | Fixed: BOM removed (on `test/borhan`) |
-
 
 ### 3.3 Muhammad Abeed Hassan: clubs (E3), general admin, pin placement
 
