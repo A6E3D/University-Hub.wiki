@@ -405,7 +405,7 @@ Report and full output can be found in the repo: `docs/qa/abeed-results.xml` (JU
 | IT-H14 | `PUT /events/{id}` | an event that has ended | 409 | Ended events can't be edited |  |
 | IT-H15 | `GET /events/{id}` | cancelled event, as an attendee / non-attendee / executive | 200 / 404 / 200 | Attendees see the cancellation notice; others don't see cancelled events |  |
 
-**Proof of success.** \[screenshot of `poetry run pytest -v` for the test files above\]
+**Proof of success.** \[screenshot of `poetry run pytest -v` for the test files above\]![Deliverable_3_Test_output](uploads/046ba97748e57309c600d60cdf89cb91/Deliverable_3_Test_output.png){width=900 height=381}
 
 **Defects found and resolved**
 
