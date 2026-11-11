@@ -13,9 +13,9 @@ title: Deliverable 3
 |----|---------|------|--------|
 | 1 | [Product Version 2 and backlog](#1-product-version-2-and-backlog) | Individual | :white_check_mark: All four |
 | 2 | [Test / QA Plan](#2-test--qa-plan) | Group | :white_check_mark: |
-| 3 | [Unit testing evidence](#3-unit-testing-evidence) | Individual | Shabab :white_check_mark: · Borhan✅, Abeed, Harris: test cases planned, results :hourglass_flowing_sand: |
+| 3 | [Unit testing evidence](#3-unit-testing-evidence) | Individual | Shabab :white_check_mark: · Borhan:white_check_mark:, Abeed, Harris: test cases planned, results :hourglass_flowing_sand: |
 | 4 | [Inspection: group checklist](#4-inspection-group-checklist) | Group | :white_check_mark: |
-| 5 | [Inspection: individual code review reports](#5-inspection-individual-code-review-reports) | Individual | Shabab :white_check_mark: · Borhan ✅ · Abeed :hourglass_flowing_sand: · Harris :hourglass_flowing_sand: |
+| 5 | [Inspection: individual code review reports](#5-inspection-individual-code-review-reports) | Individual | Shabab :white_check_mark: · Borhan :white_check_mark: · Abeed :hourglass_flowing_sand: · Harris :hourglass_flowing_sand: |
 | 6 | [Contributions and action plan](#6-contributions-and-action-plan) | Group | Contributions :white_check_mark: · percentages and others' action plans :hourglass_flowing_sand: |
 
 ---
@@ -669,7 +669,7 @@ The weaknesses are in **rules at the edges** rather than the main flows: self-vo
 | Member | Contributions to this milestone | % |
 |--------|---------------------------------|---|
 | **Mir Shabab Hasnat** | Completed E2A: incident report form, heat map with filters, community voting, admin moderation and resolution tracking, building summary (US-2.1A, 2.2A, 2.3A). Map dashboard (pins, activity list, search, heat toggle, follow-me location) and the community incidents table. "Incident now" instant signals. Three-step setup wizard and sign-in fixes (#26). Shared foundation maintenance (app shell, design system, shared models, role checks, seed data). QA: test setup, the Test / QA Plan, the group inspection checklist, 27 new test cases (33 automated tests) with evidence, and code reviews of MR !13 and the `feat/map` MR. Individual code review of Abeed's code. | 25% |
-| **Borhan Uddin** | Events (E1A): events list and detail pages (US-1.1A), free / paid filter and search (US-1.2A), event management backend (create, edit, publish, cancel). Campus map (E4): `GET /map/events` (B5), the `/map` page with pins, sidebar, date filter and legend (US-4.1A), the pin side panel and refresh (US-4.2A), Move pin integration with Abeed's tool. Corrected all 13 building coordinates from OpenStreetMap, with a SQL fix for existing events. Addressed review feedback on the `feat/map` MR. | \[ \]% |
+| **Borhan Uddin** | Events (E1A): events list and detail pages (US-1.1A), free / paid filter and search (US-1.2A), event management backend (create, edit, publish, cancel). Campus map (E4): `GET /map/events` (B5), the `/map` page with pins, sidebar, date filter and legend (US-4.1A), the pin side panel and refresh (US-4.2A), Move pin integration with Abeed's tool. Corrected all 13 building coordinates from OpenStreetMap, with a SQL fix for existing events. Addressed review feedback on the `feat/map` MR. | 25% |
 | **Muhammad Abeed Hassan** | Clubs (E3): club request form and My club requests (US-3.4), general admin review queue with approve / reject and admin stats, read-only user directory, club directory search and filters, simplified club roles (executives of approved clubs manage them). Event create / edit / manage pages for club executives and the admin Events tab. Pin placement tool (US-4.2). Backend tests for clubs, admin and pin placement (`test_clubs_api.py`). | \[ \]% |
 | **Harris Massroor** | Club portfolio page and API (US-3.6) with join / leave and member removal. Event RSVP ("I'm Going") and My Events (US-1.3A), event lifecycle (ended events leave lists, can't be edited; cancellation notice). Building labels with icons in lists, building search and building outlines on the maps. Split and reworked MR !13 after review. | \[ \]% |
 
