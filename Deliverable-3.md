@@ -377,41 +377,7 @@ Report and full output can be found in the repo: `docs/qa/abeed-results.xml` (JU
 
 ### 3.4 Harris Massroor: club portfolio (US-3.6), join / leave, RSVP and event lifecycle
 
-> :hourglass_flowing_sand: **Harris Massroor: run these tests and fill in the Result column, proof of success and defects.** Full cases: `docs/qa-plan.md`.
-
-**Code under test:** `routers/club_portfolio.py`, `api_types/club_portfolio.py`, and the RSVP / lifecycle code in `routers/events.py` and `services/events.py` (`sign_up`, `is_signed_up`, `list_my_events`, the ended-event edit check, cancelled-event visibility). **Test files:** `backend/tests/test_club_portfolio_api.py`, `backend/tests/test_event_signups_api.py`.
-
-**Approach.** Automated pytest tests: **unit tests** call the rule or Pydantic model directly; **integration tests** call each endpoint through the real FastAPI app with `httpx.AsyncClient`, against a fresh in-memory SQLite database per test with the signed-in user swapped in. Cases use equivalence partitioning and boundary value analysis, plus a refusal test for every role that must be blocked.
-
-**Test data.** An approved club with 3 executives and 4 members; a pending club and its requester; a normal user and an admin; published (future and past), draft, cancelled and ended events for the club.
-
-**Test cases**
-
-| ID | What is tested | Inputs (test data) | Expected result | Why it's tested | Result |
-|----|----------------|--------------------|-----------------|-----------------|--------|
-| IT-H1 | `GET /clubs/{id}` | approved club with 3 executives | portfolio lists the 3 executives | AT-3.6: the Union sees who runs the club |  |
-| IT-H2 | `GET /clubs/{id}` as a normal user | pending club | 404 | Unapproved clubs aren't public |  |
-| IT-H3 | `GET /clubs/{id}` as the requester / admin | own pending club | 200 / 200 | The requester and admins can still see it |  |
-| IT-H4 | `member_count` | 3 executives + 4 members | 7 | Executives count as members |  |
-| IT-H5 | Upcoming / past events | 2 future, 5 past published, 1 draft | 2 upcoming; 5 past newest first; draft hidden | AT-3.6: activity history is shown correctly |  |
-| IT-H6 | `GET /clubs/9999` | id that doesn't exist | 404 | Missing clubs fail cleanly |  |
-| IT-H7 | `POST /clubs/{id}/join` | approved club / pending club / already a member | 200 / 404 / 409 | You can only join approved clubs, once |  |
-| IT-H8 | `DELETE /clubs/{id}/join` | member / executive / not a member | 200 / 400 / 409 | Executives can't abandon a club this way |  |
-| IT-H9 | `DELETE /clubs/{id}/members/{user}` | admin removes a member / an executive; normal user tries | 200 / 400 / 403 | Only admins remove members, never executives |  |
-| IT-H10 | `POST /events/{id}/signup` | published future event | attendee count + 1; signup status true | AT-1.3A: "I'm Going" registers you |  |
-| IT-H11 | `POST /events/{id}/signup` twice | same user | counted once | Repeated clicks can't inflate attendance |  |
-| IT-H12 | `POST /events/{id}/signup` | draft / cancelled / ended event | 404 / 409 / 409 | You can't sign up for events that aren't on |  |
-| IT-H13 | `GET /events/mine` | signed up for an upcoming, an ended and a cancelled event | all 3, newest first | My Events keeps your full history |  |
-| IT-H14 | `PUT /events/{id}` | an event that has ended | 409 | Ended events can't be edited |  |
-| IT-H15 | `GET /events/{id}` | cancelled event, as an attendee / non-attendee / executive | 200 / 404 / 200 | Attendees see the cancellation notice; others don't see cancelled events |  |
-
-**Proof of success.** \[screenshot of `poetry run pytest -v` for the test files above\]![Deliverable_3_Test_output](uploads/046ba97748e57309c600d60cdf89cb91/Deliverable_3_Test_output.png){width=900 height=381}
-
-**Defects found and resolved**
-
-| \# | Defect | Found by | Severity | Resolution |
-|----|--------|----------|----------|------------|
-|  |  |  |  |  |
+Waiting...
 
 ---
 
