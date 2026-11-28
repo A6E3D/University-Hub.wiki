@@ -120,7 +120,7 @@ poetry run pytest -v
 
 _\[Screenshot of `poetry run pytest -v tests/test_events_api.py tests/test_map_api.py`\]_
 
-![image.png](uploads/2821c8e795a7ffcc9d2935032584c0b3/image.png){width=900 height=587}
+![image.png](uploads/2821c8e795a7ffcc9d2935032584c0b3/image.png){width="900" height="587"}
 
 #### Manual acceptance tests (the full flow, in the browser)
 
@@ -247,7 +247,7 @@ cd frontend && npm run lint && npm run build   # static checks
 | Mir Shabab Hasnat | \[Shabab to fill\] | [ ] |
 | Borhan Uddin | Campus events: backend (list, detail, create, edit, publish, cancel), events list and detail pages, Free / Paid filter and search (US-1.1A, US-1.2A). Campus map: `GET /map/events`, the `/map` page with pins, side panel, date filter and Refresh, Move pin wired to Abeed's tool (US-4.1A, US-4.2A). Corrected all 13 building coordinates from OpenStreetMap, with a SQL fix for existing events. **Activity now**: shared one-tap signal button, mint activity heat layer, per-building "N active · N incident" badges, and activity signal tests. QA: 23 automated tests for events and map, the full-flow acceptance tests above, and an LLM-assisted code review of Shabab's code. Final wiki page. | [ ] |
 | Muhammad Abeed Hassan | \[Abeed to fill\] | [ ] |
-| Harris Massroor | \[Harris to fill\] | [ ] |
+| Harris Massroor | I worked on the campus Map, Event notifactions, Club Portfolio, Club Events, Club Memebrs List, Club Admin List, Club Main Page, App Admin Email log in, Admin Login , Add/Remove Events on Map, Highlight Buildings on the Map When Clicked, List/Dictionairy of all the Buildings/Labs on Campus so events can be assigned there. | [ ] |
 
 _Percentages agreed by the whole team (total 100%)._
 
