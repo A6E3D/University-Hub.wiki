@@ -282,40 +282,68 @@ Test data: `poetry run python -m backend.seed` (13 buildings, demo clubs, \~28 e
 
 ## 3. Product installation
 
-> \[Abeed / Shabab: if `docker compose up` is ready, put those steps first and keep the manual setup below as the alternative.\]
+### 3.1 Easy setup (recommended for the TA)
 
-### 3.1 Prerequisites
+One command runs everything on your computer: the app, a local Supabase (database, sign-in, photo storage), two ready-made accounts and demo data. No `.env` files, Supabase account or Google account needed.
+
+1. Install and start **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** (check with `docker compose version`).
+2. Get the code and start it:
+
+   ```bash
+   git clone https://git.cs.usask.ca/cmpt370-group/cmpt370-project.git
+   cd cmpt370-project
+   docker compose up --build
+   ```
+
+3. Wait until the output settles (first run: several minutes), then open [http://localhost:5173](http://localhost:5173).
+4. Press **Get Started**, then **Demo admin** or **Demo student**, then **Sign in**:
+
+   | Account | Email | Password |
+   |---------|-------|----------|
+   | Admin (general admin, and runs every demo club) | `admin@example.com` | `admin-password` |
+   | Student (has followed clubs, event sign-ups and liked photos) | `student@example.com` | `student-password` |
+
+Notes:
+
+- Stop with `Ctrl+C`. `docker compose up` again keeps the data; `docker compose down -v` wipes it.
+- The local copy has no Google sign-in (that needs real Google credentials), so the sign-in page shows email and password. **Create account** makes a new account that goes through the setup wizard.
+- "My location" is pinned to campus, so Incident now, Activity now and pin placement work from home.
+- Needs internet for the map tiles and demo photos, and ports 5173, 8000 and 54321 free.
+- Demo events in the past? `docker compose run --rm setup` re-times them. Something failing? `docker compose logs setup backend`.
+
+### 3.2 Manual setup (alternative, with a hosted Supabase and Google sign-in)
+
+#### Prerequisites
 
 | Tool | Version | Check with |
 |------|---------|------------|
 | Python | 3.14 | `py -3.14 --version` (Windows) / `python3.14 --version` |
-| Poetry | \[2.x\] | `poetry --version` |
-| Node.js | \[20.19+ or 22.12+\] | `node -v` |
-| npm | \[11.x\] | `npm -v` |
+| Poetry | 2.x | `poetry --version` |
+| Node.js | 20.19+ or 22.12+ | `node -v` |
+| npm | 10+ (tested with 11.19) | `npm -v` |
 | Git | any recent | `git --version` |
 | Supabase project | free tier | supabase.com |
-| \[Docker Desktop\] | \[version\] | `docker --version` |
 
 Main libraries (installed automatically): FastAPI, SQLAlchemy (async) + asyncpg, Pydantic, pytest; React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Leaflet / react-leaflet, Supabase JS.
 
-### 3.2 Get the code
+#### Get the code
 
 ```bash
 git clone https://git.cs.usask.ca/cmpt370-group/cmpt370-project.git
 cd cmpt370-project
 ```
 
-### 3.3 Configure
+#### Configure
 
-1. **Supabase:** create a project, enable **Google** under Authentication → Providers, and add `http://localhost:5173` as a redirect URL.
+1. **Supabase:** create a project, enable **Google** under Authentication → Providers, and add `http://localhost:5173/**` as a redirect URL. The full Google OAuth steps are in the README.
 2. **Backend:** copy `backend/.env.example` to `backend/.env` and fill in:
    - `DATABASE_URL`: Supabase → Connect → **Session pooler**, with `postgresql+asyncpg://` at the start
    - `SUPABASE_URL`: your project URL
    - `ADMIN_EMAILS`: your email, to become a general admin
-3. **Frontend:** copy `frontend/.env.example` to `frontend/.env` and fill in `VITE_API_URL=http://localhost:8000`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`. Optional: `VITE_TESTING_MODE=true` places you on campus without GPS.
+3. **Frontend:** copy `frontend/.env.example` to `frontend/.env` and fill in `VITE_API_URL=localhost:8000` (no `http://`, the app adds it), `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`. Optional: `VITE_TESTING_MODE=true` places you on campus without GPS.
 4. **Database:** run each file in `backend/sql/` once, in date order, in the Supabase SQL Editor.
 
-### 3.4 Install and run
+#### Install and run
 
 ```bash
 # Backend (terminal 1)
@@ -338,20 +366,20 @@ poetry run python -m backend.seed
 
 On Windows, if `poetry` isn't on your PATH, use `py -3.14 -m poetry` instead. If the backend fails with `No time zone found with key America/Regina`, run `poetry run pip install tzdata`.
 
-### 3.5 Run the tests
+### 3.3 Run the tests
 
 ```bash
 cd backend && poetry run pytest -v      # backend tests
 cd frontend && npm run lint && npm run build   # static checks
 ```
 
-### 3.6 Using the product
+### 3.4 Using the product
 
 | Role | How to get it | What you can do |
 |------|---------------|-----------------|
-| Normal user | Sign in with Google | Browse and filter events, RSVP, campus map, join clubs, report and vote on incidents, Incident / Activity now |
-| Club executive | Be a founding executive of an approved club | Create, publish, edit and cancel the club's events; place and move pins; edit the club page |
-| General admin | Email in `ADMIN_EMAILS` | Approve or reject clubs, moderate incident reports, update incident status |
+| Normal user | Sign in and finish the setup wizard (easy setup: **Demo student**) | Browse and filter events, RSVP, campus map, join clubs, report and vote on incidents, Incident / Activity now |
+| Club executive | Be a founding executive of an approved club (easy setup: **Demo admin**) | Create, publish, edit and cancel the club's events; place and move pins; edit the club page |
+| General admin | Email in `ADMIN_EMAILS` (easy setup: **Demo admin**) | Approve or reject clubs, moderate incident reports, update incident status |
 
 ---
 
