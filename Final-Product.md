@@ -284,6 +284,8 @@ Test data: `poetry run python -m backend.seed` (13 buildings, demo clubs, \~28 e
 
 ### 3.1 Easy setup (recommended for the TA)
 
+These steps are also on their own page: [Product Installation](Product-Installation).
+
 One command runs everything on your computer: the app, a local Supabase (database, sign-in, photo storage), two ready-made accounts and demo data. No `.env` files, Supabase account or Google account needed.
 
 1. Install and start **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** (check with `docker compose version`).
