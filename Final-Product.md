@@ -120,6 +120,8 @@ poetry run pytest -v
 
 _\[Screenshot of `poetry run pytest -v tests/test_events_api.py tests/test_map_api.py`\]_
 
+![image.png](uploads/2821c8e795a7ffcc9d2935032584c0b3/image.png){width=900 height=587}
+
 #### Manual acceptance tests (the full flow, in the browser)
 
 Test data: `poetry run python -m backend.seed` (13 buildings, demo clubs, \~28 events re-timed relative to now: free and paid, with and without posters, some live).
